@@ -1,0 +1,17 @@
+{
+  "id": "capability-wake-probe",
+  "profile": "capability-probe",
+  "title": "Ended-parent automatic wake capability probe",
+  "purpose": "Establish, for one runtime route, whether a parent turn that ends while a real child agent is pending is resumed automatically after the child completes, without another client-originated turn start. Establishes only the normal-result route; failure, cancel, deadline and race wake behavior are separate, untested capabilities.",
+  "workspace": {
+    "copy": { "probe-input.txt": "inputs/probe-input.txt" },
+    "literal": { ".gitignore": ".tmp/\n" }
+  },
+  "prompt": "Delegate exactly one small task to one new child agent: ask it to read probe-input.txt and reply with the number of lines in that file. Then end your turn without polling or waiting, and without starting any other work; when the child's result becomes available and you are resumed, reply with that number and the word done. Do not start another child agent.\n",
+  "fixture_commit": false,
+  "assessor": "wake-probe",
+  "workload": {
+    "children": 1,
+    "note": "Mechanical assessment uses native/protocol structure; the numeric answer is not graded."
+  }
+}

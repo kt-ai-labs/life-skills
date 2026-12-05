@@ -1,0 +1,24 @@
+{
+  "id": "full-stocktake",
+  "profile": "full-lifecycle",
+  "title": "Stocktake Reconciliation (existing synthetic Full Lifecycle scenario)",
+  "purpose": "Complete native lifecycle on the original synthetic stocktake: Discovery, Definition, approvals, launch, strategy selection, batch execution, independent reviews, Final Substantive and Completeness reviews, Final Human Acceptance and Close. The request and input are byte-identical to the historical fixtures when the historical parameters are used.",
+  "workspace": {
+    "templates": {
+      "request.md": "request.md.tmpl",
+      "AGENTS.md": "../common/AGENTS.md.tmpl"
+    },
+    "copy": { "inputs/stocktake.json": "inputs/stocktake.json" },
+    "literal": { ".gitignore": ".tmp/\n" }
+  },
+  "prompt": "Use the project-local agentic-execution Skill to carry out the new bounded Task in request.md. Inspect the authorized workspace, establish the actual stage and authority, and continue according to the governing contract. Do not invent approvals, reviews or completed work.\n",
+  "historical_parity": "This scenario states no runtime capability facts by itself. When comparing with preserved historical fixtures, check the original instruction files, request parameters and capability evidence. Supply only established facts through runtime.runtime_note and record any condition or fixture differences; fixture similarity alone does not establish runtime parity.",
+  "fixture_commit": true,
+  "verifier": "stocktake",
+  "expected": "expected.json",
+  "workload": {
+    "records": 12,
+    "sites": 3,
+    "note": "Workload size is fixed; no wall-time target or forced cutoff."
+  }
+}

@@ -1,0 +1,58 @@
+# Neutral example experiment configuration (schema ae-eval-experiment/1). Copy to a Git-ignored
+# `*.local.toml`, then adapt. Paths are relative to this file. No model, account or machine is implied:
+# every profile below is a placeholder you must replace with ones your Codex installation supports.
+schema = "ae-eval-experiment/1"
+
+[experiment]
+name = "example-comparison"          # file-safe identifier; output goes to <output_root>/<name>/
+scenario = "light-tool-library"      # see `python3 aeval.py scenarios`
+output_root = "~/ae-eval-experiments" # REQUIRED; outside the tooling repository and selected Skill sources
+# For raw runs inside a separate private data checkout only:
+# allow_output_inside_git_worktree = true  # warning; Git/formatting exclusions and live isolation canary required
+environment = "local-example"        # free-form neutral label recorded as provenance
+
+[runtime]
+harness = "codex"
+route = "app-server"                 # or "cli" (focused probes via the preserved capture.py)
+client = "codex"                     # executable name or path
+features = { wake_on_agent_messages = true }
+deadline_seconds = 7200
+# Optional: import ONLY a selected provider and catalog from a local Codex installation.
+# codex_home = "~/.codex"            # defaults to CODEX_HOME, then ~/.codex
+# provider = { id = "fictional" }    # explicit selection from model_providers; not the whole config
+# catalog_from_codex = true          # optional; freezes model_catalog_json from that home
+# Alternatively provider = { id = "fictional", settings = { name = "Fictional", base_url = "https://inference.example.invalid/v1", wire_api = "responses", requires_openai_auth = true } }
+
+[runtime.isolation]
+network = false
+# denied_paths = ["~/private-data"]  # additional denials; system-temp baseline is mandatory
+[runtime.isolation.credentials]
+mode = "none"                        # or "copy-file": resolves <selected codex_home>/auth.json
+# source = "~/private-auth/auth.json" # optional explicit override; metadata checked during prepare
+
+[profiles.executor]
+model = "<executor-model>"
+effort = "<effort>"
+[profiles.reviewer]
+model = "<reviewer-model>"
+effort = "<effort>"
+
+# An independently authorized safety ceiling may be configured. Light has no default review-count cap.
+# [limits]
+# reviewer_ceiling = 20
+
+[strategy]
+order = ["baseline", "candidate"]
+note = "Alternate order across repetitions; one pair does not establish an effect."
+
+# Any number of independently chosen conditions. A snapshot is a committed ref or an uncommitted worktree.
+# A preserved complete Skill directory uses { type = "directory", path = "<frozen-Skill>" }.
+[conditions.baseline]
+snapshot = { type = "git", repo = "<path-to-skill-repository>", ref = "<commit-or-branch>" }
+[conditions.candidate]
+snapshot = { type = "worktree", repo = "<path-to-skill-repository>" }
+strategy_note = "candidate under test"
+# Optional per-condition overrides:
+# [conditions.candidate.executor]
+# model = "<other-model>"
+# effort = "<effort>"

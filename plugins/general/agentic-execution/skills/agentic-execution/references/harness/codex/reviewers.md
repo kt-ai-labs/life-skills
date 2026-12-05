@@ -1,0 +1,9 @@
+# Codex independent Reviewer invocation
+
+Read for Codex Executor review dispatch or affected recovery under common [Reviewers](../../reviewers.md). Reuse reliably current installed capability facts. Use exposed subagent tools, supported model/effort selection and fresh non-forked context. Check overrides; retain the actual thread handle for supported follow-up, wait and close. A shared-context fork or prose profile does not establish independence or supported selection. [Codex waiting](waiting.md) supplies wait mechanisms when an invocation is pending.
+
+Follow [Submission](../../review-submission.md) and shared [Review protocol](../../review-protocol.md): assign only the new output path for preservation; Reviewer follows the original writer and returns its path. Invocation/profile/completion facts and later dispositions stay in existing lifecycle records. A handle supports native follow-up where available; it is not a durable original response.
+
+Establish permissions from the actual installed surface. Codex subagents inherit parent sandbox/approval controls; fresh context or read-only prose does not create a separate filesystem sandbox. Use available controls for read-only submitted inputs and only the authorized own-response write, disclose instruction-only limits and honor stricter policy. The writer does not confine arbitrary paths. If permitted writing is unavailable, report the blocker; do not use unrestricted mode or broaden access merely to save a review.
+
+After interruption/restart, reconcile original content and actual invocation/completion independently. Preserve valid originals even if native context cannot resume; never recreate one from a chat summary. File existence or returned path alone is not independent completion. [Subagent documentation](https://developers.openai.com/codex/multi-agent) is a capability lead, not installed-client attestation.

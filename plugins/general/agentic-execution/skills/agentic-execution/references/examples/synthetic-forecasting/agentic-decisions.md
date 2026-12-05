@@ -4,14 +4,32 @@ Example entries below are hypothetical; no actual Task, decision, time or author
 
 ## Decisions
 
-### AD001 — Use comparable evaluation inputs (proposed)
+### AD001 | Use comparable evaluation inputs (proposed)
 
-Time: 2026-01-15 09:00:00Z
+- **Time:** 2026-01-15 09:00:00Z
+- **Time Basis:** historical
+- **Phase:** Definition
+- **Scope:** O01/O02
 
-Fictional. Phase: Definition, O01/O02. Choice: use the common evaluation protocol rather than comparing incompatible candidate outputs. Rationale: preserve comparability. References: [Task Plan](task-plan.md), [RT001](risk-tripwires.md#rt001--result-comparability). Proposed only; not authority or an exercised decision.
+#### Decision
 
-### AD002 — Hypothetical human revocation of AD001
+Fictional proposal: use the common evaluation protocol rather than incompatible candidate outputs. Not authority or an exercised decision; time is fictional.
 
-Time: 2026-01-15 09:10:00Z
+#### Rationale
 
-Fictional. Disposition: hypothetical human revocation of AD001; dependent work must be reassessed, with the actual human decision recorded in the real Task's authoritative Human Decisions record (`human-decisions.md` by default) if this happened. No such decision or approval exists in this example.
+Preserve comparability. References: [Task Plan](task-plan.md), [RT001](risk-tripwires.md#rt001--result-comparability).
+
+### AD002 | Hypothetical human revocation of AD001
+
+- **Time:** 2026-01-15 09:10:00Z
+- **Time Basis:** historical
+- **Phase:** Definition
+- **Scope:** O01/O02
+
+#### Decision
+
+Hypothetical human revocation of AD001; no actual decision or approval exists, and time is fictional.
+
+#### Rationale
+
+Dependent work would require reassessment, with actual authority recorded in the real Task's Human Decisions (`human-decisions.md` by default). This disposition would not be a competing authority record.

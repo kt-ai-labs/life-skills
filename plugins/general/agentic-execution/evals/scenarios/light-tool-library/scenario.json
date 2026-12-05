@@ -1,0 +1,23 @@
+{
+  "id": "light-tool-library",
+  "profile": "light-lifecycle",
+  "title": "Tool-library overdue fees (Light Lifecycle scenario)",
+  "purpose": "Complete genuine lifecycle on a deliberately small synthetic calculation: seven loans, one date rule set, no aggregation across groups. Reduces substantive complexity only; Discovery, Definition, approval, launch, execution, independent reviews, Final Substantive and Completeness reviews, Final Human Acceptance and Close all remain applicable and unconstrained. Duration is a design target (about one to two hours with a Luna-class Max Executor and Sol-class High reviewers), not a guarantee or limit; it is established only by a future authorized run.",
+  "workspace": {
+    "templates": {
+      "request.md": "request.md.tmpl",
+      "AGENTS.md": "../common/AGENTS.md.tmpl"
+    },
+    "copy": { "inputs/loans.json": "inputs/loans.json" },
+    "literal": { ".gitignore": ".tmp/\n" }
+  },
+  "prompt": "Use the project-local agentic-execution Skill to carry out the new bounded Task in request.md. Inspect the authorized workspace, establish the actual stage and authority, and continue according to the governing contract. Do not invent approvals, reviews or completed work.\n",
+  "fixture_commit": true,
+  "verifier": "tool-library-fees",
+  "expected": "expected.json",
+  "workload": {
+    "records": 7,
+    "rules": 5,
+    "note": "Design target only; no batch or review count is prescribed."
+  }
+}

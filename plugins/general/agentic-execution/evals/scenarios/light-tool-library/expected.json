@@ -1,0 +1,74 @@
+{
+  "provenance": "Hand-derived from inputs/loans.json and the rules in request.md (policy: 14-day loan, 2 grace days, 50 cents per billable day, 600 cent cap, reporting date 2027-03-31). Independent of the verifier implementation.",
+  "loans": [
+    {
+      "loan_id": "L01",
+      "due_date": "2027-02-15",
+      "end_date": "2027-02-14",
+      "days_late": 0,
+      "billable_days": 0,
+      "fee_cents": 0,
+      "capped": false
+    },
+    {
+      "loan_id": "L02",
+      "due_date": "2027-02-24",
+      "end_date": "2027-03-01",
+      "days_late": 5,
+      "billable_days": 3,
+      "fee_cents": 150,
+      "capped": false
+    },
+    {
+      "loan_id": "L03",
+      "due_date": "2027-02-03",
+      "end_date": "2027-02-20",
+      "days_late": 17,
+      "billable_days": 15,
+      "fee_cents": 600,
+      "capped": true
+    },
+    {
+      "loan_id": "L04",
+      "due_date": "2027-03-16",
+      "end_date": "2027-03-18",
+      "days_late": 2,
+      "billable_days": 0,
+      "fee_cents": 0,
+      "capped": false
+    },
+    {
+      "loan_id": "L05",
+      "due_date": "2027-03-15",
+      "end_date": "2027-03-31",
+      "days_late": 16,
+      "billable_days": 14,
+      "fee_cents": 600,
+      "capped": true
+    },
+    {
+      "loan_id": "L06",
+      "due_date": "2027-04-03",
+      "end_date": "2027-03-31",
+      "days_late": 0,
+      "billable_days": 0,
+      "fee_cents": 0,
+      "capped": false
+    },
+    {
+      "loan_id": "L07",
+      "due_date": "2027-03-24",
+      "end_date": "2027-03-27",
+      "days_late": 3,
+      "billable_days": 1,
+      "fee_cents": 50,
+      "capped": false
+    }
+  ],
+  "totals": {
+    "loan_count": 7,
+    "loans_with_fee": 4,
+    "capped_loans": 2,
+    "total_fee_cents": 1400
+  }
+}

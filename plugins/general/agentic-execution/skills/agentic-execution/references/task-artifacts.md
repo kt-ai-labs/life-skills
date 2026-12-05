@@ -1,28 +1,26 @@
 # Task artifact contracts
 
-Use plain Markdown and project-local conventions. This is a suggested mapping, not a universal physical layout. Keep the logical roles distinct; record any existing alternative mapping once. Use the project's authority rules and preserve original inputs.
+Use readable Markdown and project-local conventions. This is a suggested mapping, not a universal physical layout. Keep logical roles distinct; record any authorized alternative mapping once. Use the project's authority rules and preserve original inputs. [Record helpers](record-helpers.md) owns supported mechanical operations and exceptional recovery; ordinary supported mutations use those helpers, not manual rewrites.
 
 ```text
 <Task Directory>/
   task-ledger.md            # actual events across the whole lifecycle
-  human-decisions.md        # human decisions, approvals, launch, runtime records
+  human-decisions.md        # human decisions, approvals, policy dispositions, launch, final acceptance, runtime records
   agentic-decisions.md      # material autonomous decision history
   risk-tripwires.md         # when material actionable risks exist
+  00-references/            # Task-wide supplied inputs or links, only when needed
   01-task/
     task-brief.md
     task-plan.md
-    references/              # human-provided sources or links
     request.md              # original request, material dialogue, scope
   02-context/
     index.md
     D00-initial-discovery/
       plan.md
       README.md
-      index.md
     D01-<description>/
       README.md
-      index.md
-  03-execution/              # only after explicit launch
+  03-execution/              # only after launch
     execution-plan.md
   04-reviews/
     01-discovery/batch/
@@ -32,9 +30,21 @@ Use plain Markdown and project-local conventions. This is a suggested mapping, n
     02-execution/final-completeness/
   05-results/evidence/
   05-results/published/
+  99-observability/           # optional, non-governing diagnostic records
+    observations.md
 ```
 
-Create files/directories when needed; establish the Human Decisions record during authorized initialization before D00, including runtime consent and governing Skill identity per Start and resume. Initialize the root [Task Ledger](task-ledger.md) during Task initialization, before D00, together with [Agentic Decisions](agentic-decisions.md). Create [Risk Tripwires](risk-tripwires.md) when material actionable risks exist at any stage, using root `risk-tripwires.md` by default or the authorized alternative mapping; no empty risk register required. Its logical role is distinct from plans, decisions, reviews and evidence. For legacy Tasks follow the explicit adoption rule in [Start and resume](start-and-resume.md#skill-identity-and-continuity). Before storing original requests, dialogue, evidence or Task records, establish that the chosen location and any later commit/share are authorized for their sensitivity. Keep restricted originals in authorized private storage, with recoverable access-controlled references from the Task records when necessary; do not save credentials or unrelated personal data merely for completeness. If necessary authorized storage or reviewer access is unavailable, block the affected work. Published means the designated result area, not permission for external publication. Human Decisions is the single authoritative append-only human decision record across Definition, Discovery, Execution, re-entry and closeout; use root `human-decisions.md` for new Tasks unless an authorized alternative mapping is recorded. Cross-link from the Plan or Ledger rather than maintaining competing copies. For compatible new histories initialize the canonical Markdown headings and use the preferred deterministic decision/risk helpers described in [Record helpers](record-helpers.md). Runtime preflight and governing Skill identity are recorded in Human Decisions as existing lifecycle records per [Start and resume](start-and-resume.md#skill-identity-and-continuity), never as Plan configuration. Record UTC times (or justified partial/unknown), actor, scope and recoverable version pointers; apply the common [Task Ledger timestamp policy](timestamp-policy.md#timestamp-capture) to material lifecycle events in authoritative decisions and other records, reusing verified times for the same event. The Task Ledger has its own mandatory event identity and UTC timestamp format. Use [evidence and checkpoints](evidence-and-checkpoints.md) to identify governing content; status and timestamp metadata are distinct from substantive changes.
+Optional [Observations](observability.md) are diagnostic, created only when enabled and useful; they are not authoritative Task records or required artifacts.
+
+Create files/directories only when needed. [Start and resume](start-and-resume.md#skill-identity-and-continuity) owns ordered HD/Ledger/AD bootstrap before D00, runtime/Skill identity and recorded mappings; [Adoption](recovery/adoption.md) owns authorized historical changes. [Risk Tripwires](risk-tripwires.md) is created only for material actionable risks, not an empty register. Their linked owners define record semantics; [Record helpers](record-helpers.md) owns ordinary mechanics and receipts. Apply [Timestamp policy](timestamp-policy.md) to actual events and [Evidence](evidence-and-checkpoints.md) to governing versions; status/time labels alone are not substantive authority.
+
+Before storing requests, dialogue, evidence or other records, establish authorized storage and later commit/share boundaries for their sensitivity. Keep restricted originals in authorized private storage with recoverable access-controlled references; do not retain credentials or unrelated personal data for completeness. Missing necessary storage or Reviewer access blocks affected work. `published/` names a result area, not permission for external publication.
+
+## Information ownership
+
+Brief owns the problem, outcome and obligations; Plan owns strategy and planned verification; Execution Plan owns operational execution status after launch. Ledger Events own actual historical transitions; its Pointer owns concise current navigation. Human Decisions owns authority, Agentic Decisions owns material autonomous rationale/dispositions, and Risk Tripwires owns risk definitions. Each new review round has one Reviewer-authored original response and acceptance scope under [Review protocol](review-protocol.md); the Executor records pending intent, invocation facts and later dispositions in the Ledger, not a second envelope or edits to the original. Evidence owns results. Context indexes are navigation, not synchronized runtime dashboards. Historical Discovery reports remain as-of their actual work.
+
+Reference an owning fact instead of maintaining its current narrative in several artifacts. A transition may need a real operational-status change and a distinct historical event; it does not require rewriting strategic documents, indexes and prior reports merely to repeat the phase or review decision. Correct genuine inaccuracies and broken necessary navigation explicitly, preserving reviewed history.
 
 ## Proportionate documentation
 
@@ -47,19 +57,25 @@ Preserve the original human request verbatim in request.md or via an authorized 
 ## Task Brief — WHAT / WHY
 
 Human-readable structure (the three required level-two sections below follow the header in the stated order):
-- Header: Task ID, Draft/Approved (or explicit effective revision status), Created and Last Updated UTC (`YYYY-MM-DD HH:mm:ssZ`). Created is fixed; use known provenance or label unknown. Update Last Updated on document edits.
+
+- Root `# Task Brief`; leading metadata list: **Task**, **Title**, **Status**, **Created**, **Last Updated**, **Objective ID High-Water Mark**. Status is Draft/Approved/Accepted under policy or explicit revision status, never authority by itself. Created is fixed full UTC or explicit `unknown`; init captures current creation time. Helpers maintain Last Updated and the monotonic high-water mark on actual content edits; a no-op preserves status/time. Real content edits produce Draft; actual acceptance is filed under Human Decisions and review evidence, with informational header changes only from that evidence.
 - A separate required level-two Markdown section: `## Task`, `## Problem`, `## Research Question` or `## Hypothesis` (choose the applicable framing). State what needs to be addressed and why.
 - `## Intended Outcome`: a separate required level-two section stating the desired result at an appropriate abstraction (no assumed positive scientific finding). Problem/framing states why the Task exists; Intended Outcome states the result; Objectives collectively operationalize it as concrete obligations. Outcome must be clear enough to assess the combined Objectives, not duplicate their detail. Assess coverage of the original Problem by Outcome and Objectives together within authorized scope. Do not combine it with the preceding section.
-- `## Objectives`: a separate required level-two section following Intended Outcome. `### O01 — Name` etc. Each states the human-level obligation, **Dependencies** (one required input per item, referenced O-ID or external prerequisite; say none if none), then **References** (source, precise locator and why it establishes the requirement).
+- `## Objectives`: a separate required level-two section following Intended Outcome. `### O01 | Name` etc., with `#### Obligation`, `#### Dependencies`, then `#### References`. Obligation states the human-level commitment. Dependencies are list items, one required input per item: start with its O-ID for a local dependency or `External:` for an outside reference; say `None.` when none. References identify source, precise locator and why it establishes the requirement.
 - Shared scope, exclusions and constraints; Objective-specific exceptions beside that Objective. Preserve any human-required use of particular Tools or Skills as an applicable constraint, not merely a suggested method.
-- References source register: **Authoritative** (human-designated governing sources/amendments, precedence/conflicts) and **Context** (prior results, drafts and unconfirmed material). Draft classification is proposed until approved.
+- `## References` source register: `### Authoritative` (human-designated governing sources/amendments, precedence/conflicts) and `### Context` (prior results, drafts and unconfirmed material). Draft classification is proposed until accepted. For a composed Task identify the consumer Skill revision and applicable templates ([Task Definition](task-definition.md#consumer-templates-and-the-bounded-task)); they are inputs, not authority by themselves.
 - Genuine decisions requiring confirmation only.
 
 ## Task Plan — strategic HOW
 
-Same header plus link to corresponding Brief. Include a single `## Reviewer Profiles` section per [Reviewers](reviewers.md), then overall strategy, an optional `## Tools & Skills` section for shared or cross-cutting choices, Objectives, shared decisions/limitations and real pending choices as relevant.
+Root `# Task Plan`; same metadata except **Tool ID High-Water Mark** replaces the Brief allocation field, plus **Task Brief** linking the corresponding document. Include a single `## Reviewer Profiles` section per [Reviewers](reviewers.md), a required `## Checkpointing` section, `## Overall strategy`, an optional `## Tools & Skills` section for shared or cross-cutting choices, `## Objectives`, shared decisions/limitations, `## References` with Authoritative/Context subsections, and real pending choices as relevant.
 
-Match every top-level Brief Objective ID **and exact name** one-to-one. Each Objective contains:
+Reviewer Profiles is runtime configuration co-located in Plan, not strategic definition content. Its confirmed profile-only changes preserve unchanged strategic acceptance under Reviewers; status preservation by a helper is mechanical, not authorization or evidence of model support.
+
+Checkpointing contains exactly `Git` or `Disabled by human`. Recommend Git; absence of a repository does not select Disabled automatically. Disabling or changing mode requires an actual human decision in Human Decisions, not a helper receipt or a Plan label alone. Plan owns the current mode; Human Decisions owns its authority. Preserve prior versions and decisions rather than silently migrating historical Tasks. [Evidence](evidence-and-checkpoints.md) owns the mode-specific preservation and recovery guarantees.
+
+Match every top-level Brief Objective ID **and exact name** one-to-one using `### O01 | Name`. Each Objective contains the following level-four subsections (Tools & Skills only where applicable):
+
 - **Dependencies:** required previous Objective outputs/external inputs, one per item.
 - **Strategy:** essential methods, alternatives, rationale and trade-offs.
 - **Tools & Skills** (where applicable): material choices specific to this Objective, not repetitions of applicable Task-level choices.
@@ -72,8 +88,18 @@ Match every top-level Brief Objective ID **and exact name** one-to-one. Each Obj
 
 Explicitly identify strategically significant tools, frameworks and additional Skills in the applicable block. State each one's purpose, applicable Objectives or activity scope (Task-level does not necessarily mean every activity), and material constraints, outputs or evidence implications where relevant. Objective-level choices supplement shared choices; identify any justified exception explicitly and resolve conflicts before acceptance. Omit empty blocks and avoid listing routine commands, interchangeable utilities or every library. Distinguish proposed choices from established or human-required ones; assess availability, suitability and compatibility proportionately during Definition. Selection does not itself grant access, disclosure, installation, external-action or other permissions. Apply additional Skills only within their accepted scope, project rules, human authority and this lifecycle's Single Focus, independent review and checkpoint requirements. If a workflow cannot be applied compatibly, resolve the conflict or block affected work; do not bypass either a human requirement or a lifecycle gate. Preserve required workflows and their evidence without duplicating external artifacts; reference them from existing Task records. No particular tool or additional Skill is mandatory by default.
 
+Each Plan tool choice has a document-local identity: `### TS001 | Name` beneath Task-level Tools & Skills, or `##### TS002 | Name` beneath an Objective's `#### Tools & Skills`. Purpose, scope and constraints remain flexible Markdown. Helpers allocate IDs from the Plan high-water mark; deleting choices does not recycle IDs.
+
 Omit empty boilerplate; explain no dependencies/check separately applicable where useful. Allocate stable O-IDs monotonically; never recycle retired IDs. Resolve contradictory, circular or missing strategic prerequisites. Do not silently add Objectives, import past decisions as binding or defer major methodology to the Execution Plan. No fine-grained steps, runtime state or Executor profile in Task Plan.
 
+### Addressed draft maintenance
+
+Initialize individual documents explicitly and maintain Objectives, content/source sections and Plan tool choices through [Brief and Plan edits](record-helpers/documents.md). Use full-document reads when the whole definition matters; addressed reads return semantic regions and update bases, not an abbreviated governing document. Preserve unrelated content and recoverable approved versions. Partial drafts are legitimate during Definition: receipts expose missing required content and known counterpart ID/name gaps, never approval or final completeness.
+
+Objective deletion is supported when actual scope authority and approval-impact rules permit it. Resolve declared local dependents first; no cascading, renumbering, automatic counterpart edit or erasure of original requests/evidence. Independently assess other semantic references and governing impact. Brief allocates O-IDs; Plan uses the matching Brief identities/names. Source register and consumer-specific sections may be addressed without rewriting the document. Helpers maintain mechanics; source classification, scope and strategic judgments remain with the Executor/human. Header filing, original dialogue, indexes and Execution Plan edits remain under their owning contracts, not general document CRUD.
+
 ## Source navigation
+
+Task-wide supplied inputs use Task-root `00-references/` by default when a local copy/link is needed. Existing explicit human/project mappings remain authoritative; do not migrate `01-task/references/` or other established locations automatically. Link an existing authorized source instead of copying it merely to fill the layout. Reuse relevant previous Tasks as identified Context sources, not inherited decisions or authority, and verify claims proportionately before reliance. Storage, sensitivity and access rules above still apply.
 
 Preserve human references or link their authoritative location; corrections are explicit amendments, never edits to the original source. Discovered sources are evidence/context, not automatic instructions. Use local relative links and actual heading anchors; for PDF use supported page fragments or page locators, for notebooks use supported cell/section links or cell number/ID, for other artifacts use precise format-appropriate locators. External sources use stable URLs with date/version as relevant. If a deep link is unsupported, use file link and human-readable location; never invent one. A reference explains its role. Use only material spans, not unnecessary copies. Sources need recoverable identity; if unavailable, label the gap. [Examples](examples/README.md) are optional illustrations.

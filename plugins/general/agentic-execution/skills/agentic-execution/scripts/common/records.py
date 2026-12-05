@@ -1,0 +1,255 @@
+"""Collection contracts and sufficient read-back receipts."""
+
+from dataclasses import dataclass
+import os
+from pathlib import Path
+import re
+
+from common.markdown import Markdown, body, heading_line, metadata, metadata_text, single
+from common import storage, timing
+from common.storage import RecordError
+
+SPECS = {
+    "ledger": ("LE", "Task Ledger", "Events", "task-ledger.md", (), ("Event",)),
+    "human": ("HD", "Human Decisions", "Decisions", "human-decisions.md",
+              ("Actor", "Scope", "Disposition"), ("Decision", "Basis")),
+    "agentic": ("AD", "Agentic Decisions", "Decisions", "agentic-decisions.md",
+                ("Phase", "Scope"), ("Decision", "Rationale")),
+    "risk": ("RT", "Risk Tripwires", "Risks", "risk-tripwires.md",
+             ("Scope", "Status"), ("Risk", "Trigger", "Response")),
+    "observations": ("OBS", "Observations", "Observations", "99-observability/observations.md",
+                     ("Recorded At",), ("Observation",)),
+}
+
+
+@dataclass
+class Record:
+    identity: str
+    title: str
+    heading: object
+    fields: dict
+
+
+def pointer(value):
+    body(value, 7)
+    values, rest = metadata(value)
+    if rest.strip() or not {"Phase", "Focus", "Next"} <= values.keys() or not values.keys() <= {
+            "Phase", "Focus", "Next", "Pending", "Blocker", "Suspended"}:
+        raise RecordError("pointer requires Phase/Focus/Next and only permitted conditional fields")
+    if len(value.split()) > 150:
+        raise RecordError("pointer exceeds the 150-word budget")
+    return metadata_text(values)
+
+
+def parse(data, kind):
+    prefix, title, marker, _, required, blocks = SPECS[kind]
+    doc = Markdown(data)
+    if not doc.headings or doc.headings[0].start != 0 or doc.headings[0].level != 1 or doc.headings[0].title != title:
+        raise RecordError("unexpected collection title", "invalid_structure")
+    section = doc.section(marker, 2)
+    if section.stop != len(data) or any(h.level == 1 for h in doc.headings[1:]):
+        raise RecordError("collection must be the final top-level section", "invalid_structure")
+    preamble_end = section.start
+    if kind == "ledger":
+        recovery = doc.section("Current Recovery Pointer", 2)
+        if recovery.stop != section.start:
+            raise RecordError("pointer must immediately precede Events", "invalid_structure")
+        pointer(doc.content(recovery))
+        preamble_end = recovery.start
+    records, last = {}, 0
+    candidates = [h for h in doc.headings if h.level == 3 and h.start > section.start]
+    first = candidates[0].start if candidates else section.stop
+    if data[section.body_start:first].strip():
+        raise RecordError("unexpected content before collection records", "invalid_structure")
+    for h in doc.headings:
+        if h.start < section.start and re.match(r"(?:LE|HD|AD|RT|OBS)\d+\b", h.title):
+            raise RecordError("record outside canonical collection", "invalid_structure")
+    identity_pattern = r"[*_`]*(?:LE|HD|AD|RT|OBS)[0-9]+(?![A-Za-z0-9])"
+    for offset, line in doc.visible_lines:
+        if offset >= preamble_end:
+            break
+        if (re.match(r"^\s*(?:(?:[-*+]|[0-9]+[.)])\s+)+(?:\[[ xX]\]\s+)?" + identity_pattern, line)
+                or re.match(r"^\s*" + identity_pattern + r"[*_`]*\s*(?:\||[-\u2013\u2014])", line)
+                or (line.lstrip().startswith("|") and re.search(r"\|\s*" + identity_pattern, line))):
+            raise RecordError("record outside canonical collection", "invalid_structure")
+    for h in candidates:
+        match = re.fullmatch(re.escape(prefix) + r"([0-9]{3,}) \| (.+)", h.title)
+        if not match:
+            raise RecordError("expected an ID | Title record heading", "invalid_structure")
+        number, title = int(match[1]), single(match[2])
+        identity = f"{prefix}{number:03d}"
+        if match[1] != f"{number:03d}" or number <= last or (last and number != last + 1):
+            raise RecordError("duplicate, nonmonotonic or gapped record ID", "invalid_structure")
+        fields, semantic = metadata(doc.content(h))
+        if not set(required) <= fields.keys():
+            raise RecordError("missing required record metadata", "invalid_structure")
+        if kind == "observations":
+            if timing.precision(fields["Recorded At"]) != "full":
+                raise RecordError("recording time must have full precision", "invalid_structure")
+        elif kind != "risk":
+            timing.validate(fields)
+        body(semantic, 4)
+        semantic_doc = Markdown((semantic.replace("\r\n", "\n").strip("\n") + "\n").encode())
+        if not semantic_doc.headings or semantic_doc.headings[0].start != 0 or semantic_doc.headings[0].level != 4:
+            raise RecordError("semantic content must start with a level-four section", "invalid_structure")
+        for name in blocks:
+            if not semantic_doc.content(semantic_doc.section(name, 4)).strip():
+                raise RecordError("empty semantic section: " + name, "invalid_structure")
+        records[identity] = Record(identity, title, h, fields)
+        last = number
+    return doc, records, f"{prefix}{last + 1:03d}"
+
+
+def target(task_dir, kind, override=None):
+    task_dir = Path(task_dir).absolute()
+    if not task_dir.is_dir():
+        raise RecordError("Task Directory must already exist", "unsafe_target")
+    path = Path(override) if override else Path(SPECS[kind][3])
+    return path.absolute() if path.is_absolute() else task_dir / path
+
+
+def locator(path, task_dir):
+    return os.path.relpath(path, Path(task_dir).absolute()).replace(os.sep, "/")
+
+
+def result_record(doc, item, version=False):
+    result = {"id": item.identity, "title": item.title, "locator": item.heading.title,
+              "metadata": item.fields, "markdown": doc.record(item.heading)}
+    if version:
+        result["version"] = storage.digest(doc.data[item.heading.start:item.heading.end])
+    return result
+
+
+def initialize(task_dir, kind, content="", override=None):
+    path = target(task_dir, kind, override)
+    _, title, marker, _, _, _ = SPECS[kind]
+    text = f"# {title}\n\n"
+    if kind == "ledger":
+        text += "## Current Recovery Pointer\n\n" + pointer(content) + "\n\n"
+    text += f"## {marker}\n"
+    data = text.encode("utf-8")
+    parse(data, kind)
+    try:
+        storage.create(path, data)
+    except RecordError as exc:
+        exc.artifact = locator(path, task_dir)
+        raise
+    return {"status": "initialized", "operation": "init", "artifact": locator(path, task_dir),
+            "markdown": text, "verification": {"read_back_matched": True, "exclusive_creation": True}}
+
+
+def add(task_dir, kind, title, semantic, fields, override=None, create=False):
+    path = target(task_dir, kind, override)
+    single(title)
+    body(semantic, 4)
+    try:
+        snapshot = storage.load(path)
+    except FileNotFoundError:
+        if kind != "observations" or not create:
+            raise
+        fields = {"Recorded At": timing.capture("now")["Time"]}
+        text = "# Observations\n\n## Observations\n\n"
+        text += heading_line(3, "OBS001 | " + title) + f"\n{metadata_text(fields)}\n\n#### Observation\n\n{body(semantic, 4)}\n"
+        doc, items, _ = parse(text.encode(), kind)
+        try:
+            path.parent.mkdir(mode=0o700, exist_ok=True)
+            storage.create(path, text.encode())
+        except RecordError as exc:
+            exc.artifact, exc.candidate_id = locator(path, task_dir), "OBS001"
+            raise
+        return {"status": "appended", "operation": "append", "artifact": locator(path, task_dir),
+                "record": result_record(doc, items["OBS001"]),
+                "verification": {"read_back_matched": True, "exclusive_creation": True}}
+    doc, _, identity = parse(snapshot.data, kind)
+    if kind == "observations":
+        fields = {"Recorded At": timing.capture("now")["Time"]}
+    if kind in ("ledger", "observations"):
+        semantic = "#### " + SPECS[kind][5][0] + "\n\n" + body(semantic, 4)
+    text = heading_line(3, identity + " | " + title) + f"\n{metadata_text(fields)}\n\n{body(semantic, 4)}\n"
+    record_bytes = text.encode("utf-8").replace(b"\n", doc.newline)
+    suffix = (b"" if snapshot.data.endswith(doc.newline * 2) else doc.newline) + record_bytes
+    after = snapshot.data + suffix
+    parsed, records, _ = parse(after, kind)
+    try:
+        storage.append(snapshot, suffix)
+    except RecordError as exc:
+        exc.artifact = locator(path, task_dir)
+        exc.candidate_id = identity
+        raise
+    return {"status": "appended", "operation": "append", "artifact": locator(path, task_dir),
+            "record": result_record(parsed, records[identity], kind == "risk"),
+            "verification": {"read_back_matched": True, "history_bytes_preserved": True}}
+
+
+def read(task_dir, kind, identities=(), last=None, listing=False, all_records=False, override=None, only_pointer=False):
+    path = target(task_dir, kind, override)
+    snapshot = storage.load(path)
+    doc, records, _ = parse(snapshot.data, kind)
+    if only_pointer:
+        h = doc.section("Current Recovery Pointer", 2)
+        return {"status": "read", "operation": "read", "artifact": locator(path, task_dir),
+                "selection": "pointer", "markdown": doc.record(h)}
+    if sum((bool(identities), last is not None, listing, all_records)) != 1:
+        raise RecordError("choose IDs, --last, --list or --all")
+    if last is not None and last <= 0:
+        raise RecordError("--last must be positive")
+    if len(identities) != len(set(identities)) or set(identities) - records.keys():
+        raise RecordError("duplicate or unknown requested ID", "unknown_id")
+    selected = list(records)
+    if identities:
+        selected = [i for i in selected if i in identities]
+    elif last is not None:
+        selected = selected[-last:]
+    payload = [result_record(doc, records[i], kind == "risk") for i in selected]
+    if listing:
+        for item in payload:
+            del item["markdown"]
+    return {"status": "read", "operation": "read", "artifact": locator(path, task_dir),
+            "selection": {"ids": list(identities), "last": last, "list": listing, "all": all_records},
+            "coverage": {"total_records": len(records), "selected_records": len(selected),
+                         "full_collection": len(selected) == len(records) and not listing}, "records": payload}
+
+
+def update_risk(task_dir, identity, title, semantic, fields, expected_version, override=None):
+    path = target(task_dir, "risk", override)
+    snapshot = storage.load(path)
+    doc, items, _ = parse(snapshot.data, "risk")
+    if identity not in items:
+        raise RecordError("unknown requested ID", "unknown_id")
+    h = items[identity].heading
+    old = snapshot.data[h.start:h.end]
+    if storage.digest(old) != expected_version:
+        raise RecordError("risk section changed; read and reconcile", "stale_version")
+    text = heading_line(3, identity + " | " + single(title)) + f"\n{metadata_text(fields)}\n\n{body(semantic, 4)}\n"
+    replacement = text.encode().replace(b"\n", doc.newline)
+    after = snapshot.data[:h.start] + replacement + snapshot.data[h.end:]
+    parsed, items, _ = parse(after, "risk")
+    if after != snapshot.data:
+        try:
+            storage.replace(snapshot, after)
+        except RecordError as exc:
+            exc.artifact, exc.candidate_id = locator(path, task_dir), identity
+            raise
+    return {"status": "unchanged" if after == snapshot.data else "updated", "operation": "update",
+            "artifact": locator(path, task_dir), "record": result_record(parsed, items[identity], True),
+            "verification": {"read_back_matched": True, "unaffected_bytes_preserved": True}}
+
+
+def set_pointer(task_dir, content, override=None):
+    path = target(task_dir, "ledger", override)
+    snapshot = storage.load(path)
+    doc, _, _ = parse(snapshot.data, "ledger")
+    h = doc.section("Current Recovery Pointer", 2)
+    replacement = ("## Current Recovery Pointer\n\n" + pointer(content) + "\n").encode().replace(b"\n", doc.newline)
+    after = snapshot.data[:h.start] + replacement + snapshot.data[h.end:]
+    parsed, _, _ = parse(after, "ledger")
+    if after != snapshot.data:
+        try:
+            storage.replace(snapshot, after)
+        except RecordError as exc:
+            exc.artifact = locator(path, task_dir)
+            raise
+    return {"status": "unchanged" if after == snapshot.data else "updated", "operation": "pointer-set",
+            "artifact": locator(path, task_dir), "markdown": parsed.record(parsed.section("Current Recovery Pointer", 2)),
+            "verification": {"read_back_matched": True, "history_bytes_preserved": True,
+                             "unaffected_bytes_preserved": True}}

@@ -1,0 +1,36 @@
+# Neutral example of a replay configuration. Copy to a Git-ignored name such as `runs/replay.local.toml`
+# and replace the placeholder paths with your own preserved, protected evidence. Relative paths resolve
+# against this file's directory. Nothing here is read from or written to the preserved evidence.
+public_metrics = "<private-results>/<version>/<research>/data/metrics.json"   # historical measurements to compare against (optional)
+controller_index = "<preserved>/controller/controller-activity-index.jsonl"  # derived controller usage index (optional)
+probe = "<preserved>/<probe-trial>"           # wake-probe trial; required when the publication lists probe contexts
+# probe_expected_status = "capability_observed"   # set from the published probe conclusion, required with published probe contexts
+# file_read_summary / artifact_growth default to file-read-summary.json / artifact-growth.json beside public_metrics.
+# legacy_cli_root = "<preserved>/<cli-campaign>"           # optional legacy CLI traces
+# prior_campaign_summary = "<private-results>/<...>/prior-campaign-summary.json"
+#
+# Pass/fail (exit 0/1): every published mechanical measure, context and condition must be reproduced exactly or
+# carry an explicit, mechanically justified category (explained coverage difference, not covered by the preserved
+# index, not mechanically reconstructable, derived reconciliation, documented coverage limitation). Anything
+# unreproduced, unexplained or an undocumented coverage shortfall (`coverage_shortfall_unverified`) fails.
+# A pass is not a claim of complete reproduction: `replay.json` -> `reproduction` keeps the categories apart.
+
+# Optional: independently documented edge gaps. State the edge and number of omitted responses established
+# by the cited evidence. Token values may not be supplied. An unexplained count or tool-call difference fails.
+# [controller_coverage_limitations.index-endpoint]
+# windows = ["<published window id>"]
+# basis = "<what documents the limitation, e.g. a public methodology statement>"
+# edge = "end"
+# missing_responses = 1
+# Adjacent windows with equal endpoint labels are only additive if the publication defines them as disjoint cuts.
+# [controller_disjoint_windows]
+# windows = ["<first published cut>", "<next published cut>"]
+# basis = "<published definition of the partition>"
+
+[trials.Baseline]            # alias must match the published condition name for comparison
+path = "<preserved>/<baseline-trial>"        # directory with client-home/sessions, protocol-*.jsonl, thread-start.json
+workspace = "<preserved>/<baseline-trial>/workspace"   # optional: enables artifact-growth metrics
+
+[trials.Candidate]
+path = "<preserved>/<candidate-trial>"
+workspace = "<preserved>/<candidate-trial>/workspace"

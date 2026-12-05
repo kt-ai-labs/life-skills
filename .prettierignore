@@ -12,3 +12,7 @@ bun.lockb
 
 # Local Python virtual environment
 .venv/
+
+runs/
+plugins/general/agentic-execution/evals/results/
+plugins/general/agentic-execution/evals/analysis/
