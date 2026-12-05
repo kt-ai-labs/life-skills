@@ -133,3 +133,35 @@ Before discretionary model escalation, review relevant sources already authorize
 **Status:** Current; cross-phase validation remains pending
 
 **Overrides:** [D-007](#d-007-provider-payment-follow-up) for eligibility outcomes and receipt blocking. Add a conditional outcome when terms and currently checkable facts are established but a known future requirement remains. The terms-review task may close with that condition recorded; the receipt task stays on its supported date or trigger and repeats the condition. Unresolved terms or qualifying facts keep eligibility open and receipt blocked; established ineligibility closes receipt as not applicable. User intent or receipt of an early payment does not prove a future condition fulfilled. Describe forfeiture or recovery only where the contract supports it.
+
+### D-021: Text-first phase confirmation
+
+**Status:** Current
+
+For the Phase 0.2-to-Phase 1 confirmation, present the address and source, consumption basis, research sources, and default criteria together in concise, ordinary chat text. End with one explicit text instruction: reply `Continue` to proceed or provide corrections in free text. Do not use a multi-question UI for this review. Accept voice-transcribed corrections, organize them into the relevant settings, and ask follow-up questions only when an ambiguity materially affects configuration. Do not begin Phase 1 without explicit continuation.
+
+## 2026-11-07
+
+### D-022: Unavailable review distribution
+
+**Status:** Current
+
+If a provider-screening platform does not expose the one- and two-star distribution required by the review rule, exclude that entire platform from provider screening for the current run, warn the user that its providers will not count, and continue with the remaining sources by default without a blocking confirmation. The user may interrupt to stop or redirect. If the distribution is missing only for an individual provider, omit that provider from that source's list.
+
+### D-023: Finanztip absence warning
+
+**Status:** Current
+
+Check shortlisted providers for presence in Finanztip's Stromvergleich. If a provider is absent, warn the user, but do not automatically exclude it or treat absence as proof of a provider problem.
+
+### D-024: User-visible discovery configuration
+
+**Status:** Current
+
+Save the resolved Phase 0.2 discovery settings in a user-readable, editable Markdown artifact in the user's private workspace and use it as Phase 1 input. Keep the exact path and record structure open until implementation.
+
+### D-025: Consumer guidance and provider signals
+
+**Status:** Current
+
+At the start of Phase 1, check current accessible Verbraucherzentrale and Stiftung Warentest guidance on tariff choice, contract terms, provider risks, and comparison portals; Finanztip guidance may optionally supplement it. Record source dates and explain how relevant advice shapes the search strategy and filters. In the Phase 0.2 source summary, distinguish this guidance role from separate provider-specific signal checks. Stiftung Warentest, Verbraucherzentrale, Finanztip, Web Search, and Reddit may provide leads to verify; a mention alone is not an automatic knockout. Keep Finanztip Stromvergleich's provider-presence warning separate under [D-023](#d-023-finanztip-absence-warning).
