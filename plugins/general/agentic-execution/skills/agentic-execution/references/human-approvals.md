@@ -18,7 +18,7 @@ Clarification/approval requests create an input dependency, not a human-directed
 
 Apply partial answers and proceed with unaffected authorized work; ask only for unresolved necessary information. Rejected proposals are unavailable: revise within authority or ask about a materially different option. Refused approval/launch leaves its gate unpassed; record it without repeating unchanged requests or inferring assent. Respect actual scope: approval, launch, renewed authority and lifting pause/withdrawal are separately identifiable, never implied by an unrelated answer.
 
-After a Non-Progress Tripwire suspension, an unrelated answer is not direction to resume. Follow [Termination](recovery/termination.md#agent-initiated-suspension) and reconcile known pending operations on actual human-directed continuation.
+Ordinary corrective action under the [entrypoint's Non-Progress Tripwire](../SKILL.md) needs no renewed human authorization. After an actual suspension, an unrelated answer is not direction to resume. Follow [Termination](recovery/termination.md#agent-initiated-suspension) and reconcile known pending operations on actual human-directed continuation.
 
 ## Human review focus
 

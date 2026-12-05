@@ -2,7 +2,7 @@
 
 Read when a review/job may be pending, an actually required Git checkpoint is outstanding, or final acceptance/closure was interrupted. [Recovery](../state-and-recovery.md) first restores governing identity, authority and effective content. Reuse reliably current [Waiting and continuation](../waiting-and-continuation.md) and applicable harness guidance for pending operations.
 
-Known tripwire suspension still awaits human direction under [Termination](termination.md#agent-initiated-suspension); recovering an invocation or finding its completed response does not authorize continuation.
+For ordinary non-progress correction apply the [entrypoint's tripwire](../../SKILL.md) within existing authority and the pending contract below. An actual suspension still awaits human direction under [Termination](termination.md#agent-initiated-suspension); recovering an invocation or finding its completed response does not authorize continuation from suspension.
 
 ## Actual invocation and original
 

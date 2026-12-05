@@ -8,7 +8,7 @@ Paused work is resumable when still authorized and explicit authorized Resume is
 
 ## Agent-initiated suspension
 
-The entrypoint's Non-Progress Tripwire stops further execution and awaits human direction without diagnosing the loop or adding a recording prerequisite. Report known pending identities and uncertainty; suspension does not establish that an operation ended or was cancelled. Retain existing evidence and do not invent a human pause/HD decision. On human-directed continuation reconcile actual pending state and the suspension in existing authorized records under Recovery, then take the next enabled action. Neither recovery nor a reviewer completion notification alone lifts suspension. Human restrictions still take precedence.
+Apply the [entrypoint's Non-Progress Tripwire](../../SKILL.md) to distinguish ordinary autonomous correction from actual material suspension. Once suspended, stop affected execution and await human direction without adding a diagnostic or recording prerequisite. Report the pattern, concrete blocker, known pending identities and uncertainty; suspension does not establish that an operation ended or was cancelled. Retain existing evidence and do not invent a human pause/HD decision. On human-directed continuation reconcile actual pending state and the suspension in existing authorized records under Recovery, then take the next enabled action. Neither recovery, a reviewer completion notification, an unrelated human answer nor a diagnostic record lifts suspension. Human restrictions still take precedence.
 
 ## Abandonment
 
