@@ -291,7 +291,8 @@ def run_trial(trial: Path, *, authorization: dict[str, Any], credentials_source:
               stop_event: threading.Event | None = None, shutdown_grace_s: float = 30.0, request_timeout_s: float = 120.0,
               install_signal_handlers: bool = False) -> dict[str, Any]:
     """Run the persistent collector for one prepared trial until stopped. Returns the run record."""
-    trial = Path(trial)
+    # Keep symlinks visible to verify_prepared while anchoring paths before the client changes cwd.
+    trial = Path(os.path.abspath(trial))
     prepared = read_json(trial / "prepared.json")
     cas.require_live(authorization, prepared=prepared)
     if any((trial / name).exists() for name in CAPTURE_FILES):
@@ -335,8 +336,22 @@ def run_trial(trial: Path, *, authorization: dict[str, Any], credentials_source:
                                       env=cas.client_environment(kw["home"], kw["workspace"]), stderr_path=trial / "stderr.txt")
 
     p = paths(trial)
-    if p["dir"].exists():
-        raise EvalKitError("a controller session directory already exists for this trial; a new prepared trial is required")
+    if p["dir"].exists() or p["dir"].is_symlink():
+        allowed = {"decisions.jsonl", "decisions.jsonl.lock"}
+        if p["dir"].is_symlink() or not p["dir"].is_dir() or any(
+                f.name not in allowed or f.is_symlink() or not f.is_file() for f in p["dir"].iterdir()):
+            raise EvalKitError("a controller session directory already has runtime or unsafe state; a new prepared trial is required")
+        try:
+            rows = decisions._read(p["decisions"])
+            if any(not isinstance(r, dict) or r.get("schema") != decisions.SCHEMA or r.get("seq") != n
+                   or r.get("kind") not in decisions.KINDS or r.get("source") not in decisions.SOURCES
+                   or not isinstance(r.get("text"), str) or not r["text"].strip()
+                   or r.get("text_sha256") != sha256_text(r["text"])
+                   for n, r in enumerate(rows, 1)):
+                raise EvalKitError("invalid prelaunch decision log")
+            decisions.summary(p["decisions"])
+        except (ValueError, KeyError, TypeError) as exc:
+            raise EvalKitError("invalid prelaunch decision log") from exc
     workspace, home = trial / "workspace", trial / "client-home"
     cfg_src = exp_dir / "controller" / f"{prepared['condition']}.client-config.toml"
     expected_cfg = rt.get("client_config_sha256")

@@ -125,6 +125,11 @@ Existing trial client-home contents remain a launch refusal, not reusable startu
 
 The live route keeps **one App Server session per trial open across any number of turns**. `aeval.py run` is a foreground collector; a controller (human operator or a model-driven controller) acts from another shell through the controller-owned session directory `<experiment>/controller/sessions/<condition>/`.
 
+Relative trial paths are anchored before client startup; client working-directory and home paths are absolute.
+An existing session directory may contain only a valid prelaunch `decisions.jsonl` and its regular lock file,
+so actual authorization can be registered at the canonical location before launch. Existing runtime state,
+captures, client-home contents or symlinks still require a new prepared trial; no startup state is reused.
+
 ```sh
 # 1. collector (foreground; ends only on `stop`, SIGINT/SIGTERM, client exit or a collector error)
 python3 -B aeval.py run <exp>/trials/<cond> --condition <cond> --execute-live --authorized-by <who> \

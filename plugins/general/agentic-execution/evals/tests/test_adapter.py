@@ -310,6 +310,51 @@ class AdapterTests(unittest.TestCase):
         self.assertEqual([(r["kind"], r["subject"]) for r in decisions.effective(live.paths(trial)["decisions"])],
                          [("intervention", "turn_interrupt"), ("intervention", "session_stop")])
 
+    def test_relative_trial_paths_and_prelaunch_authorization(self):
+        trial = self.prepared_experiment(credentials=True)
+        log = live.paths(trial)["decisions"]
+        decisions.append(log, kind="authorization", source="human", text="Synthetic test authorization",
+                         provenance={"origin": "synthetic-test"})
+        original = log.read_bytes()
+        observed = {}
+
+        def factory(**kw):
+            observed.update(kw)
+            observed["environment"] = cas.client_environment(kw["home"], kw["workspace"])
+            return FakeTransport()
+
+        relative = Path(os.path.relpath(trial))
+        th, box = self.run_in_thread(relative, transport_factory=factory)
+        try:
+            self.wait_running(trial)
+            for name in ("trial", "workspace", "home"):
+                self.assertTrue(observed[name].is_absolute())
+            for name in ("HOME", "CODEX_HOME", "TMPDIR"):
+                self.assertTrue(Path(observed["environment"][name]).is_absolute())
+            self.assertEqual(log.read_bytes(), original)
+        finally:
+            live.wait_ack(trial, live.submit(trial, "stop"), timeout=5)
+            th.join(10)
+        self.assertNotIn("exc", box)
+        self.assertTrue(box["rec"]["credentials_removed"])
+        self.assertEqual(box["rec"]["credential_residue"], [])
+
+    def test_prelaunch_session_rejects_runtime_state_and_malformed_log(self):
+        trial = self.prepared_experiment()
+        d = live.session_dir(trial)
+        d.mkdir(parents=True)
+        for name, content in (("session.json", "{}"), ("decisions.jsonl", "{}\n")):
+            f = d / name
+            f.write_text(content)
+            with self.assertRaises(EvalKitError):
+                live.run_trial(trial, authorization=self.AUTH, transport_factory=lambda **k: FakeTransport())
+            self.assertFalse((trial / "client-home").exists())
+            self.assertEqual(f.read_text(), content)
+            f.unlink()
+        (d / "decisions.jsonl").symlink_to(self.root / "not-created")
+        with self.assertRaises(EvalKitError):
+            live.run_trial(trial, authorization=self.AUTH, transport_factory=lambda **k: FakeTransport())
+
     def test_stop_requested_during_startup_is_honored_before_the_initial_turn(self):
         import threading
         trial = self.prepared_experiment()
