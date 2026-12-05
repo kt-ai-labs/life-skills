@@ -55,6 +55,46 @@ def extended_attributes(path):
     raise RecordError("extended metadata inspection unavailable", "unsupported_metadata")
 
 
+def unsupported_extended_attributes(path):
+    # Provenance attribution is handled separately; other xattrs can carry
+    # security labels, quarantine state or resource data we cannot preserve.
+    allowed = ("com.apple.provenance", b"com.apple.provenance") if sys.platform == "darwin" else ()
+    return any(name not in allowed for name in extended_attributes(path))
+
+
+def provenance(path, create=None):
+    """Read macOS attribution, or create it without overwriting OS attribution."""
+    if sys.platform != "darwin":
+        return None
+    import ctypes
+    library = darwin_library()
+    name, path = b"com.apple.provenance", os.fsencode(path)
+    if create is not None:
+        setter = library.setxattr
+        setter.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_void_p,
+                           ctypes.c_size_t, ctypes.c_uint32, ctypes.c_int]
+        setter.restype = ctypes.c_int
+        # XATTR_NOFOLLOW | XATTR_CREATE: never overwrite newly assigned metadata.
+        if setter(path, name, create, len(create), 0, 3) != 0:
+            raise RecordError("cannot retain provenance attribution", "unsupported_metadata")
+    getter = library.getxattr
+    getter.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_void_p,
+                      ctypes.c_size_t, ctypes.c_uint32, ctypes.c_int]
+    getter.restype = ctypes.c_ssize_t
+    size = getter(path, name, None, 0, 0, 1)
+    if size < 0:
+        if ctypes.get_errno() in (getattr(errno, "ENOATTR", None), getattr(errno, "ENODATA", None)):
+            return None
+        raise RecordError("cannot read provenance attribution", "unsupported_metadata")
+    if not size:
+        return b""
+    buffer = ctypes.create_string_buffer(size)
+    actual = getter(path, name, buffer, size, 0, 1)
+    if actual < 0:
+        raise RecordError("cannot read provenance attribution", "unsupported_metadata")
+    return buffer.raw[:actual]
+
+
 def security(path):
     if sys.platform == "darwin":
         import ctypes
@@ -149,7 +189,7 @@ def writable(snapshot, replacing=False):
     if replacing:
         if hasattr(os, "geteuid") and info.st_uid != os.geteuid():
             raise RecordError("replacement requires the existing owner", "unsupported_metadata")
-        if extended_attributes(snapshot.path) or getattr(info, "st_flags", 0):
+        if unsupported_extended_attributes(snapshot.path) or getattr(info, "st_flags", 0):
             raise RecordError("replacement cannot preserve extended metadata", "unsupported_metadata")
         if os.name == "nt" and getattr(info, "st_file_attributes", 0) & ~(stat.FILE_ATTRIBUTE_ARCHIVE | stat.FILE_ATTRIBUTE_NORMAL):
             raise RecordError("replacement cannot preserve special file attributes", "unsupported_metadata")
@@ -205,26 +245,37 @@ def replace(snapshot, after):
         with os.fdopen(os.open(snapshot.path, flags), "r+b") as stream:
             if not os.path.samestat(snapshot.info, os.fstat(stream.fileno())):
                 raise RecordError("target replaced before update", "conflict")
+        original_provenance = provenance(snapshot.path)
         fd, name = tempfile.mkstemp(prefix=".ae-", dir=snapshot.path.parent)
         temporary = Path(name)
         with os.fdopen(fd, "wb") as stream:
             info = os.fstat(stream.fileno())
             if (info.st_uid, info.st_gid) != (snapshot.info.st_uid, snapshot.info.st_gid):
                 raise RecordError("replacement ownership differs", "unsupported_metadata")
-            if extended_attributes(temporary):
+            if unsupported_extended_attributes(temporary):
                 raise RecordError("replacement has extended metadata", "unsupported_metadata")
             if stream.write(after) != len(after):
                 raise OSError("partial temporary write")
             stream.flush()
             os.chmod(temporary, mode)
+            replacement_provenance = provenance(temporary)
+            if replacement_provenance is None and original_provenance is not None:
+                replacement_provenance = provenance(temporary, create=original_provenance)
+                if replacement_provenance != original_provenance:
+                    raise RecordError("replacement provenance differs", "unsupported_metadata")
             os.fsync(stream.fileno())
             info = os.fstat(stream.fileno())
         if stat.S_IMODE(info.st_mode) != mode or security(temporary) != snapshot.permissions:
             raise RecordError("replacement permissions differ", "unsupported_metadata")
         check(snapshot)
+        if (provenance(snapshot.path) != original_provenance
+                or provenance(temporary) != replacement_provenance):
+            raise RecordError("provenance changed before replacement", "conflict")
         state = "uncertain"
         os.replace(temporary, snapshot.path)
         check(Snapshot(snapshot.path, info, after, snapshot.permissions))
+        if provenance(snapshot.path) != replacement_provenance:
+            raise RecordError("replacement provenance differs", "conflict")
     except (OSError, ValueError) as exc:
         raise persistence_error(exc, state) from exc
     finally:
