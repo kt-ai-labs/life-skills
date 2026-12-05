@@ -1,0 +1,13 @@
+{
+  "name": "de-stromwechsel",
+  "displayName": "Jährlicher Stromwechsel (DE)",
+  "version": "0.1.5",
+  "description": "Research and simulate self-managed household electricity-provider switches in Germany, including tariffs, bonuses, reliability, and strategic reserves.",
+  "author": {
+    "name": "KT-AI Labs",
+    "url": "https://github.com/kt-ai-labs"
+  },
+  "repository": "https://github.com/kt-ai-labs/life-skills",
+  "license": "MIT",
+  "keywords": ["germany", "electricity", "utilities"]
+}

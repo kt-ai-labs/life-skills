@@ -1,0 +1,24 @@
+{
+  "name": "kt-ai-labs-life-skills",
+  "description": "Independent practical skills for everyday tasks. Codex and Claude Code.",
+  "owner": {
+    "name": "KT-AI Labs"
+  },
+  "plugins": [
+    {
+      "name": "de-stromwechsel",
+      "source": "./plugins/de/de-stromwechsel",
+      "description": "Research and plan household electricity-provider switches in Germany, including tariffs, bonuses, and switching risks."
+    },
+    {
+      "name": "browser-research",
+      "source": "./plugins/general/browser-research",
+      "description": "Efficient interactive website research that prefers isolated sessions and requires permission for personal browser profiles."
+    },
+    {
+      "name": "agentic-execution",
+      "source": "./plugins/general/agentic-execution",
+      "description": "Define and execute substantial tasks with bounded discovery, independent reviews, human approvals, evidence and durable recovery."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "browser-research",
+  "displayName": "Browser Research",
+  "version": "0.1.3",
+  "description": "Efficient interactive website research that prefers isolated sessions and requires permission for personal browser profiles.",
+  "author": {
+    "name": "KT-AI Labs",
+    "url": "https://github.com/kt-ai-labs"
+  },
+  "repository": "https://github.com/kt-ai-labs/life-skills",
+  "license": "MIT",
+  "keywords": ["browser", "research", "playwright", "web"]
+}
