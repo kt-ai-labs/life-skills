@@ -25,7 +25,7 @@ Applies only when the human explicitly invokes `docs-consistency`.
 - Bounded Task: repair documentation inconsistencies with the code version under audit, within the
   repository's documentation directory. Not in scope: code changes, publishing, merge requests.
 - Policies:
-  - Executor profile: recommended Claude Code Haiku Medium or Codex Luna Max (not required);
+  - Executor profile: recommended Claude Code Sonnet Medium or Codex Luna Max (not required);
     invocation supplies continuation for the invoking chat.
   - Reviewer profiles: all three roles Claude Code Opus High and Codex Sol High; both harnesses.
   - Task Brief acceptance: under policy if the Final Task Definition Reviewer finds it within scope.
