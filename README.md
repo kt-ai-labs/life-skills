@@ -61,6 +61,20 @@ Our [engineering principles and repository instructions](AGENTS.md) describe the
 
 Each plugin contains its own Skill instructions and references, with separate marketplace metadata for supported clients. Development records for Agentic Execution are maintained in [docs/agentic-execution](docs/agentic-execution/README.md).
 
+Python development dependencies are declared in [pyproject.toml](pyproject.toml), without packaging or installing this repository as a Python distribution. Synchronize an existing `.venv` while retaining additional installed packages using:
+
+```sh
+uv sync --inexact
+```
+
+Alternatively, use pip with dependency-group support:
+
+```sh
+.venv/bin/python -m pip install --group dev
+```
+
+PyYAML supports Skill frontmatter validation; it is not a runtime dependency of the distributed Skills.
+
 ## License
 
 MIT; see [LICENSE](LICENSE).

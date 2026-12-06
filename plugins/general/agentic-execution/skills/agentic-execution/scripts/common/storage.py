@@ -27,78 +27,29 @@ def ordinary(info):
                      & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0)))
 
 
-def darwin_library():
-    import ctypes
-    return ctypes.CDLL("/usr/lib/libSystem.B.dylib", use_errno=True)
-
-
-def extended_attributes(path):
-    if hasattr(os, "listxattr"):
-        return os.listxattr(path)
-    if sys.platform == "darwin":
-        import ctypes
-        api = darwin_library().listxattr
-        api.argtypes = [ctypes.c_char_p, ctypes.c_void_p, ctypes.c_size_t, ctypes.c_int]
-        api.restype = ctypes.c_ssize_t
-        size = api(os.fsencode(path), None, 0, 0)
-        if size < 0:
-            raise RecordError("cannot establish extended metadata", "unsupported_metadata")
-        if not size:
-            return []
-        buffer = ctypes.create_string_buffer(size)
-        actual = api(os.fsencode(path), buffer, size, 0)
-        if actual < 0:
-            raise RecordError("cannot read extended metadata", "unsupported_metadata")
-        return buffer.raw[:actual].split(b"\0")[:-1]
-    if os.name == "nt":
-        return []
-    raise RecordError("extended metadata inspection unavailable", "unsupported_metadata")
-
-
-def unsupported_extended_attributes(path):
-    # Provenance attribution is handled separately; other xattrs can carry
-    # security labels, quarantine state or resource data we cannot preserve.
-    allowed = ("com.apple.provenance", b"com.apple.provenance") if sys.platform == "darwin" else ()
-    return any(name not in allowed for name in extended_attributes(path))
-
-
-def provenance(path, create=None):
-    """Read macOS attribution, or create it without overwriting OS attribution."""
-    if sys.platform != "darwin":
-        return None
-    import ctypes
-    library = darwin_library()
-    name, path = b"com.apple.provenance", os.fsencode(path)
-    if create is not None:
-        setter = library.setxattr
-        setter.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_void_p,
-                           ctypes.c_size_t, ctypes.c_uint32, ctypes.c_int]
-        setter.restype = ctypes.c_int
-        # XATTR_NOFOLLOW | XATTR_CREATE: never overwrite newly assigned metadata.
-        if setter(path, name, create, len(create), 0, 3) != 0:
-            raise RecordError("cannot retain provenance attribution", "unsupported_metadata")
-    getter = library.getxattr
-    getter.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_void_p,
-                      ctypes.c_size_t, ctypes.c_uint32, ctypes.c_int]
-    getter.restype = ctypes.c_ssize_t
-    size = getter(path, name, None, 0, 0, 1)
-    if size < 0:
-        if ctypes.get_errno() in (getattr(errno, "ENOATTR", None), getattr(errno, "ENODATA", None)):
-            return None
-        raise RecordError("cannot read provenance attribution", "unsupported_metadata")
-    if not size:
-        return b""
-    buffer = ctypes.create_string_buffer(size)
-    actual = getter(path, name, buffer, size, 0, 1)
-    if actual < 0:
-        raise RecordError("cannot read provenance attribution", "unsupported_metadata")
-    return buffer.raw[:actual]
+def file_flags(info):
+    ordinary_attributes = (getattr(stat, "FILE_ATTRIBUTE_ARCHIVE", 0)
+                           | getattr(stat, "FILE_ATTRIBUTE_NORMAL", 0))
+    return (getattr(info, "st_flags", 0),
+            getattr(info, "st_file_attributes", 0) & ~ordinary_attributes)
 
 
 def security(path):
-    if sys.platform == "darwin":
+    if sys.platform in ("darwin", "linux"):
         import ctypes
-        library = darwin_library()
+        if sys.platform == "darwin":
+            library = ctypes.CDLL("/usr/lib/libSystem.B.dylib", use_errno=True)
+            acl_type = 0x100
+        else:
+            from ctypes.util import find_library
+            name = find_library("acl")
+            if not name:
+                raise RecordError("POSIX ACL inspection unavailable", "unsupported_metadata")
+            try:
+                library = ctypes.CDLL(name, use_errno=True)
+            except OSError as exc:
+                raise RecordError("POSIX ACL inspection unavailable", "unsupported_metadata") from exc
+            acl_type = 0x8000
         library.acl_get_file.argtypes = [ctypes.c_char_p, ctypes.c_int]
         library.acl_get_file.restype = ctypes.c_void_p
         library.acl_to_text.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_ssize_t)]
@@ -106,25 +57,36 @@ def security(path):
         library.acl_free.argtypes = [ctypes.c_void_p]
         library.acl_free.restype = ctypes.c_int
         ctypes.set_errno(0)
-        acl = library.acl_get_file(os.fsencode(path), 0x100)
+        acl = library.acl_get_file(os.fsencode(path), acl_type)
         if not acl:
             # Darwin uses ENOENT for an existing file without an extended ACL.
-            if ctypes.get_errno() == errno.ENOENT and Path(path).is_file():
+            if sys.platform == "darwin" and ctypes.get_errno() == errno.ENOENT and Path(path).is_file():
                 return b""
-            raise RecordError("cannot establish macOS ACL", "unsupported_metadata")
+            if sys.platform == "linux" and ctypes.get_errno() == errno.ENOTSUP:
+                return None
+            raise RecordError("cannot establish file ACL", "unsupported_metadata")
         text = None
         try:
+            if sys.platform == "linux":
+                # Mode-only ACLs are already covered by the ordinary mode checks.
+                library.acl_equiv_mode.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_uint)]
+                library.acl_equiv_mode.restype = ctypes.c_int
+                equivalent = library.acl_equiv_mode(acl, None)
+                if equivalent < 0:
+                    raise RecordError("cannot inspect POSIX ACL", "unsupported_metadata")
+                if equivalent == 0:
+                    return None
             size = ctypes.c_ssize_t()
             text = library.acl_to_text(acl, ctypes.byref(size))
             if not text:
-                raise RecordError("cannot read macOS ACL", "unsupported_metadata")
+                raise RecordError("cannot read file ACL", "unsupported_metadata")
             return ctypes.string_at(text, size.value)
         finally:
             if text:
                 library.acl_free(text)
             library.acl_free(acl)
     if os.name != "nt":
-        return None
+        raise RecordError("file access-control inspection unavailable", "unsupported_metadata")
     # Compare actual Windows owner/group/DACL; mode bits do not describe ACLs.
     import ctypes
     from ctypes import wintypes
@@ -156,6 +118,7 @@ def check(snapshot, expected=None):
     if (not ordinary(current) or not os.path.samestat(original, current)
             or (current.st_mode, current.st_uid, current.st_gid)
             != (original.st_mode, original.st_uid, original.st_gid)
+            or file_flags(current) != file_flags(original)
             or security(path) != snapshot.permissions
             or path.read_bytes() != (snapshot.data if expected is None else expected)):
         raise RecordError("target changed; reconcile before writing again", "conflict")
@@ -189,10 +152,8 @@ def writable(snapshot, replacing=False):
     if replacing:
         if hasattr(os, "geteuid") and info.st_uid != os.geteuid():
             raise RecordError("replacement requires the existing owner", "unsupported_metadata")
-        if unsupported_extended_attributes(snapshot.path) or getattr(info, "st_flags", 0):
-            raise RecordError("replacement cannot preserve extended metadata", "unsupported_metadata")
-        if os.name == "nt" and getattr(info, "st_file_attributes", 0) & ~(stat.FILE_ATTRIBUTE_ARCHIVE | stat.FILE_ATTRIBUTE_NORMAL):
-            raise RecordError("replacement cannot preserve special file attributes", "unsupported_metadata")
+        if any(file_flags(info)):
+            raise RecordError("replacement cannot preserve file flags", "unsupported_metadata")
     return mode
 
 
@@ -245,37 +206,32 @@ def replace(snapshot, after):
         with os.fdopen(os.open(snapshot.path, flags), "r+b") as stream:
             if not os.path.samestat(snapshot.info, os.fstat(stream.fileno())):
                 raise RecordError("target replaced before update", "conflict")
-        original_provenance = provenance(snapshot.path)
         fd, name = tempfile.mkstemp(prefix=".ae-", dir=snapshot.path.parent)
         temporary = Path(name)
         with os.fdopen(fd, "wb") as stream:
             info = os.fstat(stream.fileno())
             if (info.st_uid, info.st_gid) != (snapshot.info.st_uid, snapshot.info.st_gid):
                 raise RecordError("replacement ownership differs", "unsupported_metadata")
-            if unsupported_extended_attributes(temporary):
-                raise RecordError("replacement has extended metadata", "unsupported_metadata")
+            if file_flags(info) != file_flags(snapshot.info) or security(temporary) != snapshot.permissions:
+                raise RecordError("replacement access controls or file flags differ", "unsupported_metadata")
             if stream.write(after) != len(after):
                 raise OSError("partial temporary write")
+            if os.name == "nt":
+                os.chmod(temporary, mode)
+            else:
+                os.fchmod(stream.fileno(), mode)
             stream.flush()
-            os.chmod(temporary, mode)
-            replacement_provenance = provenance(temporary)
-            if replacement_provenance is None and original_provenance is not None:
-                replacement_provenance = provenance(temporary, create=original_provenance)
-                if replacement_provenance != original_provenance:
-                    raise RecordError("replacement provenance differs", "unsupported_metadata")
             os.fsync(stream.fileno())
             info = os.fstat(stream.fileno())
-        if stat.S_IMODE(info.st_mode) != mode or security(temporary) != snapshot.permissions:
-            raise RecordError("replacement permissions differ", "unsupported_metadata")
+        if (stat.S_IMODE(info.st_mode) != mode
+                or (info.st_uid, info.st_gid) != (snapshot.info.st_uid, snapshot.info.st_gid)
+                or file_flags(info) != file_flags(snapshot.info)
+                or security(temporary) != snapshot.permissions):
+            raise RecordError("replacement permissions, ownership or file flags differ", "unsupported_metadata")
         check(snapshot)
-        if (provenance(snapshot.path) != original_provenance
-                or provenance(temporary) != replacement_provenance):
-            raise RecordError("provenance changed before replacement", "conflict")
         state = "uncertain"
         os.replace(temporary, snapshot.path)
         check(Snapshot(snapshot.path, info, after, snapshot.permissions))
-        if provenance(snapshot.path) != replacement_provenance:
-            raise RecordError("replacement provenance differs", "conflict")
     except (OSError, ValueError) as exc:
         raise persistence_error(exc, state) from exc
     finally:

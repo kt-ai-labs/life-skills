@@ -206,8 +206,8 @@ class RecordCliTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.event(title="First\u2028Second")
 
-    @unittest.skipUnless(sys.platform == "darwin", "requires actual macOS ACL and xattr APIs")
-    def test_native_acl_and_extended_metadata_are_not_lost_on_replace(self):
+    @unittest.skipUnless(sys.platform == "darwin", "requires actual macOS ACL APIs")
+    def test_native_acl_is_not_lost_on_replace(self):
         acl_path = self.root / "acl-target.md"
         acl_path.write_bytes(b"original\n")
         acl_path.chmod(0o700)
@@ -217,14 +217,6 @@ class RecordCliTests(unittest.TestCase):
             storage.replace(storage.load(acl_path), b"replacement\n")
         self.assertEqual(storage.security(acl_path), acl)
         self.assertEqual(acl_path.read_bytes(), b"original\n")
-        xattr_path = self.root / "xattr-target.md"
-        xattr_path.write_bytes(b"original\n")
-        subprocess.run(["/usr/bin/xattr", "-w", "org.life-skills.synthetic", "fictional", str(xattr_path)], check=True, capture_output=True)
-        self.assertTrue(storage.extended_attributes(xattr_path))
-        with self.assertRaises(storage.RecordError):
-            storage.replace(storage.load(xattr_path), b"replacement\n")
-        self.assertEqual(xattr_path.read_bytes(), b"original\n")
-        self.assertTrue(storage.extended_attributes(xattr_path))
         self.assertEqual(list(self.root.glob(".ae-*")), [])
 
     def test_plain_replacement_preserves_mode_and_content(self):
@@ -236,28 +228,15 @@ class RecordCliTests(unittest.TestCase):
         self.assertEqual(path.stat().st_mode & 0o777, 0o640)
         self.assertEqual(list(self.root.glob(".ae-*")), [])
 
-    def test_target_and_temporary_extended_metadata_reject_replacement(self):
-        path = self.root / "task-ledger.md"
-        before = path.read_bytes()
-        for target in (path.name, ".ae-"):
-            with self.subTest(target=target), patch("common.storage.extended_attributes",
-                    side_effect=lambda candidate: ["synthetic.metadata"] if candidate.name.startswith(target) else []):
-                with self.assertRaises(storage.RecordError) as error:
-                    records.set_pointer(self.root, POINTER.replace("Read the supplied request", "Define scope"))
-            self.assertEqual(error.exception.code, "unsupported_metadata")
-            self.assertEqual(error.exception.write_state, "not_written")
-            self.assertEqual(path.read_bytes(), before)
-            self.assertEqual(list(self.root.glob(".ae-*")), [])
-
-    def test_metadata_inspection_and_temporary_fsync_failures_preserve_original(self):
+    def test_acl_inspection_and_temporary_fsync_failures_preserve_original(self):
         path = self.root / "task-ledger.md"
         before = path.read_bytes()
         for target in (path.name, ".ae-"):
             def unavailable(candidate):
                 if candidate.name.startswith(target):
                     raise storage.RecordError("synthetic inspection failure", "unsupported_metadata")
-                return []
-            with self.subTest(target=target), patch("common.storage.extended_attributes", side_effect=unavailable):
+                return None
+            with self.subTest(target=target), patch("common.storage.security", side_effect=unavailable):
                 with self.assertRaises(storage.RecordError) as error:
                     records.set_pointer(self.root, POINTER.replace("Read the supplied request", "Define scope"))
             self.assertEqual(error.exception.write_state, "not_written")
