@@ -15,7 +15,7 @@
     "format": "prettier --write ."
   },
   "devDependencies": {
-    "prettier": "^3.9.10"
+    "prettier": "^3.10.2"
   },
   "license": "MIT"
 }

@@ -1,0 +1,54 @@
+{
+  "provenance": "Independently authored fictional tool-library loan log for this public repository; no real library, person or transaction.",
+  "as_of_date": "2027-03-31",
+  "policy": {
+    "loan_period_days": 14,
+    "grace_days": 2,
+    "daily_fee_cents": 50,
+    "fee_cap_cents": 600
+  },
+  "loans": [
+    {
+      "loan_id": "L01",
+      "item": "drill",
+      "borrowed_on": "2027-02-01",
+      "returned_on": "2027-02-14"
+    },
+    {
+      "loan_id": "L02",
+      "item": "ladder",
+      "borrowed_on": "2027-02-10",
+      "returned_on": "2027-03-01"
+    },
+    {
+      "loan_id": "L03",
+      "item": "saw",
+      "borrowed_on": "2027-01-20",
+      "returned_on": "2027-02-20"
+    },
+    {
+      "loan_id": "L04",
+      "item": "sander",
+      "borrowed_on": "2027-03-02",
+      "returned_on": "2027-03-18"
+    },
+    {
+      "loan_id": "L05",
+      "item": "jigsaw",
+      "borrowed_on": "2027-03-01",
+      "returned_on": null
+    },
+    {
+      "loan_id": "L06",
+      "item": "clamps",
+      "borrowed_on": "2027-03-20",
+      "returned_on": null
+    },
+    {
+      "loan_id": "L07",
+      "item": "hedge-trimmer",
+      "borrowed_on": "2027-03-10",
+      "returned_on": "2027-03-27"
+    }
+  ]
+}

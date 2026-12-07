@@ -1,0 +1,5 @@
+runs/
+results/
+analysis/
+*.local.toml
+*.local.json

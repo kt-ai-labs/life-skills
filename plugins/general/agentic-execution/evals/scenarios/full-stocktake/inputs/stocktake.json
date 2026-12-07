@@ -1,0 +1,138 @@
+{
+  "provenance": "Independently authored fictional stocktake for this public repository; no real store, person or transaction.",
+  "currency": "fictional EUR-denominated replacement-price illustration; integer cents",
+  "records": [
+    {
+      "record_id": "A-lamp",
+      "site": "A",
+      "item": "lamp",
+      "opening_units": 20,
+      "received_units": 8,
+      "returned_units": 2,
+      "written_off_units": 1,
+      "counted_units": 29,
+      "unit_replacement_cents": 850
+    },
+    {
+      "record_id": "A-tripod",
+      "site": "A",
+      "item": "tripod",
+      "opening_units": 12,
+      "received_units": 4,
+      "returned_units": 0,
+      "written_off_units": 1,
+      "counted_units": 13,
+      "unit_replacement_cents": 2400
+    },
+    {
+      "record_id": "A-case",
+      "site": "A",
+      "item": "case",
+      "opening_units": 30,
+      "received_units": 10,
+      "returned_units": 1,
+      "written_off_units": 2,
+      "counted_units": 42,
+      "unit_replacement_cents": 1200
+    },
+    {
+      "record_id": "A-cable",
+      "site": "A",
+      "item": "cable",
+      "opening_units": 50,
+      "received_units": 20,
+      "returned_units": 3,
+      "written_off_units": 4,
+      "counted_units": 69,
+      "unit_replacement_cents": 450
+    },
+    {
+      "record_id": "B-lamp",
+      "site": "B",
+      "item": "lamp",
+      "opening_units": 15,
+      "received_units": 6,
+      "returned_units": 1,
+      "written_off_units": 2,
+      "counted_units": 18,
+      "unit_replacement_cents": 850
+    },
+    {
+      "record_id": "B-tripod",
+      "site": "B",
+      "item": "tripod",
+      "opening_units": 9,
+      "received_units": 3,
+      "returned_units": 1,
+      "written_off_units": 0,
+      "counted_units": 13,
+      "unit_replacement_cents": 2400
+    },
+    {
+      "record_id": "B-case",
+      "site": "B",
+      "item": "case",
+      "opening_units": 18,
+      "received_units": 7,
+      "returned_units": 0,
+      "written_off_units": 1,
+      "counted_units": 22,
+      "unit_replacement_cents": 1200
+    },
+    {
+      "record_id": "B-cable",
+      "site": "B",
+      "item": "cable",
+      "opening_units": 40,
+      "received_units": 15,
+      "returned_units": 4,
+      "written_off_units": 3,
+      "counted_units": 58,
+      "unit_replacement_cents": 450
+    },
+    {
+      "record_id": "C-lamp",
+      "site": "C",
+      "item": "lamp",
+      "opening_units": 10,
+      "received_units": 5,
+      "returned_units": 0,
+      "written_off_units": 1,
+      "counted_units": 14,
+      "unit_replacement_cents": 850
+    },
+    {
+      "record_id": "C-tripod",
+      "site": "C",
+      "item": "tripod",
+      "opening_units": 7,
+      "received_units": 2,
+      "returned_units": 0,
+      "written_off_units": 1,
+      "counted_units": 7,
+      "unit_replacement_cents": 2400
+    },
+    {
+      "record_id": "C-case",
+      "site": "C",
+      "item": "case",
+      "opening_units": 16,
+      "received_units": 4,
+      "returned_units": 2,
+      "written_off_units": 1,
+      "counted_units": 20,
+      "unit_replacement_cents": 1200
+    },
+    {
+      "record_id": "C-cable",
+      "site": "C",
+      "item": "cable",
+      "opening_units": 25,
+      "received_units": 10,
+      "returned_units": 1,
+      "written_off_units": 2,
+      "counted_units": 34,
+      "unit_replacement_cents": 450
+    }
+  ]
+}
