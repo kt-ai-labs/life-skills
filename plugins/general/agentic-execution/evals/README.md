@@ -4,6 +4,8 @@ Development-only infrastructure. Not part of the operational Skill, a Task lifec
 
 ## Reusable evaluation infrastructure
 
+P17 adds focused offline [Reviewer recovery coverage and installed-host evaluation cases](REVIEW-RECOVERY.md). Deterministic and simulated recovery do not establish live compaction, independent completion, host path confinement or measured inference savings. No change to existing scenario expectations or quota authorization.
+
 The focused B01–B05/N01 evaluations below are preserved unchanged. For Light/Full lifecycle experiments, arbitrary Skill-snapshot/model/effort comparisons, protocol capture, accounting, historical replay and generated reports, use `aeval.py` and the `evalkit` package: see [INFRASTRUCTURE.md](INFRASTRUCTURE.md) (architecture, commands, configuration, live-acceptance checklist, limitations). Public tooling and synthetic tests stay here; actual configurations, runs, results, analysis and development reviews belong in an independently selected private data project. Offline tests do not establish live-client behavior, isolation or cross-computer acceptance.
 
 ## Scenarios and grading

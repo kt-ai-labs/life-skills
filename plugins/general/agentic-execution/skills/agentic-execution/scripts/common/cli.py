@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import sys
 
-from common import records, timing
+from common import records, review, timing
 from common.storage import RecordError
 
 
@@ -43,8 +43,11 @@ def execute(operation, callback):
 def collection_main(kind, operation):
     def call():
         parser = Parser(description=f"{operation} {kind} Markdown records (single writer; no authority inference)")
-        parser.add_argument("task_dir", type=Path)
-        parser.add_argument("--path", type=Path, help="explicit authorized artifact mapping")
+        parser.add_argument("task_dir", type=Path, metavar="workspace" if kind == "review" else "task_dir")
+        parser.add_argument("--path", type=Path, help="authorized workspace-relative mapping" if kind == "review" else "explicit authorized artifact mapping")
+        if kind == "review" and operation == "init":
+            for name in review.IDENTITY_FIELDS:
+                parser.add_argument("--" + name.lower().replace(" ", "-"), required=True)
         if operation in ("append", "add", "update"):
             parser.add_argument("--title", required=True)
             if kind not in ("risk", "observations"):
@@ -56,7 +59,7 @@ def collection_main(kind, operation):
             if operation == "update":
                 parser.add_argument("id")
                 parser.add_argument("--expected-version", required=True)
-            for name in records.SPECS[kind][4]:
+            for name in records.spec(kind)[4]:
                 if name != "Recorded At":
                     parser.add_argument("--" + name.lower().replace(" ", "-"), required=True)
         elif operation == "read":
@@ -64,17 +67,18 @@ def collection_main(kind, operation):
             parser.add_argument("--last", type=int)
             parser.add_argument("--list", action="store_true")
             parser.add_argument("--all", action="store_true")
-            if kind == "ledger":
+            if kind in records.POINTER_FIELDS:
                 parser.add_argument("--pointer", action="store_true")
         args = parser.parse_args()
         if operation == "init":
-            return records.initialize(args.task_dir, kind, stdin() if kind == "ledger" else "", args.path)
+            identity = {name: getattr(args, name.lower().replace(" ", "_")) for name in review.IDENTITY_FIELDS} if kind == "review" else None
+            return records.initialize(args.task_dir, kind, stdin() if kind in records.POINTER_FIELDS else "", args.path, identity)
         if operation == "pointer-set":
-            return records.set_pointer(args.task_dir, stdin(), args.path)
+            return records.set_pointer(args.task_dir, stdin(), args.path, kind)
         if operation in ("append", "add", "update"):
             semantic = stdin()
             fields = {} if kind in ("risk", "observations") else timing.capture(args.time_kind, args.timestamp, args.reason)
-            fields.update({name: getattr(args, name.lower().replace(" ", "_")) for name in records.SPECS[kind][4] if name != "Recorded At"})
+            fields.update({name: getattr(args, name.lower().replace(" ", "_")) for name in records.spec(kind)[4] if name != "Recorded At"})
             if operation == "update":
                 return records.update_risk(args.task_dir, args.id, args.title, semantic, fields, args.expected_version, args.path)
             result = records.add(args.task_dir, kind, args.title, semantic, fields, args.path, getattr(args, "create", False))

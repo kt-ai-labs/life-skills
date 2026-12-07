@@ -26,6 +26,8 @@ A consumer workflow may contain work before and after the Task. Define the Task'
 
 ## Final Task Definition review
 
+Use the [common Reviewer workspace](reviewer-workspaces.md), distinct from Discovery and prior Definition Cycles. Retained correction rounds keep this lineage's Ledger; context loss or required fresh review allocates a distinct workspace without inheriting conclusions.
+
 Read this gate scope with [Review protocol](review-protocol.md) and [Task artifacts](task-artifacts.md); Executor setup above is not a Reviewer checklist. This role covers both substance and completeness of definition. Inspect original request/dialogue, source/decision versions, Brief/Plan, Discovery Plan, Context index, relevant Task Ledger and Agentic Decisions history, applicable Risk Tripwires governing version or documented absence, and primary evidence. Where consumer acceptance or launch policy is claimed, also inspect its invocation record, consumer revision, templates and declared scope.
 
 Check:

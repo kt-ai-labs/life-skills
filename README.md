@@ -1,22 +1,109 @@
 # KT-AI Labs — Life Skills
 
-Life Skills is an open-source collection of reusable AI Skills for practical work, research and decision-making.
+**Reusable AI capabilities for trustworthy, outcome-driven work.**
 
-The project is outcome-driven: Skills should help humans achieve meaningful, trustworthy results while reducing unnecessary effort and human involvement. We combine agentic reasoning, deterministic tools and proportionate verification where they add value.
+Life Skills is an open-source collection of AI Skills for software engineering, research and practical decision-making. It combines agentic judgment, deterministic tools and proportionate verification to help humans achieve meaningful outcomes with less unnecessary effort.
 
-Skills are developed for compatible AI agents, including OpenAI Codex and Anthropic Claude Code. They can be used independently or composed into larger workflows.
+> **Treat human attention as a scarce engineering resource.**
 
-## Skills
+The engineering objective is to minimize **Total Cost per Verified Outcome** — not simply inference cost, execution time or the number of human interactions — while preserving outcome integrity and human authority.
 
-### Agentic Execution
+[Engineering principles](AGENTS.md) · [Agentic Execution](#agentic-execution) · [Evaluation infrastructure](#evaluation-infrastructure) · [Getting started](#getting-started)
 
-[Agentic Execution](plugins/general/agentic-execution/skills/agentic-execution/SKILL.md) helps AI agents carry substantial tasks from an initial problem or research question through to a verified outcome.
+## Agentic Execution
 
-It supports autonomous execution within human-defined boundaries, independent verification, evidence preservation and recovery after interruptions. Its purpose is to reduce the total cost per verified outcome, including human attention.
+**A reusable execution capability for autonomous, independently verified and recoverable work.**
 
-Agentic Execution can be used directly for research, investigation and software work, or as the reusable execution capability of another Skill.
+Agentic Execution turns a substantial problem or research question into a bounded Task, guides an AI agent through discovery and execution, and establishes the evidence and independent verification needed to assess the result.
 
-See the [installation and usage guidance](docs/agentic-execution/README.md) and [illustrative examples](plugins/general/agentic-execution/skills/agentic-execution/references/examples/README.md). Actual capabilities depend on the installed agent environment.
+It is designed for AI-native engineering: an agent owns the authorized work through its outcome, rather than asking a human to supervise every operational step. Humans retain authority over consequential decisions, scope and final acceptance.
+
+**Version 0.4.0** focuses on simplifying the mechanisms that deliver these guarantees and reducing unnecessary execution and coordination costs. This branch contains the development candidate; release status and implementation details are documented in the [project documentation](docs/agentic-execution/README.md).
+
+### Architecture at a glance
+
+```mermaid
+flowchart TD
+    H["Human authority<br/>Intent · scope · consequential decisions"]
+    D["Discovery & task definition<br/>Problem · intended outcome · strategy"]
+    A["Independent definition review<br/>Required acceptance & launch authorization"]
+    E["Executor<br/>Plan and execute the current batch"]
+    R["Independent Reviewer<br/>Assess evidence and required guarantees"]
+    F["Final reviews<br/>Substantive and completeness verification"]
+    U["Final human acceptance"]
+    O["Close & verified outcome"]
+    S["Durable state & evidence<br/>Ledgers · decisions · artifacts · checkpoints"]
+
+    H --> D --> A --> E
+    E --> R
+    R -->|Corrections required| E
+    R -->|Accepted; work remains| E
+    R -->|All work ready for final verification| F
+    F -->|Corrections required| E
+    F -->|Both accepted| U
+    U -->|Accepted| O
+    U -->|Feedback| E
+    D -.-> S
+    E <-.-> S
+    R -.-> S
+    F -.-> S
+    O -.-> S
+
+    classDef authority fill:#e0e7ff,stroke:#6366f1,color:#252650
+    classDef review fill:#e0f2fe,stroke:#0284c7,color:#12354d
+    classDef outcome fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class H,U authority
+    class A,R,F review
+    class O outcome
+```
+
+_Conceptual lifecycle, not an orchestration engine. Definition acceptance and launch remain distinct decisions; applicable consumer policies may authorize defined dispositions. Correction, recovery and re-entry follow the governing Skill contract._
+
+### Engineering capabilities
+
+| Capability                   | Design approach                                                                                                                                               |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Outcome-driven execution** | Start with the problem, intended outcome and evidence; assess substantive results rather than completed activities.                                           |
+| **Bounded autonomy**         | Delegate routine and reversible decisions to agents; retain human authority over consequential choices and explicit restrictions.                             |
+| **Independent verification** | Separate execution from review, preserve original review responses and require substantive and completeness verification before final human acceptance.       |
+| **Reliability and recovery** | Reconcile durable Task records, evidence and Reviewer workspaces after interruption or context loss; preserve valid earlier work.                             |
+| **Deterministic mechanisms** | Use tested helpers for mechanical record and document operations; leave semantic judgment, authorization and acceptance to their appropriate owners.          |
+| **Composable capabilities**  | Reuse the execution lifecycle within domain-specific Skills without duplicating their methodology or conflating responsibilities.                             |
+| **Cost-aware engineering**   | Evaluate inference, tool activity, waiting, rework, recovery and human attention together; avoid administrative complexity that does not protect the outcome. |
+
+### A composable foundation
+
+Agentic Execution can be used directly for substantial software engineering, research and investigation, or composed into a domain-specific Skill. The consumer owns domain methodology and its wider workflow; Agentic Execution owns the bounded Task lifecycle.
+
+The Skill is portable in design and can be installed from a pinned source revision in compatible agent environments, including OpenAI Codex and Anthropic Claude Code. Independent review, waiting, continuation and recovery depend on actual host capabilities; the Skill does not itself enforce host sandboxing or provide a standalone runtime.
+
+**Explore the implementation:**
+
+- [Operational Skill and lifecycle contract](plugins/general/agentic-execution/skills/agentic-execution/SKILL.md)
+- [Engineering principles and responsibility boundaries](AGENTS.md)
+- [Version 0.4 architecture and design scope](docs/agentic-execution/v0.4/architecture-scope.md)
+- [Illustrative Task artifacts and examples](plugins/general/agentic-execution/skills/agentic-execution/references/examples/README.md)
+- [Installation and project-local use](docs/agentic-execution/README.md#consume-a-pinned-release-inside-a-project)
+
+### Evaluation infrastructure
+
+Agentic systems should be evaluated by what they actually achieve, not by what they report having achieved.
+
+The repository includes a separate, reusable behavioral evaluation infrastructure for comparing Skill revisions, models and reasoning-effort settings under controlled scenarios. It supports pinned source snapshots, synthetic fixtures, Light and Full lifecycle experiments, protocol capture, usage accounting, historical replay and generated reports.
+
+| Evaluation dimension     | Question                                                                      |
+| ------------------------ | ----------------------------------------------------------------------------- |
+| Outcome integrity        | Is the intended result correct, complete and supported by evidence?           |
+| Independent verification | Did the required independent review actually occur?                           |
+| Human authority          | Were scope, permissions and reserved decisions respected?                     |
+| Recovery and continuity  | Can work and its evidence be recovered without losing valid progress?         |
+| Execution efficiency     | What resources and human attention were required to reach a verified outcome? |
+
+The evaluation tooling distinguishes mechanical checks, evidence-based assessment and unobservable behavior. Offline tests do not establish live-agent behavior, and the objective of reducing cost is not a claim of measured savings. Public scenarios are synthetic; private experimental runs and consumer evidence are not distributed.
+
+[Evaluation suite](plugins/general/agentic-execution/evals/README.md) · [Evaluation architecture and commands](plugins/general/agentic-execution/evals/INFRASTRUCTURE.md)
+
+## Other Skills
 
 ### Browser Research
 
@@ -24,7 +111,7 @@ See the [installation and usage guidance](docs/agentic-execution/README.md) and 
 
 ### de-stromwechsel
 
-**In development.** A domain Skill for researching and planning electricity-provider changes in Germany.
+**In development.** A domain Skill for researching and planning electricity-provider changes in Germany. Its intended architecture composes reusable execution and browser-research capabilities with domain-specific methodology.
 
 ## Getting started
 

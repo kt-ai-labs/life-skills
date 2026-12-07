@@ -16,6 +16,8 @@ Apply [Pending work and waiting](waiting-and-continuation.md#pending-work-and-wa
 
 ## Execution Acceptance and checkpoint
 
+The retained Combined Execution Batch Reviewer reuses its allocated [workspace and Ledger](reviewer-workspaces.md), assessing changed claims/dependencies before carrying forward checks. A verified fresh replacement uses distinct independent state; its conclusions cannot come solely from predecessor notes.
+
 Record the actual work outcome before submitting it for Execution Acceptance; distinguish work completion or partial/failed outcome from acceptance and checkpoint. Record material correction starts/outcomes before resubmission. Give the **same Combined Execution Batch Reviewer** (or its verified same-role replacement under [Reviewers](reviewers.md)) actual implementation/artifacts, evidence, Task Ledger, effective requirements/plan changes and applicable decision/risk evidence under [Review protocol](review-protocol.md#decision-and-risk-evidence).
 
 Require explicit acceptance of technical/domain substance and completeness/truthfulness of required work, checks, evidence and tracking, including the applicable [timestamp policy](timestamp-policy.md#timestamp-capture). Verify actual use of accepted strategic Tools & Skills and human-required workflows, conditional applicability and material outputs from primary evidence, not Ledger mentions alone. Assess material deviations under Review protocol; pure inefficiency is not a separate acceptance criterion. Correct, rerun affected checks and resubmit until accepted, renewing Planning Acceptance first if the material plan changed.

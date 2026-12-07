@@ -4,6 +4,8 @@ Restore from records and actual state, not a state store or exclusive-control de
 
 Recover the explicit Plan Checkpointing mode and its human decision under [Evidence](evidence-and-checkpoints.md#checkpointing-mode). Git recovery uses actual submitted/checkpoint commits. Disabled recovery uses available records and known changes, without a checkpoint prerequisite, exact-history guarantee, hidden-edit search or surrogate preservation mechanism. Missing authority or evidence actually necessary for an affected gate remains blocking in either mode; the human owns Disabled file retention.
 
+An assigned Reviewer uses [Reviewer recovery](reviewer-workspaces.md#recover-and-reuse), not Executor Task reconstruction: recover its identity/current assignment, persisted Review Events and applicable primary evidence. Retained continuity must be established; lost/incompatible context requires fresh independent lineage/workspace. Task invocation/disposition records remain Executor-owned.
+
 ## Reconcile and resume
 
 After establishing identity/mappings, [Task Context](record-helpers/context.md) may retrieve complete working Brief/Plan and pointer for orientation without Git. It is not authority or complete recovery. Use these ordinary steps, loading conditional procedures only when their condition applies:

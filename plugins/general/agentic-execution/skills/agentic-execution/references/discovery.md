@@ -30,6 +30,8 @@ Record actual completion/outcome in the queue and Task Ledger; blocked/skipped/i
 
 Use shared [Review protocol](review-protocol.md) for decisions and [Submission](review-submission.md) for Executor dispatch/dispositions; retain current instructions rather than loading unrelated role procedures.
 
+Apply [Reviewer workspaces](reviewer-workspaces.md): one Discovery lineage/workspace per Definition Cycle, reused for initial/milestone/readiness rounds; fresh replacements get distinct directories. Reviewer maintains material checks and unresolved findings in its Ledger, never Task lifecycle records.
+
 For each definition cycle, obtain initial independent Discovery Batch review before main queue execution, using confirmed profiles and [Review protocol](review-protocol.md). Assess current drafts and plan for proportionality, coverage, material unknowns and meaningful completion conditions, including applicable decisions and actionable risks. Resolve blocking findings and obtain explicit initial acceptance before executing the main queue.
 
 In either an initial cycle or re-entry, this same review may explicitly confirm readiness when all criteria below already hold; do not request another review of unchanged scope solely to label it readiness. On re-entry reuse applicable prior orientation/evidence with a reason, without rerunning D00 or fabricating an Assignment. Otherwise retain that context (or its verified replacement) for meaningful milestones: substantial findings, major changes, blockers or readiness, not every Assignment. Link actual decisions from the queue and material Ledger event. A reviewed queue is not proof that its Assignments have run.

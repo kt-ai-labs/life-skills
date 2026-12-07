@@ -181,13 +181,19 @@ class SkillIntegrationTests(unittest.TestCase):
                 result.add(slug + (f"-{count}" if count else ""))
             return result
 
-        for source in [SKILL / "SKILL.md", *sorted((SKILL / "references").rglob("*.md"))]:
+        development = [SKILL.parents[4] / "docs/agentic-execution/README.md",
+                       SKILL.parents[4] / "docs/agentic-execution/v0.4/architecture-scope.md",
+                       SKILL.parents[4] / "docs/agentic-execution/v0.4/recoverable-review.md",
+                       SKILL.parents[1] / "evals/README.md", SKILL.parents[1] / "evals/REVIEW-RECOVERY.md"]
+        # Distributed copies need only their self-contained operational links.
+        for source in [SKILL / "SKILL.md", *sorted((SKILL / "references").rglob("*.md")),
+                       *(path for path in development if path.is_file())]:
             for destination in re.findall(r"\]\(([^)]+)\)", visible(source.read_text())):
                 link = urlsplit(destination)
                 if link.scheme or destination.startswith("<"):
                     continue
                 target = source.parent / unquote(link.path) if link.path else source
-                with self.subTest(source=source.relative_to(SKILL), destination=destination):
+                with self.subTest(source=source, destination=destination):
                     self.assertTrue(target.exists(), destination)
                     if link.fragment and target.suffix == ".md":
                         self.assertIn(unquote(link.fragment), anchors(target.read_text()))

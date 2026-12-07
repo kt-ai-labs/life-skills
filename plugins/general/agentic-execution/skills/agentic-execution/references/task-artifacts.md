@@ -23,6 +23,9 @@ Use readable Markdown and project-local conventions. This is a suggested mapping
   03-execution/              # only after launch
     execution-plan.md
   04-reviews/
+    reviewer-workspaces/    # Executor-allocated; one Reviewer-owned Ledger per lineage
+      batch-B01/
+        review-ledger.md
     01-discovery/batch/
     01-discovery/final-task-definition/
     02-execution/batches/
@@ -36,6 +39,8 @@ Use readable Markdown and project-local conventions. This is a suggested mapping
 
 Optional [Observations](observability.md) are diagnostic, created only when enabled and useful; they are not authoritative Task records or required artifacts.
 
+[Reviewer workspaces](reviewer-workspaces.md) owns the common all-role naming, mandatory Review Ledger, retention and write boundaries. The displayed Batch is illustrative, not a requirement to precreate a workspace tree. Reviewer recovery state is distinct from immutable submitted content and original responses; no universal Git inclusion/exclusion is implied.
+
 Create files/directories only when needed. [Start and resume](start-and-resume.md#skill-identity-and-continuity) owns ordered HD/Ledger/AD bootstrap before D00, runtime/Skill identity and recorded mappings; [Adoption](recovery/adoption.md) owns authorized historical changes. [Risk Tripwires](risk-tripwires.md) is created only for material actionable risks, not an empty register. Their linked owners define record semantics; [Record helpers](record-helpers.md) owns ordinary mechanics and receipts. Apply [Timestamp policy](timestamp-policy.md) to actual events and [Evidence](evidence-and-checkpoints.md) to governing versions; status/time labels alone are not substantive authority.
 
 Before storing requests, dialogue, evidence or other records, establish authorized storage and later commit/share boundaries for their sensitivity. Keep restricted originals in authorized private storage with recoverable access-controlled references; do not retain credentials or unrelated personal data for completeness. Missing necessary storage or Reviewer access blocks affected work. `published/` names a result area, not permission for external publication.
@@ -45,6 +50,8 @@ Before storing requests, dialogue, evidence or other records, establish authoriz
 Brief owns the problem, outcome and obligations; Plan owns strategy and planned verification; Execution Plan owns operational execution status after launch. Ledger Events own actual historical transitions; its Pointer owns concise current navigation. Human Decisions owns authority, Agentic Decisions owns material autonomous rationale/dispositions, and Risk Tripwires owns risk definitions. Each new review round has one Reviewer-authored original response and acceptance scope under [Review protocol](review-protocol.md); the Executor records pending intent, invocation facts and later dispositions in the Ledger, not a second envelope or edits to the original. Evidence owns results. Context indexes are navigation, not synchronized runtime dashboards. Historical Discovery reports remain as-of their actual work.
 
 Reference an owning fact instead of maintaining its current narrative in several artifacts. A transition may need a real operational-status change and a distinct historical event; it does not require rewriting strategic documents, indexes and prior reports merely to repeat the phase or review decision. Correct genuine inaccuracies and broken necessary navigation explicitly, preserving reviewed history.
+
+Reviewer owns its assigned Review Ledger/authorized workspace artifacts and new original, not the Task Ledger. Executor owns workspace allocation, invocation/completion/replacement/disposition and gates, never independent Review Events or findings. The recovery Pointer navigates Reviewer work; append-only Review Events preserve material checks/evidence and unresolved issues without duplicating Task lifecycle or becoming a second review response.
 
 ## Proportionate documentation
 

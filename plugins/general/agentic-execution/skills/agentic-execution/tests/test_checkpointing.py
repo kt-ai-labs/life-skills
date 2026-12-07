@@ -11,7 +11,7 @@ import unittest
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
-from common import documents, records
+from common import documents, records, review, timing
 
 
 class CheckpointingTests(unittest.TestCase):
@@ -246,6 +246,62 @@ class CheckpointingTests(unittest.TestCase):
         self.assertEqual(receipt["authority"], "not_evaluated")
         self.assertFalse((self.root / ".git").exists())
         self.assertEqual(sorted(path.suffix for path in self.task.rglob("*") if path.is_file()), [".md"] * 4)
+
+    def reviewer_fixture(self):
+        root = self.task / "04-reviews/reviewer-workspaces"
+        root.mkdir(parents=True)
+        workspace = Path(review.allocate(root, "combined-execution-batch", "B01", "reviewer-01")["artifact"])
+        identity = {"Task": "fictional", "Role": "combined-execution-batch", "Scope": "B01",
+                    "Lineage": "reviewer-01", "Skill Revision": "fictional-revision"}
+        pointer = ("- **Assignment:** synthetic B01 assignment\n- **Round:** B01-execution-r01\n"
+                   "- **Submitted Versions:** synthetic submitted inputs\n- **Focus:** Check result\n- **Next:** Check evidence\n")
+        records.initialize(workspace, "review", pointer, identity=identity)
+        return workspace
+
+    def test_workspace_progress_does_not_modify_frozen_submission_and_is_checkpointed(self):
+        self.repository()
+        workspace = self.reviewer_fixture()
+        snapshot = self.commit_scope("Synthetic workspace submission")
+        submitted = (self.root / "src/result.txt").read_bytes()
+        ledger_path = workspace / "review-ledger.md"
+        prior_ledger = ledger_path.read_bytes()
+        records.add(workspace, "review", "Synthetic Reviewer check", "Synthetic check evidence, no actual independent gate.\n",
+                    {**timing.capture("now"), "Round": "B01-execution-r01", "Submitted Versions": snapshot})
+        evidence = workspace / "check-result.txt"
+        evidence.write_text("Synthetic reproducible check result.\n")
+        response = self.original("B01-execution-r01.md", snapshot)
+        self.event("Synthetic response disposition", "Simulation only; workspace progress is not invocation/completion.\n")
+        self.assertEqual((self.root / "src/result.txt").read_bytes(), submitted)
+        path = ledger_path.relative_to(self.root.resolve()).as_posix()
+        self.assertEqual(self.git("show", f"{snapshot}:{path}").stdout, prior_ledger)
+        checkpoint = self.commit_scope("Synthetic workspace Checkpoint")
+        for item in (ledger_path, evidence, response):
+            self.assertEqual(self.git("show", f"{checkpoint}:{item.resolve().relative_to(self.root.resolve()).as_posix()}").stdout, item.read_bytes())
+        self.assertEqual(self.scoped_status(), b"")
+
+    def test_consumer_excluded_workspace_is_not_claimed_as_git_preservation(self):
+        self.repository()
+        # Fictional consumer policy, not a Skill-mandated exclusion.
+        (self.root / ".gitignore").write_text("ignored.tmp\ntasks/fictional/04-reviews/reviewer-workspaces/\n")
+        self.git("add", "--", ".gitignore")
+        self.git("commit", "--quiet", "-m", "Synthetic consumer retention policy")
+        workspace = self.reviewer_fixture()
+        commit = self.commit_scope("Synthetic permitted scope") if self.scoped_status() else self.git("rev-parse", "HEAD").stdout.decode().strip()
+        path = (workspace / "review-ledger.md").relative_to(self.root.resolve()).as_posix()
+        self.assertNotEqual(self.git("show", f"{commit}:{path}", check=False).returncode, 0)
+        self.assertTrue((workspace / "review-ledger.md").exists())
+        self.assertEqual(self.scoped_status(), b"")
+
+    def test_disabled_workspace_has_only_ordinary_persistence_no_surrogate_history(self):
+        self.initialize("disabled")
+        workspace = self.reviewer_fixture()
+        before = (self.root / "src/result.txt").read_bytes()
+        event = records.add(workspace, "review", "Synthetic Disabled check", "Available current files only; no historical retention guarantee.\n",
+                            {**timing.capture("now"), "Round": "B01-execution-r01", "Submitted Versions": "actual synthetic current files"})
+        self.assertEqual(records.read(workspace, "review", all_records=True)["records"][0], event["record"])
+        self.assertEqual((self.root / "src/result.txt").read_bytes(), before)
+        self.assertEqual(list(workspace.iterdir()), [workspace / "review-ledger.md"])
+        self.assertFalse((self.root / ".git").exists())
 
     def test_git_worktree_is_valid_even_when_dot_git_is_a_file(self):
         self.repository()

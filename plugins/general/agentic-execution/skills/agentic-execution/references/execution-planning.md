@@ -19,6 +19,8 @@ An executable E-Step has stable E01, E02, etc., one coherent focus, required inp
 
 Apply shared [Review protocol](review-protocol.md) to the decision and [Submission](review-submission.md) to Executor preparation, dispatch and result consumption; do not repeat current setup/receipt checks.
 
+Use the [common Reviewer workspace](reviewer-workspaces.md): `batch-<Batch ID>` for the initial independent lineage, retained across Planning/Execution Acceptance and correction rounds. A replacement gets a distinct lineage directory; a new submitted version alone does not allocate one. Review Ledger events preserve checks and version applicability, not pre-acceptance of future work.
+
 For each new batch identity start a fresh Combined Execution Batch Reviewer; for changes or restoration of the same suspended batch retain its reliable compatible reviewer, or replace it under Reviewers' recovery rule. Provide effective Brief/Plan, original material sources/decisions, identifiable Execution Plan, detailed Current plus full-task overview, prerequisite evidence and target checks, applicable risk versions/definitions and relevant AD entries. Require review of:
 
 1. Single Focus and actionable bounded Steps.

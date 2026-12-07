@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 
 from common.markdown import Markdown, body, heading_line, metadata, metadata_text, single
-from common import storage, timing
+from common import review, storage, timing
 from common.storage import RecordError
 
 SPECS = {
@@ -30,19 +30,29 @@ class Record:
     fields: dict
 
 
-def pointer(value):
+POINTER_FIELDS = {
+    "ledger": ({"Phase", "Focus", "Next"}, {"Pending", "Blocker", "Suspended"}),
+    "review": ({"Assignment", "Round", "Submitted Versions", "Focus", "Next"}, {"Blocker"}),
+}
+
+
+def spec(kind):
+    return review.SPEC if kind == "review" else SPECS[kind]
+
+
+def pointer(value, kind="ledger"):
     body(value, 7)
     values, rest = metadata(value)
-    if rest.strip() or not {"Phase", "Focus", "Next"} <= values.keys() or not values.keys() <= {
-            "Phase", "Focus", "Next", "Pending", "Blocker", "Suspended"}:
-        raise RecordError("pointer requires Phase/Focus/Next and only permitted conditional fields")
+    required, optional = POINTER_FIELDS[kind]
+    if rest.strip() or not required <= values.keys() or not values.keys() <= required | optional:
+        raise RecordError("pointer requires " + "/".join(sorted(required)) + " and only permitted conditional fields")
     if len(value.split()) > 150:
         raise RecordError("pointer exceeds the 150-word budget")
     return metadata_text(values)
 
 
 def parse(data, kind):
-    prefix, title, marker, _, required, blocks = SPECS[kind]
+    prefix, title, marker, _, required, blocks = spec(kind)
     doc = Markdown(data)
     if not doc.headings or doc.headings[0].start != 0 or doc.headings[0].level != 1 or doc.headings[0].title != title:
         raise RecordError("unexpected collection title", "invalid_structure")
@@ -50,21 +60,27 @@ def parse(data, kind):
     if section.stop != len(data) or any(h.level == 1 for h in doc.headings[1:]):
         raise RecordError("collection must be the final top-level section", "invalid_structure")
     preamble_end = section.start
-    if kind == "ledger":
+    if kind in POINTER_FIELDS:
         recovery = doc.section("Current Recovery Pointer", 2)
         if recovery.stop != section.start:
             raise RecordError("pointer must immediately precede Events", "invalid_structure")
-        pointer(doc.content(recovery))
+        pointer(doc.content(recovery), kind)
         preamble_end = recovery.start
+        if kind == "review":
+            fields, rest = metadata(data[doc.headings[0].body_start:recovery.start].decode("utf-8"))
+            if rest.strip():
+                raise RecordError("unexpected Review Ledger identity content", "invalid_structure")
+            review.identity(fields)
     records, last = {}, 0
     candidates = [h for h in doc.headings if h.level == 3 and h.start > section.start]
     first = candidates[0].start if candidates else section.stop
     if data[section.body_start:first].strip():
         raise RecordError("unexpected content before collection records", "invalid_structure")
+    prefixes = "LE|HD|AD|RT|OBS" + ("|RE" if kind == "review" else "")
     for h in doc.headings:
-        if h.start < section.start and re.match(r"(?:LE|HD|AD|RT|OBS)\d+\b", h.title):
+        if h.start < section.start and re.match(r"(?:" + prefixes + r")\d+\b", h.title):
             raise RecordError("record outside canonical collection", "invalid_structure")
-    identity_pattern = r"[*_`]*(?:LE|HD|AD|RT|OBS)[0-9]+(?![A-Za-z0-9])"
+    identity_pattern = r"[*_`]*(?:" + prefixes + r")[0-9]+(?![A-Za-z0-9])"
     for offset, line in doc.visible_lines:
         if offset >= preamble_end:
             break
@@ -80,6 +96,8 @@ def parse(data, kind):
         identity = f"{prefix}{number:03d}"
         if match[1] != f"{number:03d}" or number <= last or (last and number != last + 1):
             raise RecordError("duplicate, nonmonotonic or gapped record ID", "invalid_structure")
+        if kind == "review" and not last and number != 1:
+            raise RecordError("Review Events must start at RE001", "invalid_structure")
         fields, semantic = metadata(doc.content(h))
         if not set(required) <= fields.keys():
             raise RecordError("missing required record metadata", "invalid_structure")
@@ -101,15 +119,18 @@ def parse(data, kind):
 
 
 def target(task_dir, kind, override=None):
+    if kind == "review":
+        return review.target(task_dir, override)
     task_dir = Path(task_dir).absolute()
     if not task_dir.is_dir():
         raise RecordError("Task Directory must already exist", "unsafe_target")
-    path = Path(override) if override else Path(SPECS[kind][3])
+    path = Path(override) if override else Path(spec(kind)[3])
     return path.absolute() if path.is_absolute() else task_dir / path
 
 
-def locator(path, task_dir):
-    return os.path.relpath(path, Path(task_dir).absolute()).replace(os.sep, "/")
+def locator(path, task_dir, kind=None):
+    root = Path(task_dir).resolve() if kind == "review" else Path(task_dir).absolute()
+    return os.path.relpath(path, root).replace(os.sep, "/")
 
 
 def result_record(doc, item, version=False):
@@ -120,25 +141,38 @@ def result_record(doc, item, version=False):
     return result
 
 
-def initialize(task_dir, kind, content="", override=None):
+def binding(doc, kind):
+    if kind != "review":
+        return {}
+    fields, _ = metadata(doc.data[doc.headings[0].body_start:doc.section("Current Recovery Pointer", 2).start].decode("utf-8"))
+    return {"identity": review.identity(fields)}
+
+
+def initialize(task_dir, kind, content="", override=None, identity=None):
+    if kind == "review":
+        task_dir = review.directory(task_dir)
     path = target(task_dir, kind, override)
-    _, title, marker, _, _, _ = SPECS[kind]
+    _, title, marker, _, _, _ = spec(kind)
     text = f"# {title}\n\n"
-    if kind == "ledger":
-        text += "## Current Recovery Pointer\n\n" + pointer(content) + "\n\n"
+    if kind == "review":
+        text += metadata_text(review.identity(identity or {})) + "\n\n"
+    if kind in POINTER_FIELDS:
+        text += "## Current Recovery Pointer\n\n" + pointer(content, kind) + "\n\n"
     text += f"## {marker}\n"
     data = text.encode("utf-8")
-    parse(data, kind)
+    doc, _, _ = parse(data, kind)
     try:
         storage.create(path, data)
     except RecordError as exc:
-        exc.artifact = locator(path, task_dir)
+        exc.artifact = locator(path, task_dir, kind)
         raise
-    return {"status": "initialized", "operation": "init", "artifact": locator(path, task_dir),
+    return {**binding(doc, kind), "status": "initialized", "operation": "init", "artifact": locator(path, task_dir, kind),
             "markdown": text, "verification": {"read_back_matched": True, "exclusive_creation": True}}
 
 
 def add(task_dir, kind, title, semantic, fields, override=None, create=False):
+    if kind == "review":
+        task_dir = review.directory(task_dir)
     path = target(task_dir, kind, override)
     single(title)
     body(semantic, 4)
@@ -163,8 +197,8 @@ def add(task_dir, kind, title, semantic, fields, override=None, create=False):
     doc, _, identity = parse(snapshot.data, kind)
     if kind == "observations":
         fields = {"Recorded At": timing.capture("now")["Time"]}
-    if kind in ("ledger", "observations"):
-        semantic = "#### " + SPECS[kind][5][0] + "\n\n" + body(semantic, 4)
+    if kind in POINTER_FIELDS or kind == "observations":
+        semantic = "#### " + spec(kind)[5][0] + "\n\n" + body(semantic, 4)
     text = heading_line(3, identity + " | " + title) + f"\n{metadata_text(fields)}\n\n{body(semantic, 4)}\n"
     record_bytes = text.encode("utf-8").replace(b"\n", doc.newline)
     suffix = (b"" if snapshot.data.endswith(doc.newline * 2) else doc.newline) + record_bytes
@@ -173,21 +207,23 @@ def add(task_dir, kind, title, semantic, fields, override=None, create=False):
     try:
         storage.append(snapshot, suffix)
     except RecordError as exc:
-        exc.artifact = locator(path, task_dir)
+        exc.artifact = locator(path, task_dir, kind)
         exc.candidate_id = identity
         raise
-    return {"status": "appended", "operation": "append", "artifact": locator(path, task_dir),
+    return {**binding(parsed, kind), "status": "appended", "operation": "append", "artifact": locator(path, task_dir, kind),
             "record": result_record(parsed, records[identity], kind == "risk"),
             "verification": {"read_back_matched": True, "history_bytes_preserved": True}}
 
 
 def read(task_dir, kind, identities=(), last=None, listing=False, all_records=False, override=None, only_pointer=False):
+    if kind == "review":
+        task_dir = review.directory(task_dir)
     path = target(task_dir, kind, override)
     snapshot = storage.load(path)
     doc, records, _ = parse(snapshot.data, kind)
     if only_pointer:
         h = doc.section("Current Recovery Pointer", 2)
-        return {"status": "read", "operation": "read", "artifact": locator(path, task_dir),
+        return {**binding(doc, kind), "status": "read", "operation": "read", "artifact": locator(path, task_dir, kind),
                 "selection": "pointer", "markdown": doc.record(h)}
     if sum((bool(identities), last is not None, listing, all_records)) != 1:
         raise RecordError("choose IDs, --last, --list or --all")
@@ -204,7 +240,7 @@ def read(task_dir, kind, identities=(), last=None, listing=False, all_records=Fa
     if listing:
         for item in payload:
             del item["markdown"]
-    return {"status": "read", "operation": "read", "artifact": locator(path, task_dir),
+    return {**binding(doc, kind), "status": "read", "operation": "read", "artifact": locator(path, task_dir, kind),
             "selection": {"ids": list(identities), "last": last, "list": listing, "all": all_records},
             "coverage": {"total_records": len(records), "selected_records": len(selected),
                          "full_collection": len(selected) == len(records) and not listing}, "records": payload}
@@ -235,21 +271,23 @@ def update_risk(task_dir, identity, title, semantic, fields, expected_version, o
             "verification": {"read_back_matched": True, "unaffected_bytes_preserved": True}}
 
 
-def set_pointer(task_dir, content, override=None):
-    path = target(task_dir, "ledger", override)
+def set_pointer(task_dir, content, override=None, kind="ledger"):
+    if kind == "review":
+        task_dir = review.directory(task_dir)
+    path = target(task_dir, kind, override)
     snapshot = storage.load(path)
-    doc, _, _ = parse(snapshot.data, "ledger")
+    doc, _, _ = parse(snapshot.data, kind)
     h = doc.section("Current Recovery Pointer", 2)
-    replacement = ("## Current Recovery Pointer\n\n" + pointer(content) + "\n").encode().replace(b"\n", doc.newline)
+    replacement = ("## Current Recovery Pointer\n\n" + pointer(content, kind) + "\n").encode().replace(b"\n", doc.newline)
     after = snapshot.data[:h.start] + replacement + snapshot.data[h.end:]
-    parsed, _, _ = parse(after, "ledger")
+    parsed, _, _ = parse(after, kind)
     if after != snapshot.data:
         try:
             storage.replace(snapshot, after)
         except RecordError as exc:
-            exc.artifact = locator(path, task_dir)
+            exc.artifact = locator(path, task_dir, kind)
             raise
-    return {"status": "unchanged" if after == snapshot.data else "updated", "operation": "pointer-set",
-            "artifact": locator(path, task_dir), "markdown": parsed.record(parsed.section("Current Recovery Pointer", 2)),
+    return {**binding(parsed, kind), "status": "unchanged" if after == snapshot.data else "updated", "operation": "pointer-set",
+            "artifact": locator(path, task_dir, kind), "markdown": parsed.record(parsed.section("Current Recovery Pointer", 2)),
             "verification": {"read_back_matched": True, "history_bytes_preserved": True,
                              "unaffected_bytes_preserved": True}}
