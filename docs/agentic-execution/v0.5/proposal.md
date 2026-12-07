@@ -1,6 +1,6 @@
 # Agentic Execution 0.5 — deferred research proposals
 
-**Status:** Deferred research backlog, 2026-12-03. Not approved implementation scope, operational guidance or a commitment to ship any particular feature in 0.5. Reassess after 0.4 is implemented and evaluated.
+**Status:** Deferred research backlog, 2026-12-03. Deferred candidates are not approved implementation scope, operational guidance or a commitment to ship any particular feature in 0.5. Explicitly marked promotions record work implemented in 0.4; only their remaining research questions stay deferred. Reassess after 0.4 is implemented and evaluated.
 
 ## Release direction
 
@@ -88,6 +88,21 @@ This is deferred 0.5 research, not a change to the operational 0.4 contract. Pub
 
 ## P17 — Recoverable Independent Review and common Reviewer Workspaces
 
+**Status (2026-12-07): Implemented and promoted to the unreleased 0.4.0 development candidate.** The implemented workspace, Review Ledger, recovery and shared helper contracts are no longer deferred implementation candidates for 0.5.
+
+Implementation revision: [`5eaa4cb4feb93759dcf7d930d4700fe9f3bb9a92`](https://github.com/kt-ai-labs/life-skills/commit/5eaa4cb4feb93759dcf7d930d4700fe9f3bb9a92). See the pinned [0.4 implementation architecture and validation scope](https://github.com/kt-ai-labs/life-skills/blob/5eaa4cb4feb93759dcf7d930d4700fe9f3bb9a92/docs/agentic-execution/v0.4/recoverable-review.md) and [operational workspace contract](https://github.com/kt-ai-labs/life-skills/blob/5eaa4cb4feb93759dcf7d930d4700fe9f3bb9a92/plugins/general/agentic-execution/skills/agentic-execution/references/reviewer-workspaces.md). This records implementation, not a published release or automatic adoption by existing Tasks.
+
+### Remaining P17 research
+
+- Establish actual installed-host behavior for live context compaction, interrupted Reviewer continuity and supported write confinement; distinguish helper validation and instruction-level boundaries from host enforcement.
+- Extend platform verification where needed, including Windows; do not infer platform guarantees from simulated failures.
+- Evaluate comparative Total Cost per Verified Outcome, verification reuse, preservation of unresolved findings and proportionate recording cost for small and substantial synthetic reviews. No measured inference or human-attention savings are claimed by implementation alone.
+- Address independently established defects through normal maintenance; do not reopen the implemented architecture merely because these empirical questions remain.
+
+### Historical proposal rationale and requirements
+
+The following preserves the original design and research rationale from revision `84fbc64adcd788540fc561aa46d3cef5ccb9d89f`. It is historical, not a competing operational contract; the implemented 0.4 sources above own current behavior.
+
 Research one common Reviewer Workspace and recovery contract for **all** independent review roles and gates: Discovery Batch, Final Task Definition, Combined Execution Batch (Planning and Execution Acceptance), Final Substantive and Final Completeness. Gate-specific obligations and context-isolation rules remain distinct; storage, write ownership, evidence preservation and recovery should not require different implementations per role. Long reviews must not depend solely on volatile conversational context or a compaction summary to retain completed checks and unresolved findings.
 
 - The Executor owns workspace allocation: before dispatch, create a separate working directory for the assigned Reviewer under the authorized review-workspace root, identify it by Task, role, applicable definition cycle or batch and independent reviewer lineage, and supply its exact path together with the round and original-response destination. The Reviewer must not choose, invent or relocate its workspace root or allocate workspaces for other reviewers. Within its assigned boundary it may autonomously create and maintain working files and subdirectories, review-progress state, coverage, provisional findings, reproducible checks and review-generated evidence. Keep version-specific state identifiable across rounds. Use one mandatory `review-ledger.md` per independent Reviewer workspace as the common progress and recovery record. Additional working files and subdirectories remain at the Reviewer's discretion. Do not introduce a second Task lifecycle or record every read.
@@ -101,7 +116,19 @@ Research one common Reviewer Workspace and recovery contract for **all** indepen
 
 Evaluate common recovery behavior using synthetic reviews across all roles, including substantial reviews interrupted before a verdict, context compaction with outstanding findings, interrupted evidence writes, corrected submissions, retained and replaced reviewers, unavailable or stale state, and attempted out-of-scope writes. Compare outcome integrity, completeness of findings, reuse of verified checks, inference/tool cost and human attention against the current single-original write contract. Evaluate the mandatory minimal Ledger against the risk of lost findings and the cost of persistence, including small reviews; tune event granularity rather than making recovery records optional. Test append-only history, unique RE identities per ledger, pointer updates, interrupted writes, and recovery across retained rounds and fresh reviewer replacement.
 
-This is deferred 0.5 architecture research, not an operational permission change or an implementation commitment. Public contract basis: [Review protocol](../../../plugins/general/agentic-execution/skills/agentic-execution/references/review-protocol.md), [Reviewers](../../../plugins/general/agentic-execution/skills/agentic-execution/references/reviewers.md), [Review submission](../../../plugins/general/agentic-execution/skills/agentic-execution/references/review-submission.md), [Task Ledger](../../../plugins/general/agentic-execution/skills/agentic-execution/references/task-ledger.md) and [Final acceptance](../../../plugins/general/agentic-execution/skills/agentic-execution/references/final-acceptance.md).
+Original proposal contract basis (historical): [Review protocol](../../../plugins/general/agentic-execution/skills/agentic-execution/references/review-protocol.md), [Reviewers](../../../plugins/general/agentic-execution/skills/agentic-execution/references/reviewers.md), [Review submission](../../../plugins/general/agentic-execution/skills/agentic-execution/references/review-submission.md), [Task Ledger](../../../plugins/general/agentic-execution/skills/agentic-execution/references/task-ledger.md) and [Final acceptance](../../../plugins/general/agentic-execution/skills/agentic-execution/references/final-acceptance.md).
+
+## P18 — Deterministic append helper for Request and material dialogue
+
+Research a minimal deterministic helper for appending material human/Executor dialogue to the existing `01-task/request.md` artifact (or its established authorized mapping). The public Task artifact contract already calls for preserving original requests and appending material exchanges; the current document helpers explicitly exclude original dialogue. Evaluate whether bounded mechanical support reduces avoidable reads, manual Markdown edits and persistence/recovery overhead while preserving the original record.
+
+- Prefer a focused `scripts/request/append.py` entrypoint using literal UTF-8 Markdown STDIN and machine-readable receipts. Reuse existing shared storage, validation and CLI primitives where applicable; keep the interface consistent with other artifact-specific helpers. Consider initialization only if a concrete need is established.
+- Preserve existing bytes and append only the authorized material exchange; do not require a separate content file, event ID sequence, Recovery Pointer, new transcript artifact or migration of existing request formats. Keep the existing request and material-dialogue semantic contract, including source provenance, speaker, order/time where known, exact wording where required, and applicable consumer confidentiality policy.
+- Executor owns materiality, factual wording, dialogue attribution, authority and restricted-source handling. A helper must not infer human decisions, reconstruct missing dialogue, collect transcripts, or duplicate the authoritative Human Decisions history.
+- Reuse the existing persistence safeguards and explicit write-state/receipt contract. Distinguish direct append from atomic replacement; test partial or uncertain writes, conflicts, lost receipts, and actual-byte reconciliation without blindly appending duplicate content. Preserve existing historical references, path authorization and ordinary access-control safeguards.
+- Test fictional request formats and multiline content, Unicode and literal Markdown, preservation of prior bytes, authorized alternative mappings, invalid targets, failure/recovery and sufficient receipts. Compare against ordinary manual append on synthetic workloads; measure avoidable reads, tool calls and maintenance burden before expanding the interface.
+
+This is deferred 0.5 research, not an implementation commitment or a change to the operational Skill. Public contract basis: [Request and material dialogue](../../../plugins/general/agentic-execution/skills/agentic-execution/references/task-artifacts.md#request-and-material-dialogue), [Record helpers](../../../plugins/general/agentic-execution/skills/agentic-execution/references/record-helpers.md), and [Document operations](../../../plugins/general/agentic-execution/skills/agentic-execution/references/record-helpers/documents.md).
 
 ## Decision criteria and source continuity
 
