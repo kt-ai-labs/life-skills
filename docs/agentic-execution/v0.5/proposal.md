@@ -8,6 +8,27 @@
 
 The [0.4 architecture scope](../v0.4/architecture-scope.md) owns the current release direction. The separately agreed [Evaluation Infrastructure Scope](../v0.4/evaluation-infrastructure-scope.md) remains in 0.4; no expansion of that assignment is approved here.
 
+## P00 — Workflow decomposition: agentic reasoning versus deterministic execution
+
+**Priority:** First architectural research exercise for 0.5, before selecting or designing individual optimization mechanisms. This is a research proposal, not approved implementation scope.
+
+Map the end-to-end Agentic Execution workflow of the explicitly selected 0.4 baseline as a diagram, including the ordinary lifecycle, human and independent review boundaries, correction loops, waiting, interruption and recovery paths, and conditional branches. Show the actual current responsibilities, inputs, outputs, decision points, state transitions and tool interactions; distinguish the documented contract from observed runtime behavior.
+
+For each workflow node and transition, classify the responsibility:
+
+- **Agentic reasoning:** intent, semantic discovery, planning, interpretation of evidence, material uncertainty, and substantive judgments.
+- **Deterministic execution:** operations and decisions that can be derived reliably from explicit inputs and mechanically checkable conditions, including applicable artifact operations, validation, routing and state reconciliation.
+- **Human authority or independent review:** decisions and judgments reserved to their respective owners; distinguish mechanical preparation and verification from the actual authority or semantic verdict.
+- **Mixed or unresolved:** identify the exact boundary between judgment and mechanics, the evidence needed to separate them safely, and any host capability or recovery constraint.
+
+Identify repeated instruction interpretation, mechanical branching, context loading, tool calls, formatting and verification work that may consume inference unnecessarily. Examine whether each responsibility should remain agentic, move into a bounded deterministic helper, reuse an existing mechanism, or be eliminated entirely. Draw the candidate simplified workflow and compare it with the baseline. Use representative synthetic executions and authorized public evaluation traces; do not assume that documented complexity or elapsed reasoning time alone establishes avoidable cost.
+
+Deliver a current-state workflow diagram, a responsibility/decision matrix, a candidate simplified workflow diagram, and a prioritized list of justified optimization opportunities with expected benefits, risks, dependencies and a validation approach. Cross-reference existing proposals (including P07/P08, P18 and P19) rather than creating duplicate implementation assignments. Reassess their priority and necessity in light of this exercise.
+
+Optimize Total Cost per Verified Outcome, including inference, tool calls, elapsed time, verification, correction, recovery, maintenance and human attention. Preserve Outcome Integrity, independent verification, human authority and recoverability. Do not equate fewer model calls with lower total cost or mechanically valid records with substantive acceptance. No predetermined helper inventory, new orchestration engine, parallel state store, additional gate or mandatory host integration is authorized by this proposal.
+
+Public contract basis: [Engineering principles](../../../AGENTS.md), especially deterministic where possible, agentic where valuable; [Agentic Execution Skill](../../../plugins/general/agentic-execution/skills/agentic-execution/SKILL.md); and the [0.4 architecture scope](../v0.4/architecture-scope.md).
+
 ## P15 — Advanced Observability and Optional Collection
 
 Retain the existing 0.3.2 Optional Observations contract and deterministic append helper unchanged in scope for 0.4. Defer the unimplemented broader P15 ideas:
