@@ -1,6 +1,6 @@
 # Task artifact contracts
 
-Use readable Markdown and project-local conventions. This is a suggested mapping, not a universal physical layout. Keep logical roles distinct; record any authorized alternative mapping once. Use the project's authority rules and preserve original inputs. [Record helpers](record-helpers.md) owns supported mechanical operations and exceptional recovery; ordinary supported mutations use those helpers, not manual rewrites.
+Use readable Markdown and project-local conventions. This is a suggested mapping, not a universal physical layout. Keep logical roles distinct; record any authorized alternative mapping once. Use the project's authority rules and preserve authorized source inputs and faithfully recorded human intent. [Record helpers](record-helpers.md) owns supported mechanical operations and exceptional recovery; ordinary supported mutations use those helpers, not manual rewrites.
 
 ```text
 <Task Directory>/
@@ -12,7 +12,7 @@ Use readable Markdown and project-local conventions. This is a suggested mapping
   01-task/
     task-brief.md
     task-plan.md
-    request.md              # original request, material dialogue, scope
+    request.md              # faithful request, material dialogue, scope
   02-context/
     index.md
     D00-initial-discovery/
@@ -43,7 +43,7 @@ Optional [Observations](observability.md) are diagnostic, created only when enab
 
 Create files/directories only when needed. [Start and resume](start-and-resume.md#skill-identity-and-continuity) owns ordered HD/Ledger/AD bootstrap before D00, runtime/Skill identity and recorded mappings; [Adoption](recovery/adoption.md) owns authorized historical changes. [Risk Tripwires](risk-tripwires.md) is created only for material actionable risks, not an empty register. Their linked owners define record semantics; [Record helpers](record-helpers.md) owns ordinary mechanics and receipts. Apply [Timestamp policy](timestamp-policy.md) to actual events and [Evidence](evidence-and-checkpoints.md) to governing versions; status/time labels alone are not substantive authority.
 
-Before storing requests, dialogue, evidence or other records, establish authorized storage and later commit/share boundaries for their sensitivity. Keep restricted originals in authorized private storage with recoverable access-controlled references; do not retain credentials or unrelated personal data for completeness. Missing necessary storage or Reviewer access blocks affected work. `published/` names a result area, not permission for external publication.
+Before storing requests, dialogue, evidence or other records, establish authorized storage and later commit/share boundaries for their sensitivity. Keep necessary, authorized restricted source evidence in private storage with recoverable access-controlled references; apply the recording policy below before retaining any human-derived content. Do not retain credentials or unrelated personal data for completeness. Missing necessary storage or Reviewer access blocks affected work. `published/` names a result area, not permission for external publication.
 
 ## Information ownership
 
@@ -57,9 +57,21 @@ Reviewer owns its assigned Review Ledger/authorized workspace artifacts and new 
 
 Record only detail necessary to preserve intent, strategic decisions, constraints, obligations, material uncertainties, dependencies, source identity and verifiability. Defer reversible operational details until the appropriate execution horizon; avoid duplicating authoritative content, boilerplate and detail without decision or evidence value. Keep complete required sections and substantive commitments, not abbreviated substitutes for governing documents. Human-facing messages may use progressive disclosure with access to full records.
 
+## Human Intent, Language and Recording Policy
+
+Apply to all newly authored Task artifacts, for Executor and Reviewer alike: Request and dialogue, Human Decisions, Agentic Decisions, Task Ledger and pointers, Review Ledgers and responses, plans, risks, context documents, observations, findings, evidence summaries, results and any other persistent Task records.
+
+- Faithfully preserve the human's intent, requirements, decisions, constraints, rationale and material factual claims; do not require verbatim reproduction. Normalization must not change meaning, authority, scope, certainty or consequences, invent a decision or present an unverified claim as fact.
+- Write authored natural-language content in the language of the human's request unless the human explicitly requests another language; an established Task-level language instruction remains effective until changed. For a Reviewer, use the Task's applicable language. Preserve required structural headings, field names, technical identifiers, code and exact evidence identities.
+- Use neutral, professional, fact-based wording. Omit profanity, emotional expressions, disparaging remarks and personal judgments about people from every authored record. Preserve the underlying material findings, evidence, technical facts and consequences, distinguishing verified facts from reported observations, assumptions and unresolved claims.
+- Honor explicit non-recording, private/off-record and artifact-exclusion instructions throughout the Task. Do not persist excluded content anywhere in Task artifacts, including private companion files, quotes, summaries, metadata or indirect references that disclose it. Apply the instruction without recording the excluded content itself. If an exclusion prevents preserving necessary authority or evidence, honor it immediately and resolve the affected dependency with the human without disclosing the excluded content.
+- Preserve authorized source evidence, technical literals, existing historical records and actual independent review originals without rewriting them. Exact quotations in newly authored records are appropriate only when authorized and materially necessary or explicitly requested, subject to the exclusion and neutral-recording rules above. Do not copy raw human dialogue as evidence merely to bypass this policy.
+
+The author owns semantic normalization before supplying content to deterministic helpers. Helpers preserve the authorized supplied text and record structure; they do not interpret intent or sanitize prose. The policy does not itself erase existing records, alter supplied evidence, authorize retention of excluded content or guarantee confidentiality in the host's conversation history.
+
 ## Request and material dialogue
 
-Preserve the original human request verbatim in request.md or via an authorized recoverable restricted original when its sensitivity precludes local storage; retain language and source provenance and record authorized work areas. Do not reproduce secrets in broadly accessible records. Append material two-way exchanges throughout definition, execution and re-entry: speaker, order/time if known, meaningful original wording, Executor question/proposal and concise user-facing rationale, human answer/correction. Capture promptly, not by reconstructing lost chat as verbatim; preserve restricted portions via the same authorized private-reference rule as the original request. Omit routine status, raw logs, tool calls and private reasoning. A decision/approval is authoritative in Human Decisions; link it rather than duplicating decision state. Reviewers read relevant excerpts and source artifacts, not the whole conversation. Existing alternate mapping is fine if recorded; no new transcript file required.
+Preserve the initial request faithfully in request.md under the [recording policy](#human-intent-language-and-recording-policy), with source provenance and authorized work areas. Append material two-way exchanges throughout definition, execution and re-entry: speaker, order/time if known, faithful substance of the Executor question/proposal and concise user-facing rationale, and human answer/correction. Capture promptly; label uncertainty or unavailable history rather than reconstructing exact wording. Retain necessary authorized restricted source evidence via access-controlled references only where permitted; do not retain excluded content in any form. Omit routine status, raw logs, tool calls and private reasoning. A decision/approval is authoritative in Human Decisions; link it rather than duplicating decision state. Reviewers read relevant permitted records and source artifacts, not the whole conversation. Existing alternate mapping is fine if recorded; no new transcript file required.
 
 ## Task Brief — WHAT / WHY
 
@@ -103,7 +115,7 @@ Omit empty boilerplate; explain no dependencies/check separately applicable wher
 
 Initialize individual documents explicitly and maintain Objectives, content/source sections and Plan tool choices through [Brief and Plan edits](record-helpers/documents.md). Use full-document reads when the whole definition matters; addressed reads return semantic regions and update bases, not an abbreviated governing document. Preserve unrelated content and recoverable approved versions. Partial drafts are legitimate during Definition: receipts expose missing required content and known counterpart ID/name gaps, never approval or final completeness.
 
-Objective deletion is supported when actual scope authority and approval-impact rules permit it. Resolve declared local dependents first; no cascading, renumbering, automatic counterpart edit or erasure of original requests/evidence. Independently assess other semantic references and governing impact. Brief allocates O-IDs; Plan uses the matching Brief identities/names. Source register and consumer-specific sections may be addressed without rewriting the document. Helpers maintain mechanics; source classification, scope and strategic judgments remain with the Executor/human. Header filing, original dialogue, indexes and Execution Plan edits remain under their owning contracts, not general document CRUD.
+Objective deletion is supported when actual scope authority and approval-impact rules permit it. Resolve declared local dependents first; no cascading, renumbering, automatic counterpart edit or erasure of preserved requests/evidence. Independently assess other semantic references and governing impact. Brief allocates O-IDs; Plan uses the matching Brief identities/names. Source register and consumer-specific sections may be addressed without rewriting the document. Helpers maintain mechanics; source classification, scope and strategic judgments remain with the Executor/human. Header filing, material dialogue, indexes and Execution Plan edits remain under their owning contracts, not general document CRUD.
 
 ## Source navigation
 
