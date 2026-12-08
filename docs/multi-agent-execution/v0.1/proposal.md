@@ -1,0 +1,254 @@
+# Multi-Agent Execution 0.1 — Self-organizing agentic teams
+
+**Status:** Exploratory proposal / brain dump, 2026-12-08. Not an approved implementation scope, operational contract, or release commitment.
+
+## Executive summary
+
+**Coordination is necessary. A continuously reasoning coordinator is not.**
+
+Explore a separate Multi-Agent Execution consumer of Agentic Execution: autonomous, preferably interchangeable Executors pull eligible Work Items from a shared, adaptive plan. Deterministic mechanisms enforce claims, dependencies, resource exclusions and lifecycle transitions. A Planner/Replanner performs semantic planning only where it has information value. Independent Reviewers correct plans before execution and results after execution; they also assess whether verified findings invalidate the remaining plan. Risk-based routing avoids invoking a Replanner for ordinary progress.
+
+The intended outcome is a trustworthy integrated result with lower **Total Cost per Verified Outcome** and minimal human attention, not maximum concurrency or minimum raw execution time.
+
+**Centralized intent. Decentralized execution. Independent verification. Deterministic coordination. Risk-driven adaptation.**
+
+The key hypothesis is that shared durable state and pull-based allocation can replace routine LLM-to-LLM management. This is not a claim that hierarchies are always inferior, that the approach is novel, or that its cost advantage is established. Closely related research already exists (especially DeLM and LATTE); the research opportunity concerns the combination of decentralization, verified progress, adaptive planning and recoverability.
+
+## 1. Design principles
+
+| Principle | Consequence |
+| --- | --- |
+| Outcome integrity | All work contributes to the approved overall outcome; verify integration and completeness, not just individual items. |
+| Self-organization | Workers select eligible work through a shared contract rather than receiving continuous instructions from a manager. |
+| Interchangeability | Prefer workers with comparable capabilities, tools and access for eligible items; preserve state so another qualified worker can resume. Equal quality is not assumed. |
+| Two-stage independent verification | Preserve planning review and post-execution review, each with a correction loop. Earlier defects can propagate; acceptance of a plan does not establish correct execution. |
+| Human authority | Preserve approval, scope, privacy, pause/stop, reserved decisions and final acceptance. |
+| Deterministic where possible | No model calls merely to select an eligible item, record progress, resolve known dependencies or route a structured risk assessment. |
+| Progressive disclosure and information value | Start with outcomes, decisions and relevant changes; expose details by stable reference. Reason, research or communicate further only when it can materially change a decision or result. |
+| Recovery and continuity | Persist sufficient state, provenance and accepted versions to resume after interruption, replace a worker or reconcile changed conditions. |
+
+Start with a small pool of capable Executors, not an unrestricted swarm or a replica of a human corporate hierarchy. Human self-managing teams are inspiration, not a requirement to reproduce Scrum roles and ceremonies. Cross-functionality does not require identical expertise among humans; comparable AI worker capabilities are a separate engineering hypothesis.
+
+### Relationship to Agentic Execution
+
+Reuse the [Agentic Execution Skill](../../../plugins/general/agentic-execution/skills/agentic-execution/SKILL.md) and its governing lifecycle instead of reimplementing definition, planning, reviews, corrections, evidence or recovery. A Work Item can become a bounded delegated Task, or another explicitly supported unit of composition; research the smallest correct boundary. The parent consumer owns cross-item coordination and overall integration, not the internal lifecycle of a delegated Task. Preserve existing standalone execution.
+
+No change to Agentic Execution 0.4/0.5 or plugin implementation is authorized here. See [repository engineering principles](../../../AGENTS.md).
+
+## 2. Architecture at a glance
+
+```mermaid
+flowchart TD
+    H["Human / authorized intent"] --> P["Planner: discovery and coarse decomposition"]
+    P --> S["Versioned shared plan, evidence and Work Items"]
+    S <--> D["Deterministic claim / readiness protocol"]
+    D <--> X1["Executor A: native lifecycle"]
+    D <--> X2["Executor B: native lifecycle"]
+    D <--> X3["Executor N: native lifecycle"]
+    X1 --> V["Independent reviews and verified results"]
+    X2 --> V
+    X3 --> V
+    V --> R["Deterministic admission and risk routing"]
+    R -->|Low| S
+    R -->|Medium| I["Bounded impact assessment"]
+    I -->|No material change| S
+    I -->|Replan needed| RP["On-demand Replanner"]
+    R -->|High| RP
+    RP -->|Reviewed, authorized plan revision| S
+    S -->|All applicable work verified| F["Integrated outcome and final independent verification"]
+    F --> H
+```
+
+Conceptual diagram: each Executor has its own planning and execution review gates. The shared review node is not a centralized manager or single final gate. Risk routing and result admission may be atomic state transitions rather than separate processes.
+
+| Component | Responsibility |
+| --- | --- |
+| Planner | Understand intent, investigate uncertainties, derive coarse Work Items, priorities, assumptions, dependencies and integration obligations. May delegate focused research when needed; does not micromanage execution. |
+| Shared plan / state | Canonical, versioned coordination substrate: Work Items, evidence references, readiness, claims, verified outcomes, risk dispositions and plan changes. |
+| Claim protocol / dispatcher | Deterministically reserve eligible work; enforce concurrency, priority, authority and resource constraints. Could be a helper called by workers rather than a running service. |
+| Executor | Pull work, plan local batches, request independent reviews, execute natively, correct findings, checkpoint and preserve evidence. |
+| Independent Reviewer | Verify applicable plans and outcomes, retain independent evidence and assess plan-impact risk without modifying the parent plan. |
+| Impact Assessor | Optional, short, focused semantic assessment for material uncertainty; decide whether wider planning is warranted, not perform general supervision. |
+| Replanner | On demand, reconcile verified evidence with remaining objectives, assumptions, Work Items and dependencies; propose a bounded plan revision. May delegate targeted investigations. |
+| Integration / final verification | Assemble the complete result and check cross-item consistency, coverage and overall outcome using applicable independent and human acceptance requirements. |
+
+## 3. Work Items and autonomous execution
+
+### 3.1 Coarse plan and pull-based coordination
+
+Parent discovery and planning establish enough context to make sound allocation decisions without doing all future detailed batch planning. A Work Item specifies its objective, expected evidence or output, prerequisites, relevant assumptions, priority, authorization and known conflicts/resource boundaries. Link to evidence instead of copying discovery wholesale.
+
+A candidate readiness rule: the item remains authorized and unclaimed; required predecessor outputs have been verified and admitted at compatible versions; unresolved risk does not block the item; required resources are available; concurrency and budget constraints permit work. A deterministic transaction claims it and binds the worker to the effective plan/item revision. Priority applies among eligible items, not as permission to bypass prerequisites.
+
+If no item is ready, genuinely wait, suspend or exit according to host capabilities; do not generate filler work or repeatedly reason about the empty queue. Distinguish temporary lack of work, deadlock, exhausted budget and overall completion.
+
+A dependency-aware work pool is the conceptual model; FIFO queues, DAGs, event-driven activation, local file-backed state or transactional storage are implementation options, not decisions. A separate dispatcher service may be unnecessary.
+
+Illustrative states: blocked → ready → claimed → in progress → locally verified → admitted. Rejected, suspended, invalidated and superseded outcomes need explicit dispositions. Local verification alone must not release downstream work before parent-level admission and applicable risk checks. The exact states and their mapping to the existing lifecycle remain open.
+
+### 3.2 Preserve both verification gates
+
+```mermaid
+flowchart TD
+    C["Claim eligible Work Item"] --> BP["Local batch planning"]
+    BP --> PR{"Independent planning review"}
+    PR -->|Changes required| BP
+    PR -->|Accepted| E["Native execution"]
+    E --> BR{"Independent batch review"}
+    BR -->|Changes required| FIX["Correct work"]
+    FIX --> BR
+    BR -->|Accepted| CP["Verified checkpoint + plan-impact assessment"]
+    CP --> N{"More authorized local batches?"}
+    N -->|Yes, ready| BP
+    N -->|No| O["Publish verified Work Item outcome"]
+```
+
+Plan review is preventive; execution review is detective and corrective. Neither can replace the other. If execution correction changes the accepted plan materially, return to the applicable planning gate, not merely to result review. The diagram abstracts required authority, task-definition and final gates; the governing Agentic Execution contract remains authoritative.
+
+Investigate reuse of independent reviewer context across planning and result review for the same Work Item or batch. Existing recoverable Reviewer Workspaces and correction rounds are a starting point, not evidence that cross-role reuse is already supported. Preserve role-specific obligations, original reports, reviewed versions, independence and recovery; test whether reuse creates anchoring or confirmation bias. Retain the ability to use a fresh Reviewer when warranted.
+
+### 3.3 Durable shared state, not manager conversations
+
+Publish meaningful state transitions and compact evidence references. A worker consumes the relevant current plan slice, dependency results, constraints and required local context; the entire team's transcripts are not its default input. Detailed records remain available for correction, review and recovery. No routine status summaries to a manager, repeated paraphrasing or peer-to-peer chatter are presumed necessary.
+
+## 4. Risk-driven adaptive replanning
+
+### 4.1 Reuse the reviewer's information
+
+A Reviewer accepting the completed batch has already examined the approved method and actual evidence. Give it a proportionate view of parent discovery, relevant assumptions, dependency edges and pending Work Items. Ask it to assess whether new verified evidence changes those assumptions, dependencies, required outputs or parallelization opportunities. Do not ask it to redesign the parent plan.
+
+This is distinct from whether the work was done correctly: an accepted negative research finding can invalidate the remaining plan, while a corrected execution defect may have no wider impact. Reuse the Reviewer Workspace where safe, but do not assume it knows the whole latest plan. Incomplete or stale relevant context must not silently become Low risk.
+
+Prefer a concise structured addition to existing review evidence (or a linked small record if separation is required), not a second lengthy report. Illustrative fields only:
+
+```yaml
+plan_impact:
+  assessed_plan_revision: P03
+  risk: high
+  affected_work_items: [W04, W07]
+  affected_assumptions: [A03]
+  evidence_refs: [E12]
+  rationale: >
+    Verified evidence invalidates an assumption used by two pending items.
+  coverage_limitations: []
+```
+
+No new schema or required record is approved. Evidence references, affected identities, plan revision and concise rationale should be sufficient for a downstream decision without reconstructing the review.
+
+### 4.2 Deterministic risk routing
+
+| Plan-impact risk | Candidate action |
+| --- | --- |
+| Low | Admit eligible verified progress and update known readiness mechanically; no additional LLM call. |
+| Medium | Temporarily hold potentially affected work; invoke a bounded, focused LLM impact assessment. Clear the hold only with an evidenced disposition or escalate to replanning. |
+| High | Hold affected work and invoke the Replanner directly. |
+| Missing, stale, invalid or insufficient assessment | Do not default to Low; block affected admission or release and obtain an adequate assessment. |
+
+Review findings severity and plan-impact risk are different classifications. A Changes Required verdict triggers the applicable correction loop; preserve any early impact signal and reassess it after correction. Do not admit unaccepted evidence as verified. Urgent safety or authority concerns follow their applicable gates regardless of risk label.
+
+When an accepted result merely satisfies a known prerequisite, no Replanner is needed. When new information may change work dependencies, priorities, assumptions or scope, resolve uncertainty at the lowest sufficient cost. Multiple impact signals may justify a single coalesced replan; avoid concurrent inconsistent updates.
+
+### 4.3 Safe plan changes and running work
+
+A Replanner integrates verified outcomes and updates the remaining plan, including new or obsolete items, dependencies and opportunities for parallel execution. It does not silently rewrite accepted historical evidence, alter authorized objectives, or change instructions behind the back of an active Executor. Material plan changes receive appropriate independent planning verification and any required human authorization before admission.
+
+Hold potentially affected pending items and explicitly determine whether running items can safely continue, must checkpoint and suspend, or require later reconciliation. Keep unaffected authorized work moving if safe. Use revision-aware claims and admission, a conservative affected-set fallback when scope is uncertain, and a bounded mechanism for pause/stop and recovery. The precise protocol and scope of holds are research questions.
+
+## 5. Why not a continuously reasoning manager?
+
+Human organizations often rely on managers to allocate work, coordinate specialists, collect updates and resolve uncertainty. Those functions should not automatically translate into a permanent LLM role. Manager calls, duplicated context, repeated reporting and reasoning by subordinate agents can add substantial direct and indirect costs; magnitude and net benefit depend on the workload.
+
+Separate semantic planning from mechanical allocation. Use autonomous Executors for actual work; independent Reviewers for quality and early plan-impact signals; deterministic helpers for state and routine routing; an on-demand Replanner for substantive adaptation. Preserve human attention for consequential decisions rather than routine supervision.
+
+Importantly, removing the designated manager is not sufficient. In unrestricted conversational teams, an agent may assume a coordination role, reproducing the hierarchy dynamically. Whether that occurs and at what cost is an empirical question. The proposed architecture should not depend on spontaneous leadership or on workers voluntarily refraining from managerial behavior: the protocol assigns bounded responsibilities and exposes only authorized state transitions. A transactional shared store is a centralized infrastructure component, not a centralized reasoning agent. Avoid unsupported claims of fully decentralized infrastructure or formally enforced model behavior.
+
+The motivation is a research hypothesis, not a quantified finding. Establish controlled, publication-eligible evidence comparing the same workload with and without a reasoning manager, including the overhead induced in workers as well as the manager's own tokens.
+
+## 6. State of the art — preliminary scan, 2026-12-08
+
+**The direction is already an active research area.** Do not invest in re-creating existing coordination mechanisms without examining their code, guarantees and evaluations. The following is a selective scan of public papers, project pages and implementation documentation, not a systematic review or a claim of novelty.
+
+| Approach | Relevant overlap | Distinction / question for this proposal |
+| --- | --- | --- |
+| [DeLM — Decentralized Multi-Agent Systems with Shared Context](https://arxiv.org/abs/2606.10662) (June 2026, preprint; [project](https://yuzhenmao.github.io/DeLM/), [code](https://github.com/yuzhenmao/DeLM)) | Asynchronous task claims, shared context, parallel independent sessions, compact reusable progress, no main agent coordinating routine execution. Authors report gains in accuracy and speed over hierarchical and native-subagent baselines. | Closest managerless analogue. Examine verification/admission semantics, task-queue updates, correction propagation, solution selection and cost. It does not establish our mandatory pre/post independent review contract, plan-impact escalation or human-authority guarantees. |
+| [LATTE — Improving the Efficiency of Language Agent Teams with Adaptive Task Graphs](https://arxiv.org/abs/2605.06320) (May 2026, preprint) | Shared evolving dependency graph, eligible-work claims, scoped context, explicit graph operations and coordination metrics. | Hybrid: a Lead retains graph-wide semantic responsibilities, monitoring, reassignment and verification decisions. Study whether a deterministic protocol plus review-triggered planning can replace routine Lead activity without losing consistency. |
+| [Drop the Hierarchy and Roles: How Self-Organizing LLM Agents Outperform Designed Structures](https://arxiv.org/abs/2603.28990) (March 2026, preprint) | Compares eight coordination protocols across models and team sizes, including emergent self-organization. | Examine actual emergent roles, leadership, stability and model dependence; distinguish removing prescribed hierarchy from preventing reliance on an emergent manager. |
+| [AgentNet: Decentralized Evolutionary Coordination for LLM-based Multi-Agent Systems](https://proceedings.neurips.cc/paper_files/paper/2025/hash/9a379c1b05793d1c42dc832269834515-Abstract-Conference.html) (NeurIPS 2025) | Decentralized coordination, dynamic network topology and evolving specialist expertise. | More emphasis on specialization and routing than interchangeable Executors consuming a verified shared plan. Examine evaluation and transferability. |
+| [Claude Code Agent Teams](https://code.claude.com/docs/en/agent-teams) (living documentation) | Native sessions, shared task list, self-claims, dependencies, direct messages. | Explicit team lead remains. Potential runtime substrate; test whether the intended managerless protocol is supported without undermining native recovery or authority. |
+| [Superpowers: subagent-driven development](https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md) and [dispatching parallel agents](https://github.com/obra/superpowers/blob/main/skills/dispatching-parallel-agents/SKILL.md) (living Skills) | Plan-driven delegation, independent review practices, integration and parallel dispatch for independent investigations. | Dispatch and integration are directed by a controlling session; the subagent-driven implementation workflow currently prescribes sequential implementation. Review practices differ by workflow; do not characterize all Superpowers workflows as only having one final gate. |
+
+These sources make a generic novelty claim about managerless task claiming or shared plans untenable. Instead, investigate a more specific question:
+
+> Can a bounded, pull-based team of autonomous LLM Executors achieve independently verified, recoverable outcomes with lower total cost and human attention than comparable sequential or manager-led execution, by replacing routine coordination with deterministic protocols and triggering semantic replanning from review-derived risk?
+
+Distinguish architecture (state and control responsibilities), allocation protocol (claim/dispatch), organizational behavior (whether managerial roles emerge), assurance (verification and authority) and empirical economics. Compare published results only within their actual workloads, models, budgets and evaluation criteria. Research preprints and project claims are not independently replicated evidence.
+
+## 7. Research agenda and evaluation
+
+### Stage A — understand before implementing
+
+Read the nearest prior art first; inspect accessible code and active Skills, including version-pinned behavior. Build a comparison of control ownership, dependency model, state admission, independent verification, plan changes, worker replacement, human authority and cost. Identify reusable mechanisms and missing guarantees. Examine how self-managing human teams handle bounded autonomy, expertise overlap and escalation without assuming human organizational practices transfer directly.
+
+### Stage B — smallest discriminating experiment
+
+Use public or synthetic workloads specifically eligible for publication, with independently checkable intended outcomes and genuine parallelizable work, dependencies, unexpected discoveries and integration obligations. Compare:
+
+1. Sequential Agentic Execution baseline.
+2. Manager-led parallel execution with equivalent required verification and authority.
+3. Pull-based deterministic coordination with the same verification and fixed initial plan.
+4. Pull-based coordination plus review-triggered risk assessment and adaptive replanning.
+
+Where feasible, compare or reuse DeLM/LATTE as additional baselines after establishing comparable workloads and controls. Keep model, effort, tools, budget, outcome requirements and gate obligations comparable; distinguish architectural from harness differences. Test a minimal worker pool before scaling. Use a simple pilot to estimate variance and inference cost before committing to a larger campaign.
+
+Measure verified outcome quality and completion, escaped defects, rework, intervention burden, elapsed time, token and tool cost, coordination overhead by role, worker idle time, redundant execution, resource conflicts, recovery and budget exhaustion. Count Reviewer/Planner/manager calls separately. Track emergent manager behavior (e.g., persistent agent-to-agent assignment, status collection, global decision centralization) and whether it is required for progress. Include unsuccessful and interrupted runs; do not report only survivors or conflate raw token usage with total cost.
+
+Test failure scenarios: duplicate claim, worker death, stale result, competing replans, false-Low impact assessment, failed review, missing evidence, incompatible changes, starvation, blocked graph, budget exhaustion and human pause/stop. A coordination policy is not a proven guarantee until failure and recovery behavior have been tested.
+
+### Stage C — decision and possible funded research
+
+Advance only if evidence shows sufficient information value and a credible route to improved Total Cost per Verified Outcome without sacrificing integrity, authority, independent verification or recovery. Consider a research proposal or external funding application only after surveying prior art, identifying a defensible research gap, specifying hypotheses and estimating compute, engineering and evaluation costs. Potential deliverables: open protocol design, reproducible benchmark, prototype consumer and empirical evaluation. No funding opportunity or eligibility has been investigated or claimed.
+
+## 8. Open questions (defer implementation decisions)
+
+| Question | Why it matters |
+| --- | --- |
+| What is the smallest Work Item/Task composition boundary? | Avoid duplicate lifecycle ownership or expensive per-item ceremony. |
+| How are claims atomic, revocable and recoverable? | Prevent double execution and stale workers publishing after reassignment. Investigate leases, fencing and idempotent admission where justified. |
+| How are artifact write conflicts prevented? | Dependencies alone do not ensure resource independence; evaluate isolation and integration mechanisms. |
+| How much parent context does a Reviewer need? | Balance reliable risk detection with minimal added context cost; test false-Low and false-High rates. |
+| When can reviewed results be shared early? | Information value versus propagation of unverified or superseded findings. |
+| When should an active worker suspend after a replan signal? | Preserve useful work while preventing downstream reliance on invalidated assumptions. |
+| Can management re-emerge through informal communication or role drift? | Test stability of bounded role permissions and the costs of emergent leadership. |
+| How is global completion established? | Verify all applicable obligations, integration, final acceptance and unresolved risks, not an empty ready queue. |
+| Which host capabilities are necessary? | Native waiting, invocation, independent reviewer identity, interruption, wake-up and portability require evidence. |
+| What is the right level of concurrency? | More agents can increase cost, conflicts and attention; adapt only with evidence. |
+
+## 9. To Read — prioritized, public access
+
+Read selectively in this order; the purpose is to improve the research decisions, not to complete a literature checklist. Links were located during the preliminary scan on 2026-12-08. Preprints are freely accessible via arXiv; living code/docs may change. The classic HBR article has a publicly reachable third-party copy; its redistribution license was not established. Prefer the publisher or library where necessary. Full systematic reading, citation chasing and implementation audits remain future work.
+
+### P1 — closest technical work and conceptual foundation
+
+1. **Mao & Mirhoseini (2026), [Decentralized Multi-Agent Systems with Shared Context (DeLM)](https://arxiv.org/abs/2606.10662).** Closest existing architecture: shared context, asynchronous claims and no main coordinating agent. Read the protocol, admission/correction rules and evaluation; inspect [open implementation](https://github.com/yuzhenmao/DeLM). Highest priority for avoiding duplication.
+2. **Mieczkowski et al. (2026), [Improving the Efficiency of Language Agent Teams with Adaptive Task Graphs (LATTE)](https://arxiv.org/abs/2605.06320).** Dynamic dependency graph, scoped context and explicit mutation operations. Particularly useful for separating the necessary consistency functions from the Lead's semantic work.
+3. **[Drop the Hierarchy and Roles: How Self-Organizing LLM Agents Outperform Designed Structures](https://arxiv.org/abs/2603.28990) (2026).** Comparative experiments with organizational protocols. Examine spontaneous role formation, coordination cost and the distinction between emergent and deliberately bounded organization.
+4. **Takeuchi & Nonaka (1986), [The New New Product Development Game](https://hbr.org/1986/01/the-new-new-product-development-game) ([publicly reachable copy](https://damiantgordon.com/Methodologies/Papers/The%20New%20Product%20Development%20Game.pdf)).** Classic account of autonomous, overlapping, cross-functional product-development teams, organizational learning and subtle control. Read for the conditions supporting self-organization, not for a prescription to reproduce Scrum.
+5. **Schwaber & Sutherland (2020), [The Scrum Guide](https://scrumguides.org/scrum-guide).** Primary source for self-managing, cross-functional teams, small-team structure, accountabilities and empirical inspection/adaptation. Distinguish Scrum Master accountability from line management; Scrum does not require identical expertise.
+
+### P2 — implementation patterns and deeper theoretical context
+
+6. **[Claude Code Agent Teams](https://code.claude.com/docs/en/agent-teams).** Current practical task-claiming, dependency and team communication mechanisms; determine what can be reused and what still requires a lead.
+7. **[Superpowers subagent-driven development](https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md) / [parallel dispatch](https://github.com/obra/superpowers/blob/main/skills/dispatching-parallel-agents/SKILL.md).** Compare actual lifecycle, delegation, verification and integration rather than marketing labels.
+8. **Yang et al. (2025), [AgentNet](https://proceedings.neurips.cc/paper_files/paper/2025/hash/9a379c1b05793d1c42dc832269834515-Abstract-Conference.html).** Decentralized routing, specialization and adaptive topology; contrast with a bounded pool of interchangeable Executors.
+9. **Heylighen (2016), [Stigmergy as a universal coordination mechanism I](https://pespmc1.vub.ac.be/Papers/StigmergyICognSystems.pdf).** University-hosted copy. Explains indirect coordination through traces left in a shared medium; useful conceptual lens for progress events and work readiness.
+10. **Nii (1986), [Blackboard Systems, Part One](https://dblp.org/rec/journals/aim/Nii86.html).** Bibliographic entry with an open-access electronic edition indicated. Classical shared problem-state architecture and its control choices; compare with shared evidence and rule-driven scheduling. Verify the available full-text edition before deeper study.
+
+### P3 — broaden only if it changes the design
+
+11. **[LLM-Based Multi-Agent Orchestration: A Survey of Frameworks, Communication Protocols, and Emerging Patterns](https://www.mdpi.com/1999-5903/18/6/326) (2026).** Broad taxonomy and framework comparison; useful for locating alternative approaches, not a substitute for checking primary implementations.
+12. **[LLM-Based Multi-Agent Blackboard System for Information Discovery in Data Science](https://arxiv.org/abs/2510.01285) (2025).** Domain-specific shared-state agent research identified through DeLM's references; examine verification and control ownership before drawing comparisons.
+13. **Distributed task scheduling and work stealing.** Follow LATTE's references for classical scheduling, atomic claims, dynamic dependency graphs and resource constraints. Research only mechanisms relevant to the initial prototype.
+
+---
+
+This document preserves the current idea and research direction. No implementation, release, migration, new service, experiment spend or funding application is authorized by it.
