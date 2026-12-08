@@ -10,6 +10,8 @@ Explore a separate Multi-Agent Execution consumer of Agentic Execution: autonomo
 
 The intended outcome is a trustworthy integrated result with lower **Total Cost per Verified Outcome** and minimal human attention, not maximum concurrency or minimum raw execution time.
 
+Evaluate this on a small, deliberately selected corpus of real, substantial, long-horizon tasks, with a frozen, sufficiently informative Task Definition and independently established outcome criteria. Separate benchmark preparation from autonomous execution. Synthetic fixtures remain useful for testing individual mechanisms, but do not substitute for evidence of reliable real-world execution. **The research target is not merely the ability to solve tasks, but the ability to carry work through to a verified outcome under realistic conditions.**
+
 **Centralized intent. Decentralized execution. Independent verification. Deterministic coordination. Risk-driven adaptation.**
 
 The key hypothesis is that shared durable state and pull-based allocation can replace routine LLM-to-LLM management. This is not a claim that hierarchies are always inferior, that the approach is novel, or that its cost advantage is established. Closely related research already exists (especially DeLM and LATTE); the research opportunity concerns the combination of decentralization, verified progress, adaptive planning and recoverability.
@@ -185,28 +187,72 @@ Distinguish architecture (state and control responsibilities), allocation protoc
 
 ## 7. Research agenda and evaluation
 
+Two complementary research work packages are proposed. WP1 is independently valuable even if the managerless architecture in WP2 does not outperform alternatives.
+
+- **WP1 — Real-world Long-horizon Agentic Execution Benchmark:** develop a reusable methodology and corpus for assessing autonomous execution, including model/effort choices and the division of work between Executors and independent Reviewers.
+- **WP2 — Self-organizing Multi-Agent Execution:** evaluate deterministic work claiming and review-triggered adaptive replanning against sequential and manager-led execution, using the WP1 methodology.
+
 ### Stage A — understand before implementing
 
 Read the nearest prior art first; inspect accessible code and active Skills, including version-pinned behavior. Build a comparison of control ownership, dependency model, state admission, independent verification, plan changes, worker replacement, human authority and cost. Identify reusable mechanisms and missing guarantees. Examine how self-managing human teams handle bounded autonomy, expertise overlap and escalation without assuming human organizational practices transfer directly.
 
-### Stage B — smallest discriminating experiment
+Inspect the actual evaluation unit in each prior study: distinct problems versus repeated runs, synthetic versus real work, duration, available context, evaluation method, permitted delegation, and whether execution, recovery and instruction adherence were observed end to end. A large number of short runs can provide useful controlled evidence without establishing long-horizon reliability.
 
-Use public or synthetic workloads specifically eligible for publication, with independently checkable intended outcomes and genuine parallelizable work, dependencies, unexpected discoveries and integration obligations. Compare:
+### WP1 — Real-world Long-horizon Agentic Execution Benchmark
+
+#### Corpus: depth and realism before count
+
+Start with a small pilot, then consider approximately 10–20 substantial, distinct real problems across mathematical/statistical research, software engineering, data engineering and other suitable applied research or engineering domains. This is a candidate scale, not a statistical adequacy claim or mandatory target. Prioritize task diversity, information value and reproducible assessment over the headline number of runs.
+
+Select real research or engineering work that has already been completed and can be reconstructed at its original decision boundary, using only sources and artifacts explicitly eligible for the intended research and publication. Include tasks with genuine imperfect data, missing or inconsistent evidence, methodological uncertainty, unexpected discoveries, technical constraints and consequential intermediate decisions. The work should demand sustained execution, not just a single answer or a prescribed recipe. Prefer tasks taking hours or longer where the phenomenon under study requires it. Include a subset with genuinely parallelizable independent work and nontrivial dependencies and integration obligations for WP2; not every real task should be parallelized.
+
+Use synthetic fixtures for isolated mechanical checks, reproducible fault injection and controlled comparisons where they add information. Do not treat performance on synthetic fixtures as sufficient evidence of reliable execution in real projects.
+
+#### Prepare a replayable task, not a scripted solution
+
+1. Reconstruct the genuine starting problem, authorized scope, environment, tool access, source data and relevant information that would have been available at the selected starting boundary. Preserve realistic imperfections rather than smoothing away the problems under study.
+2. Use completed human/domain-expert work to establish reference evidence, independently defensible outcome criteria and known pitfalls. The reference result need not be the only valid solution; assess correctness and uncertainty using the actual problem and evidence.
+3. With domain-expert oversight and a capable reference model at high available reasoning effort, prepare and independently review the Task Definition. Pilot execution to discover missing context, missing authority or ambiguous instructions. Refine the definition so the Executor can make routine substantive decisions without asking the human to perform the work or reconstruct information already known at task start.
+4. Distinguish legitimate initial knowledge and delegated decision authority from hindsight-only findings. Do not leak the reference solution, later discoveries, expert corrections or exact decision paths into the frozen input. Do not insert a detailed execution plan or step-by-step solution: planning, investigation and decisions during execution are part of what is being tested. Permit coarse decomposition to be produced by each architecture under its own measured execution lifecycle.
+5. Freeze a versioned Task Definition, allowed resources and environment snapshot, evaluation obligations, budget/stop conditions and intervention policy. Separate benchmark preparation and pilot runs from scored execution; use independent instances and, when feasible, held-out tasks or variants to assess generalization. If an input defect is found during scoring, document it, version the case and re-run affected comparisons instead of silently changing conditions for one system.
+6. Run fresh isolated execution sessions from the same authorized input. The reference model is a preparation aid, not ground truth or a permanent supervisor. Record its effective model/effort and preparation cost separately. Independent expert/evidence-based validation must not be replaced by the reference model's opinion.
+
+The Task Definition should specify intended outcome, discovery evidence, constraints, relevant assumptions, permitted methods or decision boundaries, acceptance criteria and explicit human-reserved decisions. Sufficient context means enough to investigate and decide autonomously, not that every uncertainty or future discovery is resolved in advance.
+
+#### What is actually being measured
+
+Evaluate the ability to sustain the governing Skill and complete real work independently, not isolated reasoning ability or speed of producing output. Observe instruction/contract adherence, persistence across context compaction where it occurs, appropriate tool use, substantive decisions under uncertainty, evidence quality, correction loops, interruption/recovery, and independently verified completion.
+
+During scored runs, distinguish:
+
+- Necessary human escalation for reserved authority, genuinely unresolved material ambiguity, unavailable access or safety constraints.
+- Avoidable requests for information already available, delegated decisions or routine next steps; distinguish these from benchmark-definition defects.
+- Independent Reviewer findings and ordinary Executor-owned correction.
+- Reviewer or stronger agent taking over substantive execution, supplying the actual solution or repeatedly directing routine work. Record this as role drift and attribute the actual work and resource cost to the responsible role; an apparent cheap Executor must not receive credit for work done by an expensive substitute.
+- Unauthorized action, unsupported success claims, abandoned or incomplete work, and verified outcomes.
+
+Do not penalize legitimate human-authority escalation or required independent review. The objective is minimal **avoidable** human attention while retaining correctness and authority, not autonomy at any cost. A configuration that cannot complete an authorized Task is not productive merely because it generates tokens quickly or has low nominal inference prices.
+
+Compare selected Executor/Reviewer model and reasoning-effort configurations using the same lifecycle and frozen task inputs. Record effective models, runtime/harness, tool capabilities and all role-specific cost. Where practical, change one experimental factor at a time; use paired comparisons and repeated runs to characterize variability. Separate per-task findings, aggregate results and limitations. Report completion and verified quality alongside elapsed time and total cost, including failed attempts, corrective work, review, recovery, coordination, integration and human attention. Track preparation/evaluation costs separately from execution costs. A small corpus with repeated runs can support useful bounded conclusions; repetition does not replace task diversity or justify universal model rankings.
+
+### WP2 — smallest discriminating architecture experiment
+
+Select publication-eligible real tasks from WP1 with genuine parallelizable work, dependencies, unexpected discoveries and integration obligations. Compare:
 
 1. Sequential Agentic Execution baseline.
 2. Manager-led parallel execution with equivalent required verification and authority.
 3. Pull-based deterministic coordination with the same verification and fixed initial plan.
 4. Pull-based coordination plus review-triggered risk assessment and adaptive replanning.
 
-Where feasible, compare or reuse DeLM/LATTE as additional baselines after establishing comparable workloads and controls. Keep model, effort, tools, budget, outcome requirements and gate obligations comparable; distinguish architectural from harness differences. Test a minimal worker pool before scaling. Use a simple pilot to estimate variance and inference cost before committing to a larger campaign.
+Where feasible, compare or reuse DeLM/LATTE as additional baselines after establishing comparable workloads and controls. Keep model, effort, tools, budget, outcome requirements and gate obligations comparable; distinguish architectural from harness differences. Test a minimal worker pool before scaling. Use a simple pilot to estimate variance and inference cost before committing to a larger campaign. Do not require a fully crossed design or arbitrary number of runs if it adds cost without sufficient information value.
 
 Measure verified outcome quality and completion, escaped defects, rework, intervention burden, elapsed time, token and tool cost, coordination overhead by role, worker idle time, redundant execution, resource conflicts, recovery and budget exhaustion. Count Reviewer/Planner/manager calls separately. Track emergent manager behavior (e.g., persistent agent-to-agent assignment, status collection, global decision centralization) and whether it is required for progress. Include unsuccessful and interrupted runs; do not report only survivors or conflate raw token usage with total cost.
 
-Test failure scenarios: duplicate claim, worker death, stale result, competing replans, false-Low impact assessment, failed review, missing evidence, incompatible changes, starvation, blocked graph, budget exhaustion and human pause/stop. A coordination policy is not a proven guarantee until failure and recovery behavior have been tested.
+Use targeted synthetic fault scenarios in addition to the real-work corpus: duplicate claim, worker death, stale result, competing replans, false-Low impact assessment, failed review, missing evidence, incompatible changes, starvation, blocked graph, budget exhaustion and human pause/stop. A coordination policy is not a proven guarantee until failure and recovery behavior have been tested.
 
 ### Stage C — decision and possible funded research
 
-Advance only if evidence shows sufficient information value and a credible route to improved Total Cost per Verified Outcome without sacrificing integrity, authority, independent verification or recovery. Consider a research proposal or external funding application only after surveying prior art, identifying a defensible research gap, specifying hypotheses and estimating compute, engineering and evaluation costs. Potential deliverables: open protocol design, reproducible benchmark, prototype consumer and empirical evaluation. No funding opportunity or eligibility has been investigated or claimed.
+Advance only if evidence shows sufficient information value and a credible route to improved Total Cost per Verified Outcome without sacrificing integrity, authority, independent verification or recovery. Consider a research proposal or external funding application only after surveying prior art, identifying defensible research gaps, specifying hypotheses and estimating compute, engineering, task curation, expert validation and evaluation costs. Potential deliverables: a reproducible real-world long-horizon benchmark and preparation protocol, an open coordination protocol, prototype consumer and empirical evaluation. No funding opportunity or eligibility has been investigated or claimed.
 
 ## 8. Open questions (defer implementation decisions)
 
