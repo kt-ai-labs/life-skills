@@ -18,7 +18,7 @@ Agentic Execution turns a substantial problem or research question into a bounde
 
 It is designed for AI-native engineering: an agent owns the authorized work through its outcome, rather than asking a human to supervise every operational step. Humans retain authority over consequential decisions, scope and final acceptance.
 
-**Version 0.4.0** focuses on simplifying the mechanisms that deliver these guarantees and reducing unnecessary execution and coordination costs. This branch contains the development candidate; release status and implementation details are documented in the [project documentation](docs/agentic-execution/README.md).
+**Version 0.5.0** is an unreleased development candidate building on the 0.4.0 baseline to further improve reliable execution and reduce unnecessary coordination costs. Release status and implementation details are documented in the [project documentation](docs/agentic-execution/README.md); see the [0.5 proposal](docs/agentic-execution/v0.5/proposal.md) for implemented and deferred work.
 
 ### Architecture at a glance
 
