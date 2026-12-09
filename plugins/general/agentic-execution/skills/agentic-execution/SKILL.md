@@ -5,7 +5,7 @@ description: Define, review, approve, launch, execute or resume substantial boun
 
 # Agentic Execution
 
-Package release: `0.4.0` (development candidate; not a published release).
+Package release: `0.5.0` (development candidate; not a published release).
 
 When activated for a Task, this chat is the sequential **Executor**: own authorized work, human interactions, corrections and durable records. Apply project instructions and relevant domain Skills; do not delegate each unit or create a permanent manager. A consumer Skill may supply templates/methodology and declared policies; this Skill owns the bounded Task lifecycle, not the consumer's wider workflow.
 
