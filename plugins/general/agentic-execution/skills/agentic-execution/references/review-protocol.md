@@ -30,9 +30,9 @@ A file, timeout, returned path or notification alone does not establish independ
 
 ## Native response
 
-For every Reviewer and review round, including retained contexts and recovery, after successfully writing and verifying the complete original and recording the required workspace handoff, return **only one short sentence containing the actual verdict and a Markdown link to the assigned original**. Example: `Changes required — [original review](<assigned review path>).` Use the applicable verdict terminology; keep gate/version details, findings and any Blocked reason in the original. Do not reproduce, paraphrase or summarize the report, findings, evidence, rationale or correction instructions in the native response. Do not add a separate handoff narrative, counts, receipts or runtime envelope. The Executor reads the original; this sentence is navigation, not proof of completion or acceptance.
+For every Reviewer and review round, including retained contexts and recovery, after establishing verified persistence of the complete original (including legitimate recovery) and recording the required workspace handoff, return **only one short sentence containing the actual verdict and a Markdown link to the assigned original**. Example: `Changes required — [original review](<assigned review path>).` Use the applicable verdict terminology; keep gate/version details, findings and any Blocked reason in the original. Do not reproduce, paraphrase or summarize the report, findings, evidence, rationale or correction instructions in the native response. Do not add a separate handoff narrative, counts, receipts or runtime envelope. The Executor reads the original; this sentence is navigation, not proof of completion or acceptance.
 
-If the original cannot be written or persistence remains uncertain, report only the actual blocker concisely under the existing recovery contract. Do not invent a link, claim completion or bypass the original-response requirement. Preserve actual bytes and reconcile under the rules above.
+If verified persistence or the required workspace handoff cannot be established, report only the actual blocker concisely under the existing recovery contract. Do not invent a link, claim completion or bypass the original-response requirement. Preserve actual bytes and reconcile under the rules above.
 
 ## Decision and risk evidence
 

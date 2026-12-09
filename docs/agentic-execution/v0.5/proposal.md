@@ -232,7 +232,7 @@ The operational owner is [Task artifacts — Human Intent, Language and Recordin
 
 ## P24 — Minimal Reviewer native response
 
-**Status (2026-12-09): Implemented in operational instructions; independent audit and installed-agent behavioral verification pending.** Reduce duplicated review output and Executor context growth without reducing independent verification or the completeness of the original review.
+**Status (2026-12-09): Implemented in operational instructions; focused source audit completed (not independent), with recovery wording clarified. Independent audit and installed-agent behavioral verification pending.** Reduce duplicated review output and Executor context growth without reducing independent verification or the completeness of the original review.
 
 **Observed behavior:** In actual Agentic Execution reviews, Sol consistently returned a short verdict and the original review file link after writing the review. Opus occasionally followed this pattern (three observed instances), but otherwise also repeated the review content in its native response after writing the original. These are qualitative operator observations, not a controlled comparison or measured token saving.
 
@@ -241,7 +241,7 @@ The [Review protocol](../../../plugins/general/agentic-execution/skills/agentic-
 - Write the complete original review at the assigned path using the existing helper and verify persistence as required by the governing contract.
 - On successful completion, return **only one short sentence containing the actual verdict and a link to the original review file**. For example: `Changes required — [original review](<assigned review path>).` Use the applicable governing verdict terminology. Do not reproduce, paraphrase or summarize findings, evidence, rationale, correction instructions or the report in the native response; do not add a separate handoff narrative.
 - Preserve all required substantive content, findings, evidence, conditions and applicable authority assessments in the original file. The Executor reads that original for the actual decision and consequences; the short native response is navigation, not a substitute for the original or proof of acceptance.
-- If the original cannot be written or its persistence is uncertain, report the actual blocker concisely under the existing recovery contract; never invent a link, claim completion, or bypass the original-response requirement.
+- If verified original persistence or the required workspace handoff cannot be established, report the actual blocker concisely under the existing recovery contract; never invent a link, claim completion, or bypass the original-response requirement. Legitimate recovery of an existing complete original does not require rewriting it.
 
 Apply the rule consistently across Reviewer roles, retained and fresh contexts, correction rounds, and recovery after compaction. Evaluate installed-agent compliance on representative reviews with different model families, including Accepted, Changes required, Blocked and uncertain-write cases. Measure redundant native-response tokens and subsequent Executor input/context cost while verifying unchanged original-review completeness, provenance, independent judgment and disposition integrity. No new artifact, lifecycle gate, helper or change to review depth is proposed.
 
