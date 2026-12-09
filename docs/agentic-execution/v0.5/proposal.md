@@ -232,11 +232,11 @@ The operational owner is [Task artifacts — Human Intent, Language and Recordin
 
 ## P24 — Minimal Reviewer native response
 
-**Status (2026-12-08): Proposed; implementation and behavioral verification pending.** Reduce duplicated review output and Executor context growth without reducing independent verification or the completeness of the original review.
+**Status (2026-12-09): Implemented in operational instructions; independent audit and installed-agent behavioral verification pending.** Reduce duplicated review output and Executor context growth without reducing independent verification or the completeness of the original review.
 
 **Observed behavior:** In actual Agentic Execution reviews, Sol consistently returned a short verdict and the original review file link after writing the review. Opus occasionally followed this pattern (three observed instances), but otherwise also repeated the review content in its native response after writing the original. These are qualitative operator observations, not a controlled comparison or measured token saving.
 
-The existing [Review protocol](../../../plugins/general/agentic-execution/skills/agentic-execution/references/review-protocol.md#assignment-and-response) already makes the persisted document the original and says that repeating the full response is not needed. Strengthen this permissive wording into an explicit mandatory native-response contract for every Reviewer and review round:
+The [Review protocol](../../../plugins/general/agentic-execution/skills/agentic-execution/references/review-protocol.md#native-response) now owns the explicit mandatory native-response contract for every Reviewer and review round; the workspace, writer and Codex invocation references point to it. The implementation is instruction-only:
 
 - Write the complete original review at the assigned path using the existing helper and verify persistence as required by the governing contract.
 - On successful completion, return **only one short sentence containing the actual verdict and a link to the original review file**. For example: `Changes required — [original review](<assigned review path>).` Use the applicable governing verdict terminology. Do not reproduce, paraphrase or summarize findings, evidence, rationale, correction instructions or the report in the native response; do not add a separate handoff narrative.
