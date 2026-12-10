@@ -20,6 +20,14 @@ It is designed for AI-native engineering: an agent owns the authorized work thro
 
 **Version 0.5.0** is an unreleased development candidate building on the 0.4.0 baseline to further improve reliable execution and reduce unnecessary coordination costs. Release status and implementation details are documented in the [project documentation](docs/agentic-execution/README.md); see the [0.5 proposal](docs/agentic-execution/v0.5/proposal.md) for implemented and deferred work.
 
+### Recommended runtime configuration
+
+**Recommended: Codex — Luna Max as Executor, Sol High for independent reviews.** This combination has performed reliably in our field use.
+
+**Claude Code is currently unreliable for autonomous execution of this Skill in our tested configurations.** Haiku frequently disregards the Skill, and Sonnet Medium and even Sonnet High with Opus High reviews have repeatedly failed to follow required instructions. We do not recommend Claude Code for unattended execution at present.
+
+These are qualitative field assessments, not a controlled benchmark or a guarantee of reliability.
+
 ### Architecture at a glance
 
 ```mermaid
