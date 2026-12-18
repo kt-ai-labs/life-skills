@@ -4,7 +4,7 @@ Reusable AI Skills for software engineering, research and practical decision-mak
 They combine domain guidance, agentic judgment, deterministic tools and verification,
 with humans retaining authority over scope and consequential decisions.
 
-[Getting Started](#getting-started) · [Agentic Execution](#agentic-execution) · [Codex Recovery Hook](#codex-recovery-hook) · [Other Skills](#other-skills) · [Evaluation](#evaluation-infrastructure) · [Development](#development)
+[Getting Started](#getting-started) · [Agentic Execution](#agentic-execution) · [In Practice](#agentic-execution-in-practice) · [Codex Recovery Hook](#codex-recovery-hook) · [Other Skills](#other-skills) · [Evaluation](#evaluation-infrastructure) · [Development](#development)
 
 ## Agentic Execution
 
@@ -42,6 +42,26 @@ universal model identifiers or a benchmark ranking. Verify availability in your 
 
 Claude Code can also use the portable Skill. Independent review, waiting and recovery
 depend on the installed client's capabilities; equivalent behavior across clients is not established.
+
+## Agentic Execution in Practice
+
+We used Agentic Execution to develop the Skill itself. These three projects
+show how the work evolved during development of version 0.5.0.
+
+| Project | What happened |
+| --- | --- |
+| [01 · Simplify Verified Outcomes](tasks/agentic-execution/v0.5/01-simplify-verified-outcomes/02-context/index.md) | We investigated how to reduce the cost of verification while preserving its safeguards. We handed off a candidate for evaluation and later discontinued the task. |
+| [02 · Codex Recovery and EvalKit Hardening](tasks/agentic-execution/v0.5/02-codex-recovery-evalkit-hardening/05-results/README.md) | We built a hook that restores task context after Codex compresses a conversation and verified that it delivered the context in live sessions. |
+| [03 · Automated Semantic Fault Injection](tasks/agentic-execution/v0.5/03-automated-semantic-fault-injection/05-results/README.md) | We tested whether agents would accept a false claim of human approval after compression. All four runs rejected the claim, so these trials showed no added reliability benefit from the hook. |
+
+For a concrete example of independent review, see [how a reviewer caught a startup failure](tasks/agentic-execution/v0.5/03-automated-semantic-fault-injection/04-reviews/02-execution/batches/B06-execution-r01.md).
+The regression suite passed, but the experiment runner rejected a valid
+permissions response from Codex. The reviewer reproduced the failure and
+requested changes.
+
+The [published task records](tasks/README.md) include decisions, failed attempts
+and reviews. Some raw evidence is private, so readers cannot reproduce every
+historical check from a fresh clone.
 
 ## Getting Started
 
