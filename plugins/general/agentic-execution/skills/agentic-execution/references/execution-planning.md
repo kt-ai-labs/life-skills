@@ -6,6 +6,8 @@ Only enter after verifying independent definition acceptance, distinct initial B
 
 Keep one mutable execution-plan.md for intended work and actual operational execution status. Link governing Brief/Plan, effective definition and major source/decision versions, including governing and applicable live risk definitions. Cover **every** Objective and obligation end-to-end. Carry applicable Task- and Objective-level Tools & Skills into affected work, prerequisites and evidence targets. Reference any external workflow/decomposition artifacts where useful rather than duplicating them; retain Single Focus Steps, dependencies and independent gates in this lifecycle. Reference actual review rounds and Ledger events rather than copying acceptance/history narratives into strategic documents or indexes. Use:
 
+Supported [existing-region operations](record-helpers/documents.md#existing-execution-plan) own bounded reads/token-checked edits and derived identity/status coverage; lifecycle and acceptance remain here. Preserve historical batches and use authorized recovery for unsupported structures.
+
 - **Current Batch:** stable BNN ID, focus/deliverable, Objective mapping, actual prerequisites, dependencies, fully specified Single Focus Steps, expected checks/evidence.
 - **Next Batch:** provisional scope, likely decomposition, prerequisites, assumptions/risks.
 - **Remaining overview:** high-level purpose, Objective coverage and important dependencies.
@@ -26,7 +28,7 @@ For each new batch identity start a fresh Combined Execution Batch Reviewer; for
 1. Single Focus and actionable bounded Steps.
 2. Preservation of all governing objectives, methodology, constraints (including applicable accepted strategic Tools & Skills choices, required workflows and their scope) and evidence, including overview coverage/dependencies.
 3. Coherent prerequisites and scheduling; currently required inputs available, within-batch prerequisites ordered and verified before dependent work.
-4. Meaningful proportionate verifiable checks/evidence targets; expensive runs include actual execution identity, clean/fresh vs reused evidence, privacy/permission safeguards and recovery as applicable (see [Execution](execution.md)).
+4. Meaningful proportionate verifiable checks/evidence targets; expensive runs include actual execution identity, clean/fresh vs reused evidence, privacy/permission safeguards and recovery as applicable (see [Execution](execution.md)). Apply [work necessity](review-protocol.md#work-necessity-and-proportionality) to material Current work, its order/depth and cheap invalidators against the effective Definition and valid prior evidence; do not pre-accept future horizons.
 5. No invented human decisions or disguised strategic change; applicable risk checks/authorized responses and material decision coverage, provenance and consistency.
 
 Correct and resubmit until explicit **Planning Acceptance for this Current Batch only** (definition, plan version, applicable risk version and material prerequisite evidence). Persist/read back and verify. No execution of its Steps before this gate. Next/Remaining are never pre-accepted. Changes to the effective definition or material changes to current executable scope or prerequisites require renewed Planning Acceptance before affected work, not retroactive permission. Routine implementation within accepted scope needs no extra gate.

@@ -2,3 +2,8 @@ node_modules/
 __pycache__/
 *.pyc
 .venv/
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
+
+private-evidence/
+/.agentic-execution/

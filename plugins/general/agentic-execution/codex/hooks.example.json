@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "^compact$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 /ABSOLUTE/agentic-execution/codex/adapter.py restore",
+            "timeout": 10,
+            "additionalContextLimit": 131072
+          }
+        ]
+      }
+    ]
+  }
+}

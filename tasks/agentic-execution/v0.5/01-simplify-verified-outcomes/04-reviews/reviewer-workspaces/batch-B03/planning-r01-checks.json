@@ -1,0 +1,45 @@
+{
+  "current_plan": {
+    "addressed_token_substrate": true,
+    "batch": "B03",
+    "existing_strategic_plan_API_is_not_execution_plan_API": true,
+    "steps": {
+      "E07": "Not started.",
+      "E08": "Not started.",
+      "E09": "Not started."
+    }
+  },
+  "formatting": {
+    "node": "v22.22.3",
+    "prettier": "3.10.2",
+    "python": "3.12.11",
+    "read_only_prettier_operations": 4,
+    "request_execution_plan_LF_CRLF_heading_boundaries": true
+  },
+  "governing_revision": "99bc92ff02bd5da78ea4dcb134dd99d0cef0df83",
+  "limits": [
+    "No E07-E09 implementation or Execution Acceptance",
+    "No full-suite rerun, empirical trial, native-backend or remote verification"
+  ],
+  "prerequisites": {
+    "submitted_histories": {
+      "agentic": 13,
+      "human": 20,
+      "ledger": 79,
+      "risk": 3
+    },
+    "unchanged_definition_sections": 24,
+    "unchanged_risks_and_preserved_B02": true
+  },
+  "record_baseline": {
+    "LF_CRLF_full_compact_order_literals_fences_metadata": true,
+    "literal_selector_not_yet_supported": true,
+    "malformed_history_blocks_selected_read": true
+  },
+  "source_files": {
+    "canonical": 102,
+    "installed": 99
+  },
+  "status": "passed",
+  "submission": "4de56d7a1c85a422c1a3f30e59181b7c290f924c"
+}

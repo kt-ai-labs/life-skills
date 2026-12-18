@@ -1,0 +1,245 @@
+{
+  "actual_task_shape": {
+    "findings": [],
+    "opened_only_selected_files": true,
+    "preflight_exit": 2,
+    "preflight_status": "partial",
+    "profile": {
+      "confirmation": "not_evaluated",
+      "effective_runtime": "not_evaluated",
+      "effort": "max",
+      "gate": "Execution Batch Acceptance",
+      "harness": "Codex",
+      "installed_support": "not_evaluated",
+      "model": "Sol",
+      "role": "Batch",
+      "source": "default"
+    },
+    "selected_input_hashes_unchanged": true,
+    "unsupported": [
+      {
+        "artifact": "request",
+        "count": 15,
+        "reason": "unselected or unsupported local link targets"
+      },
+      {
+        "artifact": "brief",
+        "count": 19,
+        "reason": "unselected or unsupported local link targets"
+      },
+      {
+        "artifact": "plan",
+        "count": 34,
+        "reason": "unselected or unsupported local link targets"
+      },
+      {
+        "artifact": "human",
+        "count": 4,
+        "reason": "unselected or unsupported local link targets"
+      },
+      {
+        "artifact": "agentic",
+        "count": 8,
+        "reason": "unselected or unsupported local link targets"
+      },
+      {
+        "artifact": "ledger",
+        "count": 36,
+        "reason": "unselected or unsupported local link targets"
+      },
+      {
+        "artifact": "execution",
+        "count": 8,
+        "reason": "unselected or unsupported local link targets"
+      }
+    ]
+  },
+  "canonical_test_count": 62,
+  "companion_remaining_paths": [],
+  "governing": "99bc92ff02bd5da78ea4dcb134dd99d0cef0df83",
+  "history_identity": {
+    "agentic": {
+      "later_records": [],
+      "prefix_preserved": true,
+      "submitted_records": 15
+    },
+    "effective_c04_objective_bodies_unchanged": true,
+    "human": {
+      "later_records": [],
+      "prefix_preserved": true,
+      "submitted_records": 23
+    },
+    "ledger": {
+      "later_records": [
+        "LE099"
+      ],
+      "prefix_preserved": true,
+      "submitted_records": 98
+    },
+    "risk": {
+      "later_records": [],
+      "prefix_preserved": true,
+      "submitted_records": 3
+    },
+    "tracked_live_changes": [
+      "tasks/agentic-execution/v0.5/01-simplify-verified-outcomes/04-reviews/reviewer-workspaces/batch-B04/review-ledger.md",
+      "tasks/agentic-execution/v0.5/01-simplify-verified-outcomes/99-observability/observations.md",
+      "tasks/agentic-execution/v0.5/01-simplify-verified-outcomes/task-ledger.md"
+    ]
+  },
+  "independent_edge_count": 21,
+  "platform": "darwin",
+  "post_test_source_identity": {
+    "canonical_files": 115,
+    "canonical_tree": "3a3a82c50607e37685e0fad8e587a887b26e26af",
+    "changed_paths": [
+      "plugins/general/agentic-execution/skills/agentic-execution/references/consumer-policies.md",
+      "plugins/general/agentic-execution/skills/agentic-execution/references/human-approvals.md",
+      "plugins/general/agentic-execution/skills/agentic-execution/references/record-helpers.md",
+      "plugins/general/agentic-execution/skills/agentic-execution/references/record-helpers/collections.md",
+      "plugins/general/agentic-execution/skills/agentic-execution/references/record-helpers/context.md",
+      "plugins/general/agentic-execution/skills/agentic-execution/references/record-helpers/documents.md",
+      "plugins/general/agentic-execution/skills/agentic-execution/references/review-submission.md",
+      "plugins/general/agentic-execution/skills/agentic-execution/references/reviewers.md",
+      "plugins/general/agentic-execution/skills/agentic-execution/scripts/common/cli.py",
+      "plugins/general/agentic-execution/skills/agentic-execution/scripts/common/preflight.py",
+      "plugins/general/agentic-execution/skills/agentic-execution/scripts/common/profiles.py",
+      "plugins/general/agentic-execution/skills/agentic-execution/scripts/common/records.py",
+      "plugins/general/agentic-execution/skills/agentic-execution/scripts/plan/profiles.py",
+      "plugins/general/agentic-execution/skills/agentic-execution/scripts/task/check.py",
+      "plugins/general/agentic-execution/skills/agentic-execution/tests/test_decision_relationships.py",
+      "plugins/general/agentic-execution/skills/agentic-execution/tests/test_preflight.py",
+      "plugins/general/agentic-execution/skills/agentic-execution/tests/test_profiles.py"
+    ],
+    "companion_exclusion": ".gitignore:8:private-evidence/\ttasks/agentic-execution/v0.5/01-simplify-verified-outcomes/private-evidence/reviewer-workspaces/batch-B04/fixture",
+    "companion_index_empty": true,
+    "installed_files": 99,
+    "manifest_inputs": {
+      "plugins/general/agentic-execution/skills/agentic-execution/references/consumer-policies.md": "376d1a43262db8696198959968724547ad3a2fb2745b04aa39238ce759bb4949",
+      "plugins/general/agentic-execution/skills/agentic-execution/references/human-approvals.md": "a702f8ea79353759a2d03d9365ad1ef4a808489901deb21d26746b8946ea93a1",
+      "plugins/general/agentic-execution/skills/agentic-execution/references/record-helpers.md": "ced8c1eab568dda76b93959d98fa471939eac646a501f2adec03f7ddf9ea4ec0",
+      "plugins/general/agentic-execution/skills/agentic-execution/references/record-helpers/collections.md": "2c951addceffc3ac59e381621bf8e3f8b4873f255536927cabdcddc9fb1e6c8a",
+      "plugins/general/agentic-execution/skills/agentic-execution/references/record-helpers/context.md": "47980bdaa5f778929ca3cd026ecc7279c1966aec5bd07855251c51c349c0238a",
+      "plugins/general/agentic-execution/skills/agentic-execution/references/record-helpers/documents.md": "9368f33ba8d23db07afd2f168053b5364e01fbaa88e613b1d5e4adc214375350",
+      "plugins/general/agentic-execution/skills/agentic-execution/references/review-submission.md": "30ff42c68838d851112e438499632aad9be6094d9a05648b5e0cbcb860b7bb17",
+      "plugins/general/agentic-execution/skills/agentic-execution/references/reviewers.md": "8516ffe347208358556e01493dc5efe4dc84b96ff3e4525583b76c304fb31428",
+      "plugins/general/agentic-execution/skills/agentic-execution/scripts/common/cli.py": "6304c7ef51e274db7946e7e315192ea5eb770145f89443411eeea02df28d4a48",
+      "plugins/general/agentic-execution/skills/agentic-execution/scripts/common/preflight.py": "3abeea060fec6ef39eeb71f13be522012229ca25eb003c5d1f1f39caa3b4e4d1",
+      "plugins/general/agentic-execution/skills/agentic-execution/scripts/common/profiles.py": "936ab4a2288c8739fd9f0bdb0d9b6f9ccfbdee27b4836fa7e65a511f6a59720f",
+      "plugins/general/agentic-execution/skills/agentic-execution/scripts/common/records.py": "861879291c604b2d70904cadd7675ce2fa3cd30a6bde1dc46e7e85f592fb8df0",
+      "plugins/general/agentic-execution/skills/agentic-execution/scripts/plan/profiles.py": "ebab1ffeb36f54c6059125f66a11041a874df31de3433ef3749451ddc523a3ce",
+      "plugins/general/agentic-execution/skills/agentic-execution/scripts/task/check.py": "9a012d8c1460c9f7b1952c9707b509336a6b7646e823f3393cab67435be3da0e",
+      "plugins/general/agentic-execution/skills/agentic-execution/tests/test_decision_relationships.py": "465296ab14b95195a0b4794e2e99a57758226d3f18b227ba68eef4f3dbda927f",
+      "plugins/general/agentic-execution/skills/agentic-execution/tests/test_preflight.py": "b898643a343fb2828e5cf428b656f20bce68f733c9944435f9f8d07fff7bbfa5",
+      "plugins/general/agentic-execution/skills/agentic-execution/tests/test_profiles.py": "5122a5f7dae413c0aebf04cb218de86d46dfde6302fe782a3be25e0ad4d6d045"
+    },
+    "planning_original_preserved": true,
+    "preserved_prerequisites": [
+      {
+        "batch": "B01",
+        "checkpoint": "444b5f2153e9603f9696a787b7f50cdd478151e4"
+      },
+      {
+        "batch": "B02",
+        "checkpoint": "6066ac705f0a87eaa741361beb83653b649fd267"
+      },
+      {
+        "batch": "B03",
+        "checkpoint": "9a45346d2bb9028b8838031f2f74421d56ff5d5c"
+      }
+    ],
+    "sizes": {
+      "all_markdown_bytes": 329955,
+      "all_markdown_files": 48,
+      "baseline_bytes": 274269,
+      "entrypoint": 8976,
+      "open_excess": 12828,
+      "operational_bytes": 287097,
+      "operational_files": 38
+    }
+  },
+  "python": "3.12.11 (main, Aug 18 2025, 19:02:39) [Clang 20.1.4 ]",
+  "recorded_at": "2026-12-14T16:44:20.833867+00:00",
+  "round": "B04-execution-r01",
+  "runner_sha256": "46ebc69bd299eb7d492f98f70aacd587543d8a2b729fff4fc6418b3dd820ea29",
+  "scope": "independent source and synthetic production verification, not empirical evaluation",
+  "snapshot": "562148cd5f79eaaec2d06f80d3c0657235528142",
+  "source_identity": {
+    "canonical_files": 115,
+    "canonical_tree": "3a3a82c50607e37685e0fad8e587a887b26e26af",
+    "changed_paths": [
+      "plugins/general/agentic-execution/skills/agentic-execution/references/consumer-policies.md",
+      "plugins/general/agentic-execution/skills/agentic-execution/references/human-approvals.md",
+      "plugins/general/agentic-execution/skills/agentic-execution/references/record-helpers.md",
+      "plugins/general/agentic-execution/skills/agentic-execution/references/record-helpers/collections.md",
+      "plugins/general/agentic-execution/skills/agentic-execution/references/record-helpers/context.md",
+      "plugins/general/agentic-execution/skills/agentic-execution/references/record-helpers/documents.md",
+      "plugins/general/agentic-execution/skills/agentic-execution/references/review-submission.md",
+      "plugins/general/agentic-execution/skills/agentic-execution/references/reviewers.md",
+      "plugins/general/agentic-execution/skills/agentic-execution/scripts/common/cli.py",
+      "plugins/general/agentic-execution/skills/agentic-execution/scripts/common/preflight.py",
+      "plugins/general/agentic-execution/skills/agentic-execution/scripts/common/profiles.py",
+      "plugins/general/agentic-execution/skills/agentic-execution/scripts/common/records.py",
+      "plugins/general/agentic-execution/skills/agentic-execution/scripts/plan/profiles.py",
+      "plugins/general/agentic-execution/skills/agentic-execution/scripts/task/check.py",
+      "plugins/general/agentic-execution/skills/agentic-execution/tests/test_decision_relationships.py",
+      "plugins/general/agentic-execution/skills/agentic-execution/tests/test_preflight.py",
+      "plugins/general/agentic-execution/skills/agentic-execution/tests/test_profiles.py"
+    ],
+    "companion_exclusion": ".gitignore:8:private-evidence/\ttasks/agentic-execution/v0.5/01-simplify-verified-outcomes/private-evidence/reviewer-workspaces/batch-B04/fixture",
+    "companion_index_empty": true,
+    "installed_files": 99,
+    "manifest_inputs": {
+      "plugins/general/agentic-execution/skills/agentic-execution/references/consumer-policies.md": "376d1a43262db8696198959968724547ad3a2fb2745b04aa39238ce759bb4949",
+      "plugins/general/agentic-execution/skills/agentic-execution/references/human-approvals.md": "a702f8ea79353759a2d03d9365ad1ef4a808489901deb21d26746b8946ea93a1",
+      "plugins/general/agentic-execution/skills/agentic-execution/references/record-helpers.md": "ced8c1eab568dda76b93959d98fa471939eac646a501f2adec03f7ddf9ea4ec0",
+      "plugins/general/agentic-execution/skills/agentic-execution/references/record-helpers/collections.md": "2c951addceffc3ac59e381621bf8e3f8b4873f255536927cabdcddc9fb1e6c8a",
+      "plugins/general/agentic-execution/skills/agentic-execution/references/record-helpers/context.md": "47980bdaa5f778929ca3cd026ecc7279c1966aec5bd07855251c51c349c0238a",
+      "plugins/general/agentic-execution/skills/agentic-execution/references/record-helpers/documents.md": "9368f33ba8d23db07afd2f168053b5364e01fbaa88e613b1d5e4adc214375350",
+      "plugins/general/agentic-execution/skills/agentic-execution/references/review-submission.md": "30ff42c68838d851112e438499632aad9be6094d9a05648b5e0cbcb860b7bb17",
+      "plugins/general/agentic-execution/skills/agentic-execution/references/reviewers.md": "8516ffe347208358556e01493dc5efe4dc84b96ff3e4525583b76c304fb31428",
+      "plugins/general/agentic-execution/skills/agentic-execution/scripts/common/cli.py": "6304c7ef51e274db7946e7e315192ea5eb770145f89443411eeea02df28d4a48",
+      "plugins/general/agentic-execution/skills/agentic-execution/scripts/common/preflight.py": "3abeea060fec6ef39eeb71f13be522012229ca25eb003c5d1f1f39caa3b4e4d1",
+      "plugins/general/agentic-execution/skills/agentic-execution/scripts/common/profiles.py": "936ab4a2288c8739fd9f0bdb0d9b6f9ccfbdee27b4836fa7e65a511f6a59720f",
+      "plugins/general/agentic-execution/skills/agentic-execution/scripts/common/records.py": "861879291c604b2d70904cadd7675ce2fa3cd30a6bde1dc46e7e85f592fb8df0",
+      "plugins/general/agentic-execution/skills/agentic-execution/scripts/plan/profiles.py": "ebab1ffeb36f54c6059125f66a11041a874df31de3433ef3749451ddc523a3ce",
+      "plugins/general/agentic-execution/skills/agentic-execution/scripts/task/check.py": "9a012d8c1460c9f7b1952c9707b509336a6b7646e823f3393cab67435be3da0e",
+      "plugins/general/agentic-execution/skills/agentic-execution/tests/test_decision_relationships.py": "465296ab14b95195a0b4794e2e99a57758226d3f18b227ba68eef4f3dbda927f",
+      "plugins/general/agentic-execution/skills/agentic-execution/tests/test_preflight.py": "b898643a343fb2828e5cf428b656f20bce68f733c9944435f9f8d07fff7bbfa5",
+      "plugins/general/agentic-execution/skills/agentic-execution/tests/test_profiles.py": "5122a5f7dae413c0aebf04cb218de86d46dfde6302fe782a3be25e0ad4d6d045"
+    },
+    "planning_original_preserved": true,
+    "preserved_prerequisites": [
+      {
+        "batch": "B01",
+        "checkpoint": "444b5f2153e9603f9696a787b7f50cdd478151e4"
+      },
+      {
+        "batch": "B02",
+        "checkpoint": "6066ac705f0a87eaa741361beb83653b649fd267"
+      },
+      {
+        "batch": "B03",
+        "checkpoint": "9a45346d2bb9028b8838031f2f74421d56ff5d5c"
+      }
+    ],
+    "sizes": {
+      "all_markdown_bytes": 329955,
+      "all_markdown_files": 48,
+      "baseline_bytes": 274269,
+      "entrypoint": 8976,
+      "open_excess": 12828,
+      "operational_bytes": 287097,
+      "operational_files": 38
+    }
+  },
+  "status": "passed",
+  "tests": {
+    "duration_seconds": 8.432,
+    "errors": [],
+    "failures": [],
+    "log": "test_all_source_is_checked_and_selector_conflicts_fail (test_decision_relationships.DecisionRelationshipTests.test_all_source_is_checked_and_selector_conflicts_fail) ... ok\ntest_chain_and_revocation_have_explicit_witnesses_and_original_bytes (test_decision_relationships.DecisionRelationshipTests.test_chain_and_revocation_have_explicit_witnesses_and_original_bytes) ... ok\ntest_cli_and_actual_prettier_crlf_keep_complete_history (test_decision_relationships.DecisionRelationshipTests.test_cli_and_actual_prettier_crlf_keep_complete_history) ... ok\ntest_competing_replacements_remain_visible_until_explicit_resolution (test_decision_relationships.DecisionRelationshipTests.test_competing_replacements_remain_visible_until_explicit_resolution) ... ok\ntest_invalid_links_fail_before_any_append (test_decision_relationships.DecisionRelationshipTests.test_invalid_links_fail_before_any_append) ... ok\ntest_refinement_conflict_legacy_and_conditions_are_not_omitted (test_decision_relationships.DecisionRelationshipTests.test_refinement_conflict_legacy_and_conditions_are_not_omitted) ... ok\ntest_all_six_defaults_and_independent_harnesses (test_profiles.ProfileTests.test_all_six_defaults_and_independent_harnesses) ... ok\ntest_complete_override_is_gate_and_harness_specific (test_profiles.ProfileTests.test_complete_override_is_gate_and_harness_specific) ... ok\ntest_fenced_lookalikes_and_wrapped_model_names (test_profiles.ProfileTests.test_fenced_lookalikes_and_wrapped_model_names) ... ok\ntest_invalid_supplied_configuration_never_falls_through (test_profiles.ProfileTests.test_invalid_supplied_configuration_never_falls_through) ... ok\ntest_plan_cli_and_addressed_update_preserve_status_and_unrelated_bytes (test_profiles.ProfileTests.test_plan_cli_and_addressed_update_preserve_status_and_unrelated_bytes) ... ok\ntest_execution_mapping_and_required_fields_use_current_parser (test_preflight.PreflightTests.test_execution_mapping_and_required_fields_use_current_parser) ... ok\ntest_group_correspondence_and_global_dependency_cycles (test_preflight.PreflightTests.test_group_correspondence_and_global_dependency_cycles) ... ok\ntest_no_write_and_real_cli_exit_codes (test_preflight.PreflightTests.test_no_write_and_real_cli_exit_codes) ... ok\ntest_pointer_and_dependency_corruption_is_detected (test_preflight.PreflightTests.test_pointer_and_dependency_corruption_is_detected) ... ok\ntest_review_identity_submission_and_original_prose_boundaries (test_preflight.PreflightTests.test_review_identity_submission_and_original_prose_boundaries) ... ok\ntest_selected_anchor_and_mapped_reference_gaps (test_preflight.PreflightTests.test_selected_anchor_and_mapped_reference_gaps) ... ok\ntest_structural_witnesses_and_unreadable_do_not_claim_success (test_preflight.PreflightTests.test_structural_witnesses_and_unreadable_do_not_claim_success) ... ok\ntest_valid_draft_and_conditional_absence_are_distinct (test_preflight.PreflightTests.test_valid_draft_and_conditional_absence_are_distinct) ... ok\ntest_acl_inspection_and_temporary_fsync_failures_preserve_original (test_record_cli.RecordCliTests.test_acl_inspection_and_temporary_fsync_failures_preserve_original) ... ok\ntest_after_write_failure_is_uncertain_without_retry (test_record_cli.RecordCliTests.test_after_write_failure_is_uncertain_without_retry) ... ok\ntest_argument_errors_are_json (test_record_cli.RecordCliTests.test_argument_errors_are_json) ... ok\ntest_ascii_timestamps_are_required_in_input_and_stored_history (test_record_cli.RecordCliTests.test_ascii_timestamps_are_required_in_input_and_stored_history) ... ok\ntest_code_fences_do_not_create_record_boundaries (test_record_cli.RecordCliTests.test_code_fences_do_not_create_record_boundaries) ... ok\ntest_crlf_is_preserved (test_record_cli.RecordCliTests.test_crlf_is_preserved) ... ok\ntest_duplicate_gap_and_partial_tail_fail_before_write (test_record_cli.RecordCliTests.test_duplicate_gap_and_partial_tail_fail_before_write) ... ok\ntest_empty_supplied_timestamp_is_rejected_without_writing (test_record_cli.RecordCliTests.test_empty_supplied_timestamp_is_rejected_without_writing) ... ok\ntest_event_receipt_is_actual_persisted_record (test_record_cli.RecordCliTests.test_event_receipt_is_actual_persisted_record) ... ok\ntest_explicit_initialization_never_accepts_existing_contents (test_record_cli.RecordCliTests.test_explicit_initialization_never_accepts_existing_contents) ... ok\ntest_formatted_semantic_metadata_bullets_and_rules_remain_content (test_record_cli.RecordCliTests.test_formatted_semantic_metadata_bullets_and_rules_remain_content) ... ok\ntest_hardbreak_spaces_are_in_actual_receipt (test_record_cli.RecordCliTests.test_hardbreak_spaces_are_in_actual_receipt) ... ok\ntest_html_and_short_or_empty_heading_escapes_are_rejected (test_record_cli.RecordCliTests.test_html_and_short_or_empty_heading_escapes_are_rejected) ... ok\ntest_human_metadata_and_required_semantic_blocks (test_record_cli.RecordCliTests.test_human_metadata_and_required_semantic_blocks) ... ok\ntest_interrupted_init_preserves_partial_evidence (test_record_cli.RecordCliTests.test_interrupted_init_preserves_partial_evidence) ... ok\ntest_invalid_encoding_and_line_endings_fail_without_writing (test_record_cli.RecordCliTests.test_invalid_encoding_and_line_endings_fail_without_writing) ... ok\ntest_literal_shell_stdin_and_spaced_unicode_task_path (test_record_cli.RecordCliTests.test_literal_shell_stdin_and_spaced_unicode_task_path) ... ok\ntest_missing_append_does_not_initialize (test_record_cli.RecordCliTests.test_missing_append_does_not_initialize) ... ok\ntest_native_acl_is_not_lost_on_replace (test_record_cli.RecordCliTests.test_native_acl_is_not_lost_on_replace) ... ok\ntest_plain_replacement_preserves_mode_and_content (test_record_cli.RecordCliTests.test_plain_replacement_preserves_mode_and_content) ... ok\ntest_pointer_requires_bounded_named_fields (test_record_cli.RecordCliTests.test_pointer_requires_bounded_named_fields) ... ok\ntest_post_replace_inode_change_is_uncertain_without_retry (test_record_cli.RecordCliTests.test_post_replace_inode_change_is_uncertain_without_retry) ... ok\ntest_prettier_then_read_then_append (test_record_cli.RecordCliTests.test_prettier_then_read_then_append) ... ok\ntest_readback_mismatch_does_not_claim_success (test_record_cli.RecordCliTests.test_readback_mismatch_does_not_claim_success) ... ok\ntest_readonly_file_is_not_bypassed (test_record_cli.RecordCliTests.test_readonly_file_is_not_bypassed) ... ok\ntest_selective_reads_are_ordered_and_explicitly_partial (test_record_cli.RecordCliTests.test_selective_reads_are_ordered_and_explicitly_partial) ... ok\ntest_snapshot_change_is_detected_before_mutation (test_record_cli.RecordCliTests.test_snapshot_change_is_detected_before_mutation) ... ok\ntest_symlink_and_hardlink_targets_are_rejected (test_record_cli.RecordCliTests.test_symlink_and_hardlink_targets_are_rejected) ... ok\ntest_timestamp_modes_and_partial_provenance (test_record_cli.RecordCliTests.test_timestamp_modes_and_partial_provenance) ... ok\ntest_uncertain_error_returns_artifact_and_unverified_candidate (test_record_cli.RecordCliTests.test_uncertain_error_returns_artifact_and_unverified_candidate) ... ok\ntest_unicode_line_separator_is_not_single_line_metadata (test_record_cli.RecordCliTests.test_unicode_line_separator_is_not_single_line_metadata) ... ok\ntest_cli_selection_and_old_selectors_remain_available (test_record_filter.RecordFilterTests.test_cli_selection_and_old_selectors_remain_available) ... ok\ntest_invalid_combinations_and_limits_fail_without_partial_results (test_record_filter.RecordFilterTests.test_invalid_combinations_and_limits_fail_without_partial_results) ... ok\ntest_limit_after_filtering_compact_and_explicit_omissions (test_record_filter.RecordFilterTests.test_limit_after_filtering_compact_and_explicit_omissions) ... ok\ntest_literal_full_records_survive_actual_prettier_crlf (test_record_filter.RecordFilterTests.test_literal_full_records_survive_actual_prettier_crlf) ... ok\ntest_literal_title_body_metadata_fence_and_case_sensitivity (test_record_filter.RecordFilterTests.test_literal_title_body_metadata_fence_and_case_sensitivity) ... ok\ntest_malformed_later_history_is_never_filtered_away (test_record_filter.RecordFilterTests.test_malformed_later_history_is_never_filtered_away) ... ok\ntest_profile_configuration_preserves_status_not_authority_or_strategic_bytes (test_document_cli.DocumentCliTests.test_profile_configuration_preserves_status_not_authority_or_strategic_bytes) ... ok\ntest_profile_changes_update_time_but_noop_and_invalid_updates_never_write (test_document_cli.DocumentCliTests.test_profile_changes_update_time_but_noop_and_invalid_updates_never_write) ... ok\ntest_profile_configuration_survives_actual_prettier_crlf_without_promoting_draft (test_document_cli.DocumentCliTests.test_profile_configuration_survives_actual_prettier_crlf_without_promoting_draft) ... ok\ntest_operational_local_links_and_heading_fragments_resolve (test_skill_integration.SkillIntegrationTests.test_operational_local_links_and_heading_fragments_resolve) ... ok\ntest_compact_entrypoint_retains_routes_to_governing_owners (test_skill_integration.SkillIntegrationTests.test_compact_entrypoint_retains_routes_to_governing_owners)\nStatic disclosure/size checks, not semantic or client verification. ... ok\ntest_necessity_cues_reference_one_shared_test (test_skill_integration.SkillIntegrationTests.test_necessity_cues_reference_one_shared_test)\nCheck instruction ownership; an independent audit assesses meaning. ... ok\ntest_deep_forks_and_common_resolution (__main__.RelationshipEdges.test_deep_forks_and_common_resolution) ... ok\ntest_malformed_late_source_blocks_every_read_and_append (__main__.RelationshipEdges.test_malformed_late_source_blocks_every_read_and_append) ... ok\ntest_refinement_legacy_conditions_and_old_selectors (__main__.RelationshipEdges.test_refinement_legacy_conditions_and_old_selectors) ... ok\ntest_revoked_replacement_never_restores_earlier_authority (__main__.RelationshipEdges.test_revoked_replacement_never_restores_earlier_authority) ... ok\ntest_stale_append_and_uncertain_partial_append_are_not_retried (__main__.RelationshipEdges.test_stale_append_and_uncertain_partial_append_are_not_retried) ... ok\ntest_unresolved_conflict_survives_separate_replacements (__main__.RelationshipEdges.test_unresolved_conflict_survives_separate_replacements) ... ok\ntest_addressed_override_preserves_status_and_unrelated_bytes (__main__.ProfileEdges.test_addressed_override_preserves_status_and_unrelated_bytes) ... ok\ntest_every_gate_override_is_complete_and_isolated (__main__.ProfileEdges.test_every_gate_override_is_complete_and_isolated) ... ok\ntest_invalid_unselected_override_also_blocks_selection (__main__.ProfileEdges.test_invalid_unselected_override_also_blocks_selection) ... ok\ntest_unconfirmed_or_unavailable_labels_never_become_certification (__main__.ProfileEdges.test_unconfirmed_or_unavailable_labels_never_become_certification) ... ok\ntest_conditional_absence_and_explicit_missing_risk_are_not_equal (__main__.PreflightEdges.test_conditional_absence_and_explicit_missing_risk_are_not_equal) ... ok\ntest_current_fields_mapping_and_recorded_status_are_structural_only (__main__.PreflightEdges.test_current_fields_mapping_and_recorded_status_are_structural_only) ... ok\ntest_digest_dispatch_witnesses_and_no_alias_guess (__main__.PreflightEdges.test_digest_dispatch_witnesses_and_no_alias_guess) ... ok\ntest_invalid_witness_arguments_have_real_error_exit (__main__.PreflightEdges.test_invalid_witness_arguments_have_real_error_exit) ... ok\ntest_mapped_pairs_do_not_read_default_or_unselected_targets (__main__.PreflightEdges.test_mapped_pairs_do_not_read_default_or_unselected_targets) ... ok\ntest_paired_groups_and_global_dependencies (__main__.PreflightEdges.test_paired_groups_and_global_dependencies) ... ok\ntest_real_cli_checked_invalid_and_partial_exits (__main__.PreflightEdges.test_real_cli_checked_invalid_and_partial_exits) ... ok\ntest_request_malformed_and_pointer_anchor_are_detected_without_writes (__main__.PreflightEdges.test_request_malformed_and_pointer_anchor_are_detected_without_writes) ... ok\ntest_review_identity_submission_and_flexible_original (__main__.PreflightEdges.test_review_identity_submission_and_flexible_original) ... ok\ntest_selected_duplicate_anchors_and_unsupported_reference_syntax (__main__.PreflightEdges.test_selected_duplicate_anchors_and_unsupported_reference_syntax) ... ok\ntest_unreadable_and_nonregular_selected_files_never_pass (__main__.PreflightEdges.test_unreadable_and_nonregular_selected_files_never_pass) ... ok\n\n----------------------------------------------------------------------\nRan 83 tests in 8.432s\n\nOK\n",
+    "run": 83,
+    "skipped": []
+  }
+}

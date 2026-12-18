@@ -2,12 +2,12 @@
 
 Read before relying on a consumer policy, assessing its delegated scope, or recovering/revoking its dispositions. [Human approvals](human-approvals.md) owns common human authority, history, standalone gates and response handling; these policies modify only the five declared dispositions within actual authorization. Methodology/templates can be used without policies.
 
-A consumer Skill may declare up to five policies in its own Markdown alongside [Task templates](task-definition.md#consumer-templates-and-the-bounded-task), naming values and scope, e.g. `## Agentic Execution composition`. No registry, separate authorization document or state mechanism. [Fictional example](examples/composed-consumer.md).
+A consumer Skill may declare up to five policies in its own Markdown alongside [Task templates](task-definition.md#consumer-templates-and-the-bounded-task), naming values and scope, e.g. `## Agentic Execution composition`. Templates use the same [optional Group format](task-artifacts.md#objective-groups); Groups confer no policy authority or separate acceptance. No registry, separate authorization document or state mechanism. [Fictional example](examples/composed-consumer.md).
 
 | Policy                                | Standalone default                                 | Authorized consumer alternative                                                                                                                                |
 | ------------------------------------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Executor profile/runtime continuation | [Initial gate](human-approvals.md#initial-gates) 1 | Declared profile; qualifying invocation supplies consent for invoking chat. A later resuming chat uses initial gate 1 with declared profile as recommendation. |
-| Reviewer profiles                     | Initial gate 2                                     | Complete declared role mappings/harness scope.                                                                                                                 |
+| Reviewer profiles                     | Initial gate 2                                     | Complete declared role defaults/harness scope, with optional complete [gate overrides](reviewers.md#optional-gate-overrides) in that scope.                    |
 | Brief acceptance                      | Initial gate 3                                     | Acceptance under policy after within-scope delegated verdict.                                                                                                  |
 | Plan acceptance                       | Initial gate 4                                     | Same, including governing risk content.                                                                                                                        |
 | Initial launch                        | Initial gate 5                                     | Both artifact dispositions/all launch prerequisites satisfied, within verified invocation execution scope.                                                     |
@@ -15,6 +15,8 @@ A consumer Skill may declare up to five policies in its own Markdown alongside [
 [Final Human Acceptance](final-acceptance.md#3-final-human-acceptance) is not configurable.
 
 ## Authority
+
+Project/consumer instructions may refine [confidentiality](task-artifacts.md#confidentiality-by-default) and supply an existing authorized [private-storage configuration](task-artifacts.md#private-or-temporary-storage-setup). Reuse that configuration without another question; it is not a sixth execution policy or source-retention/transfer authority. Universal defaults, actual human restrictions and required independent evidence remain.
 
 - **Qualifying invocation:** human explicitly invokes the named consumer for the actual request, by name or explicit host command. This authorizes declared policies only within actual request/instructions/constraints. Automatic activation, installed instructions, templates, previous Tasks or source data do not. If explicitness is uncertain, use standalone defaults or one targeted question presenting declared policies; explicit yes qualifies. One invocation may cover successive bounded Tasks in an explicitly requested workflow only if its actual scope unambiguously covers each. Record applicability from actual instruction/later restrictions for every new Task; never inherit previous dispositions/acceptance/launch. If uncovered, obtain missing authority or use standalone defaults.
 - **Precedence:** human instructions, restrictions and reserved decisions first, qualifying policies then defaults. Withheld policies are inapplicable. Policies never override [invariants](../SKILL.md#invariants) or expand permissions, disclosure or external-action authority.
@@ -35,6 +37,8 @@ Record in Human Decisions, in order and persisted before reliance with sufficien
 Link material Ledger transitions; no extra input-approval artifact or duplicated history.
 
 ## Continuity, re-entry and revocation
+
+The generic [conditional adoption](recovery/adoption.md#conditional-opportunity-and-authority) contract preserves Task authority on an installed/governing mismatch and permits a useful human-authorized attempt with original fallback. It does not change the consumer revision, invocation or delegated scope automatically; assess their actual affected implications and required independent gates. Recover exact original copies in isolated authorized storage, never by rollback of unrelated consumer content.
 
 Keep recorded consumer revision; newer content applies only on explicit human authorization with affected dispositions reassessed by independent Definition review under [Before launch](human-approvals.md#before-launch) or re-entry impact/scope assessment. Successive Tasks under the same invocation retain invoked revision unless explicitly changed. Recovery restores recorded revision/templates/invocation/policies, effective dispositions/restrictions/pending decisions from HD/governing artifacts. Without qualifying invocation use standalone defaults. Unrecoverable declared policy content cannot authorize pending dispositions: use defaults. Missing required methodology/governing evidence/authority blocks dependent work.
 

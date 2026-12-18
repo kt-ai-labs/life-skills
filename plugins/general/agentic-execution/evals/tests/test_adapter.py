@@ -7,6 +7,7 @@ import sys
 import tempfile
 import textwrap
 import time
+import tomllib
 import unittest
 from collections import deque
 from pathlib import Path
@@ -161,7 +162,10 @@ class AdapterTests(unittest.TestCase):
         with self.assertRaises(EvalKitError):
             s.turn_start("steer", model="m", effort="high")
         s.turn_start("steer", model="m", effort="high", decision_seq=3)
-        self.assertEqual(s.turn_starts[0], {"origin": "decision", "decision_seq": 3, "turn": "t1"})
+        start = s.turn_starts[0]
+        self.assertEqual({k: v for k, v in start.items() if k != "started_monotonic"},
+                         {"origin": "decision", "decision_seq": 3, "turn": "t1"})
+        self.assertIsInstance(start["started_monotonic"], (int, float))
         s.close()
 
     def test_pending_child_and_root_state_tracking(self):
@@ -676,6 +680,22 @@ class AdapterTests(unittest.TestCase):
         for path in ("/exp/controller", "/exp/trials/other", "/secret"):
             self.assertIn(f'"{path}" = "none"', fs)
         self.assertNotIn('"/exp/controller" = "write"', fs)
+
+    def test_project_trust_is_independent_of_hook_activation(self):
+        rendered = []
+        for recovery, project_trust in ((False, False), (False, True), (True, True)):
+            cfg = codex_config.render_client_config(executor={"model": "m", "effort": "high"},
+                features={}, isolation={"network": False}, workspace=Path("/w"),
+                recovery=recovery, project_trust=project_trust)
+            value = tomllib.loads(cfg)
+            self.assertEqual(value.get("projects", {}),
+                {"/w": {"trust_level": "trusted"}} if project_trust else {})
+            self.assertEqual(value["features"].get("hooks", False), recovery)
+            value.pop("projects", None)
+            value["features"].pop("hooks", None)
+            rendered.append(value)
+        self.assertEqual(rendered[0], rendered[1])
+        self.assertEqual(rendered[1], rendered[2])
 
 
 if __name__ == "__main__":

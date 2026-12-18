@@ -35,8 +35,9 @@ class ExternalDataTests(unittest.TestCase):
     def test_external_prepare_all_source_kinds_and_freeze(self):
         skill = self.repo / snapshot.DEFAULT_SKILL_PATH
         (skill / "SKILL.md").write_text("# Skill\nuncommitted external candidate\n")
-        frozen = self.private / "runs/source-copy"
+        frozen = self.root / "source-copy"
         shutil.copytree(skill, frozen)
+        shutil.copytree(skill, self.private / "runs/source-copy")
         before = git(self.repo, "status", "--porcelain")
         raw = {"schema": "ae-eval-experiment/1",
                "experiment": {"name": "external", "scenario": "light-tool-library", "output_root": "runs",
@@ -50,6 +51,13 @@ class ExternalDataTests(unittest.TestCase):
         config = self.private / "external.local.json"
         config.write_text(json.dumps(raw))
         self.assertTrue(self.cli("preflight", config.name)["ok"])
+        rejected = subprocess.run([sys.executable, "-B", str(CLI), "prepare", config.name], cwd=self.private,
+                                  capture_output=True, text=True)
+        self.assertEqual(rejected.returncode, 2)
+        self.assertIn("Git-ignored capture candidates", rejected.stderr)
+        self.assertFalse((self.private / "runs/external").exists())
+        raw["conditions"]["preserved"]["snapshot"]["path"] = "../source-copy"
+        config.write_text(json.dumps(raw))
         self.cli("prepare", config.name)
         self.assertTrue(self.cli("verify-prepared", "runs/external")["ok"])
         records = {name: json.loads((self.private / f"runs/external/trials/{name}/prepared.json").read_text())["snapshot"]

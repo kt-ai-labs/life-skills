@@ -1,0 +1,14 @@
+{
+  "skills": {
+    "agentic-execution": {
+      "commit": "da8c81527ed7cb74c18b9da7d1d183f659a2ae19",
+      "computedHash": "bbfecbc863fb55ee5451a233ed3e3b2da6336de3eb8e7aa39e318dfa16c77d7e",
+      "installMode": "copy",
+      "ref": "feat/agentic-execution-0.5",
+      "skillPath": "plugins/general/agentic-execution/skills/agentic-execution/SKILL.md",
+      "source": "kt-ai-labs/life-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

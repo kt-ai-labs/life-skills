@@ -62,11 +62,20 @@ def collection_main(kind, operation):
             for name in records.spec(kind)[4]:
                 if name != "Recorded At":
                     parser.add_argument("--" + name.lower().replace(" ", "-"), required=True)
+            if kind == "human":
+                for name in records.RELATIONSHIPS:
+                    parser.add_argument("--" + name.lower().replace(" ", "-"), nargs="+",
+                                        help="explicit whole-HD relationship to existing earlier IDs")
         elif operation == "read":
             parser.add_argument("ids", nargs="*")
             parser.add_argument("--last", type=int)
             parser.add_argument("--list", action="store_true")
             parser.add_argument("--all", action="store_true")
+            parser.add_argument("--contains", help="case-sensitive literal within complete original record Markdown")
+            parser.add_argument("--limit", type=int, help="positive output limit after --contains filtering")
+            if kind == "human":
+                parser.add_argument("--recorded-effective", action="store_true",
+                                    help="optional explicit-relationship view; not semantic authority")
             if kind in records.POINTER_FIELDS:
                 parser.add_argument("--pointer", action="store_true")
         args = parser.parse_args()
@@ -79,6 +88,9 @@ def collection_main(kind, operation):
             semantic = stdin()
             fields = {} if kind in ("risk", "observations") else timing.capture(args.time_kind, args.timestamp, args.reason)
             fields.update({name: getattr(args, name.lower().replace(" ", "_")) for name in records.spec(kind)[4] if name != "Recorded At"})
+            if kind == "human":
+                fields.update({name: ", ".join(value) for name in records.RELATIONSHIPS
+                               if (value := getattr(args, name.lower().replace(" ", "_")))})
             if operation == "update":
                 return records.update_risk(args.task_dir, args.id, args.title, semantic, fields, args.expected_version, args.path)
             result = records.add(args.task_dir, kind, args.title, semantic, fields, args.path, getattr(args, "create", False))
@@ -87,7 +99,8 @@ def collection_main(kind, operation):
                 result["status"] = "added"
             return result
         only_pointer = getattr(args, "pointer", False)
-        if only_pointer and (args.ids or args.last is not None or args.list or args.all):
+        if only_pointer and (args.ids or args.last is not None or args.list or args.all or args.contains is not None or args.limit is not None):
             raise RecordError("--pointer cannot be combined with record selectors")
-        return records.read(args.task_dir, kind, args.ids, args.last, args.list, args.all, args.path, only_pointer)
+        return records.read(args.task_dir, kind, args.ids, args.last, args.list, args.all, args.path, only_pointer,
+                            args.contains, args.limit, getattr(args, "recorded_effective", False))
     return execute(operation, call)

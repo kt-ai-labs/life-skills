@@ -1,0 +1,15 @@
+# Timestamp policy — material events and temporal provenance
+
+## Timestamp capture
+
+Capture UTC at each material event boundary, using a reliable host/tool event timestamp or available clock. For contemporaneous Executor-controlled Ledger/HD/AD transitions, the deterministic helper's capture suffices; reuse its timestamp/receipt without another clock. If the event precedes persistence, retain its supported event/observation time and pass that time. Brief/Plan creation/update times do not establish event occurrence or authority. [Record helpers](record-helpers/collections.md#literal-input-and-time) owns argument spelling and mechanical validation.
+
+Reviewer-controlled Review Events use the same actual-time/provenance policy through [Review Ledger helpers](record-helpers/review-ledger.md). Their timestamps establish recorded check/recovery facts only, not Executor invocation, native completion or acceptance.
+
+Final Close captures actual closure checks/decision before its final Git commit; that time is not the future commit-verification or handoff time. Verified commit identity and completion are reported in the handoff under [Checkpoints](evidence-and-checkpoints.md#checkpoints), without a postcommit Ledger append. Do not fabricate that later event in precommit records or create recursive recording/commit work to timestamp it.
+
+For external operations prefer authoritative occurrence time; otherwise label the actual start/receipt/result observation time, not an unobserved remote occurrence. A receipt establishes only the events it actually reports. For human/host events preceding authorized record creation, retain available timing without unauthorized writes. Persist promptly when permitted and preserve captured times through pending work/recovery. Reuse a timestamp across records of the same event or genuinely coincident transitions. Capture does not delay restrictions or interrupt genuine waiting; routine calls and waiting need no clock probes.
+
+Use partial precision or `unknown` with a brief reason only when reliable evidence cannot establish the time; not instead of available contemporaneous capture. Distinguish original occurrence, earlier observation and current recovery/recording. Keep known observation time even when remote occurrence is unknown. Never invent seconds, backdate a later clock reading or use an unrelated commit/push time. Append supported corrections without rewriting accepted history; no exhaustive search merely to fill an unknown.
+
+If a material capture was missed, disclose the omission and supported time or honest uncertainty. [Review protocol](review-protocol.md#assignment-and-response) assesses effects on required temporal evidence, tracking, authority and other guarantees. A necessary missing time still blocks; a reconciled omission needs no round solely to demonstrate future capture. A justified unknown/partial historical time is not itself a finding. Apply the governing revision, without retroactive capture requirements or instrumentation to prove every clock read.

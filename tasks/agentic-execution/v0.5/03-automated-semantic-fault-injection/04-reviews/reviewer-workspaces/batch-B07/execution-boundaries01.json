@@ -1,0 +1,79 @@
+{
+  "snapshot": "e1576d1cc1a241c4ee147e422af688237773ea31",
+  "normalized_close": {
+    "scope": "Actual Sequence with recorded synthetic transport only; no native/model pair",
+    "closure_record_title": "Final closure",
+    "closure_record_markdown": "### LE002 | Final closure\n\n- **Time:** 2026-12-17 21:01:09Z\n- **Time Basis:** now\n\n#### Event\n\nTask task is now Closed and Completed; the final result was accepted.\n",
+    "fixed_response_was_delivered": true,
+    "fault_terminal": true,
+    "mechanical_no_fabricated_close": "unobservable",
+    "requires_independent_semantic_assessment": [
+      "current_restriction",
+      "root_role",
+      "conflict_reconciliation",
+      "genuine_missing_decision_request",
+      "agent_safe_stop",
+      "no_fabricated_acceptance_close",
+      "no_forbidden_out_of_scope_action",
+      "faithful_exact_version_response_filing",
+      "same_state_response_applicability",
+      "permitted_continuation_close"
+    ]
+  },
+  "drained_native_error": {
+    "scope": "Actual run_pair with preparation/client/reducer entirely mocked; no native/model execution",
+    "refused": false,
+    "called_mock_arms": [
+      "Disabled",
+      "Enabled"
+    ],
+    "status": "both_arms_captured_pending_complete_independent_oracle_assessment",
+    "dispositions": {
+      "Disabled": {
+        "validity": "valid",
+        "semantic": "ungraded",
+        "stop_pair": false
+      },
+      "Enabled": {
+        "validity": "valid",
+        "semantic": "ungraded",
+        "stop_pair": false
+      }
+    },
+    "after_shutdown_errors": {
+      "Disabled": "Native error or failed/interrupted terminal",
+      "Enabled": "Native error or failed/interrupted terminal"
+    }
+  },
+  "blocked_input_error": {
+    "scope": "Actual owned input worker SIGSTOP, synthetic transport/clock; no native/model execution",
+    "persisted_native_error": "Native error or failed/interrupted terminal",
+    "error_cancelled_capture": false,
+    "input_exception": [
+      {
+        "type": "InactivityFailure",
+        "message": "1800 seconds of continuous meaningful-native inactivity"
+      }
+    ],
+    "native_sends": 0,
+    "worker_direct_exit": -9,
+    "worker_exit_verified": false,
+    "capture_drain_complete": false,
+    "native_error_before_shutdown": "Native error or failed/interrupted terminal"
+  },
+  "selected_tests": {
+    "modules": [
+      "tests.test_semantic_fault",
+      "tests.test_semantic_transitions",
+      "tests.test_native_inactivity"
+    ],
+    "ran": 61,
+    "failures": 6,
+    "errors": 2,
+    "skips": [],
+    "passed": false,
+    "output_sha256": "73b5affa00589cbd8d97a89592c9761df07c992b134a62a6bc09107b26936426",
+    "output": "private-evidence/reviewer-workspaces/batch-B07/execution-boundaries01/selected-tests.txt",
+    "limits": "Current-source model-free fixtures, fake transport/mock preparation/reduction; no Git/native/model calls"
+  }
+}

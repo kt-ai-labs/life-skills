@@ -1,0 +1,7 @@
+# Read-only Task Context
+
+Use with the [shared helper contract](../record-helpers.md). After establishing governing identity and authorized mappings, invoke `<governing-skill-root>/scripts/task/context.py <task-dir>` for complete working Brief, complete working Plan and current Ledger pointer. It takes no STDIN, writes nothing and requires no Git. Defaults are `01-task/task-brief.md`, `01-task/task-plan.md` and `task-ledger.md`; `--brief-path`, `--plan-path`, `--ledger-path` express established authorized mappings.
+
+Every source is labeled `working_copy`, `authority: not_evaluated`; the reads are not an atomic snapshot. Missing sources give partial coverage with zero exit when retrieval succeeds; unsafe/unreadable/structurally invalid or detected changed reads give per-item errors and nonzero exit. The command checks retrievability/boundaries, not every document obligation or approval. Missing content is not permission to initialize a replacement.
+
+Complete returned Brief/Plan may satisfy full-document reads only when they are the actual effective content. Drafts are not promoted to authority. If effective versions differ, retrieve them using an existing authorized mechanism. Context provides orientation, not complete recovery: reconcile actual authority, pending invocations, restrictions, risks and operational state under [Recovery](../state-and-recovery.md). A pointer navigates records; it does not prove the complete set of outstanding obligations.

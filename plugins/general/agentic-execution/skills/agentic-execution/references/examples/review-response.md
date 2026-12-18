@@ -31,6 +31,13 @@ executing the comparison.
 
 ## Boundaries
 
+For a material necessity challenge, identify the work/criterion, actual governing
+requirement, evidence or uncertainty, omission consequence and a narrower path or
+stop condition. Independently verify the premise rather than treating an
+Executor-created criterion as authority. A cheaper optional alternative alone is
+not a blocking finding; required independent checks and human obligations remain.
+See [work necessity](../review-protocol.md#work-necessity-and-proportionality).
+
 This fictional finding proposes a correction; it does not grant permission to
 change governing scope or execute work. A real response would identify its actual
 reviewed versions and give the required complete-scope decision. The Reviewer

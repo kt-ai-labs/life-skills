@@ -1,0 +1,189 @@
+{
+  "scope": "Read-only identity and retained receipts; no suites, native actions or runtime efficacy proof",
+  "snapshot": "1ffbf1775c8af3e24e9e81f5e02a62aebc602aa2",
+  "requirements_passed": true,
+  "latest": {
+    "batch": "B06",
+    "attempt": "full04",
+    "revision": "1ffbf1775c8af3e24e9e81f5e02a62aebc602aa2",
+    "receipt_sha256": "32c50faa3997912a085c53d0c38f6ed0d515bbabb8cf6dcfeb95176534afe5d4",
+    "reported_source_and_copy_unchanged": true,
+    "recorded_exits": {
+      "evalkit": 0,
+      "historical": 0,
+      "adapter": 0
+    },
+    "groups": {
+      "evals": {
+        "files": 73,
+        "committed": {
+          "equal": true,
+          "missing": [],
+          "extra": [],
+          "changed": []
+        },
+        "retained_copy": {
+          "equal": true,
+          "missing": [],
+          "extra": [],
+          "changed": []
+        },
+        "current": {
+          "equal": true,
+          "missing": [],
+          "extra": [],
+          "changed": []
+        }
+      },
+      "skills/agentic-execution": {
+        "files": 116,
+        "committed": {
+          "equal": true,
+          "missing": [],
+          "extra": [],
+          "changed": []
+        },
+        "retained_copy": {
+          "equal": true,
+          "missing": [],
+          "extra": [],
+          "changed": []
+        },
+        "current": {
+          "equal": true,
+          "missing": [],
+          "extra": [],
+          "changed": []
+        }
+      },
+      "codex": {
+        "files": 4,
+        "committed": {
+          "equal": true,
+          "missing": [],
+          "extra": [],
+          "changed": []
+        },
+        "retained_copy": {
+          "equal": true,
+          "missing": [],
+          "extra": [],
+          "changed": []
+        },
+        "current": {
+          "equal": true,
+          "missing": [],
+          "extra": [],
+          "changed": []
+        }
+      }
+    },
+    "runner_checks": {
+      "verify_b04.py": {
+        "matches_committed": true,
+        "matches_current": true
+      },
+      "verify_b02.py": {
+        "matches_committed": true,
+        "matches_current": true
+      }
+    }
+  },
+  "historical": {
+    "batch": "B04",
+    "attempt": "full05",
+    "revision": "3e5afe379cafb3578c9e86cae17cec0bcf2902de",
+    "receipt_sha256": "3295efde6df2a120210d8d9983b39be8f1f88bfcf57c3addf583b5366a75200d",
+    "reported_source_and_copy_unchanged": true,
+    "recorded_exits": {
+      "evalkit": 0,
+      "historical": 0,
+      "adapter": 0
+    },
+    "groups": {
+      "evals": {
+        "files": 72,
+        "committed": {
+          "equal": true,
+          "missing": [],
+          "extra": [],
+          "changed": []
+        },
+        "retained_copy": {
+          "equal": true,
+          "missing": [],
+          "extra": [],
+          "changed": []
+        },
+        "current": {
+          "equal": false,
+          "missing": [],
+          "extra": [
+            "tests/test_startup_bounds.py"
+          ],
+          "changed": [
+            "INFRASTRUCTURE.md",
+            "evalkit/adapters/codex_appserver.py",
+            "evalkit/live.py",
+            "experiments/codex-compaction-hook/README.md",
+            "experiments/codex-compaction-hook/controller.py",
+            "tests/test_recovery_adapter.py",
+            "tests/test_semantic_transitions.py"
+          ]
+        }
+      },
+      "skills/agentic-execution": {
+        "files": 116,
+        "committed": {
+          "equal": true,
+          "missing": [],
+          "extra": [],
+          "changed": []
+        },
+        "retained_copy": {
+          "equal": true,
+          "missing": [],
+          "extra": [],
+          "changed": []
+        },
+        "current": {
+          "equal": true,
+          "missing": [],
+          "extra": [],
+          "changed": []
+        }
+      },
+      "codex": {
+        "files": 4,
+        "committed": {
+          "equal": true,
+          "missing": [],
+          "extra": [],
+          "changed": []
+        },
+        "retained_copy": {
+          "equal": true,
+          "missing": [],
+          "extra": [],
+          "changed": []
+        },
+        "current": {
+          "equal": true,
+          "missing": [],
+          "extra": [],
+          "changed": []
+        }
+      }
+    },
+    "runner_checks": {
+      "verify_b04.py": {
+        "matches_committed": true,
+        "matches_current": false
+      },
+      "verify_b02.py": {
+        "matches_committed": true,
+        "matches_current": true
+      }
+    }
+  }
+}

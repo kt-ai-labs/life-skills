@@ -1,0 +1,10 @@
+{
+  "status": "created",
+  "operation": "write",
+  "artifact": "tasks/agentic-execution/v0.5/03-automated-semantic-fault-injection/04-reviews/02-execution/batches/B03-execution-r01.md",
+  "bytes": 27247,
+  "sha256": "1c7d5f43d852877bed2640529ff16d1b5970f6d714e93d268d7bcf4f96a57816",
+  "verification": {
+    "read_back_matched": true
+  }
+}

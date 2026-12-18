@@ -1,5 +1,6 @@
 """Addressed draft document edits; Markdown is the only persistent state."""
 
+import json
 import re
 from urllib.parse import quote
 
@@ -29,8 +30,34 @@ def find(doc, parent, name, missing=False):
     return found[0] if found else None
 
 
+def record_id(heading, prefix, width):
+    match = re.fullmatch(rf"({prefix}[0-9]{{{width},}}) \| (.+)", heading.title, re.ASCII)
+    if not match or match[1] != f"{prefix}{int(match[1][len(prefix):]):0{width}d}" or int(match[1][len(prefix):]) < 1:
+        raise RecordError("invalid " + prefix + " identity", "invalid_structure")
+    single(match[2])
+    return match[1]
+
+
+def groups(doc):
+    collection = find(doc, doc.headings[0], "Objectives", True)
+    return {record_id(h, "G", 2): h for h in children(doc, collection)
+            if h.title.startswith("G")} if collection else {}
+
+
+def membership(doc, objectives):
+    return {identity: [i for i, o in objectives.items() if h.body_start <= o.start < h.stop]
+            for identity, h in groups(doc).items()}
+
+
+def objective_group(doc, objective):
+    return next((identity for identity, h in groups(doc).items()
+                 if h.body_start <= objective.start < h.stop), None)
+
+
 def parse(data, kind):
     doc = Markdown(data)
+    if any(re.match(r"^ {0,3}#{7,}(?:\s|$)", line) for _, line in doc.visible_lines):
+        raise RecordError("document headings deeper than six are unsupported", "invalid_structure")
     roots = [h for h in doc.headings if h.level == 1]
     if len(roots) != 1 or roots[0].start != 0 or roots[0].title != "Task " + kind.title():
         raise RecordError("expected one canonical document root", "invalid_structure")
@@ -59,20 +86,27 @@ def parse(data, kind):
         mode = find(doc, root, "Checkpointing", True)
         if mode and " ".join(doc.content(mode).split()) not in CHECKPOINTING.values():
             raise RecordError("Checkpointing must be Git or Disabled by human", "invalid_structure")
-    objectives, tools = {}, {}
+    objectives, tools, group_map = {}, {}, {}
     collection = find(doc, root, "Objectives", True)
     if collection:
         if data[collection.body_start:(children(doc, collection)[0].start if children(doc, collection) else collection.stop)].strip():
             raise RecordError("Objectives collection contains unbounded prose", "invalid_structure")
-        for h in children(doc, collection):
-            match = re.fullmatch(r"(O[0-9]{2,}) \| (.+)", h.title, re.ASCII)
-            if not match or match[1] in objectives or match[1] != f"O{int(match[1][1:]):02d}" or int(match[1][1:]) < 1:
-                raise RecordError("invalid or duplicate Objective identity", "invalid_structure")
-            single(match[2])
-            objectives[match[1]] = h
-            blocks = children(doc, h)
-            if len({b.title.casefold() for b in blocks}) != len(blocks):
-                raise RecordError("ambiguous Objective subsection", "invalid_structure")
+        direct = children(doc, collection)
+        grouped = any(h.title.startswith("G") for h in direct)
+        for container in direct if grouped else [collection]:
+            if grouped:
+                identity = record_id(container, "G", 2)
+                if identity in group_map:
+                    raise RecordError("duplicate Group identity", "invalid_structure")
+                group_map[identity] = container
+                first = children(doc, container)[0].start if children(doc, container) else container.stop
+                if data[container.body_start:first].strip():
+                    raise RecordError("Group contains unbounded prose", "invalid_structure")
+            for h in children(doc, container):
+                identity = record_id(h, "O", 2)
+                if identity in objectives:
+                    raise RecordError("duplicate Objective identity", "invalid_structure")
+                objectives[identity] = h
     if kind == "plan":
         containers = [find(doc, root, "Tools & Skills", True)] + [find(doc, h, "Tools & Skills", True) for h in objectives.values()]
         for container in filter(None, containers):
@@ -86,13 +120,17 @@ def parse(data, kind):
                     raise RecordError("invalid or duplicate tool identity", "invalid_structure")
                 single(match[2])
                 tools[match[1]] = h
-    owned = {h.start for h in objectives.values()} | {h.start for h in tools.values()}
-    if any(re.match(r"(?:O[0-9]{2,}|TS[0-9]{3,}) \| ", h.title) and h.start not in owned for h in doc.headings):
+    owned = {h.start for h in objectives.values()} | {h.start for h in tools.values()} | {h.start for h in group_map.values()}
+    if any(re.match(r"(?:G|O|TS)[0-9]+", h.title) and h.start not in owned for h in doc.headings):
         raise RecordError("record identity outside its canonical collection", "invalid_structure")
     watermark = "Objective ID High-Water Mark" if kind == "brief" else "Tool ID High-Water Mark"
     ids = objectives if kind == "brief" else tools
     if not re.fullmatch(r"0|[1-9][0-9]*", fields[watermark], re.ASCII) or int(fields[watermark]) < max((int(i[1:] if kind == "brief" else i[2:]) for i in ids), default=0):
         raise RecordError("invalid allocation high-water mark", "invalid_structure")
+    if kind == "brief" and (group_map or "Group ID High-Water Mark" in fields):
+        mark = fields.get("Group ID High-Water Mark", "")
+        if not re.fullmatch(r"0|[1-9][0-9]*", mark, re.ASCII) or int(mark) < max((int(i[1:]) for i in group_map), default=0):
+            raise RecordError("invalid Group allocation high-water mark", "invalid_structure")
     return doc, fields, objectives, tools, header_end
 
 
@@ -124,6 +162,9 @@ def coverage(task_dir, kind, data, counterpart=None):
             block = find(doc, h, name, True)
             if not block or not doc.content(block).strip():
                 missing.append(identity + "/" + name)
+    for identity, members in membership(doc, objectives).items():
+        if not members:
+            missing.append(identity + "/Objectives")
     references = find(doc, root, "References", True)
     for name in ("Authoritative", "Context"):
         h = find(doc, references, name, True) if references else None
@@ -135,7 +176,7 @@ def coverage(task_dir, kind, data, counterpart=None):
     path = target(task_dir, other_kind, counterpart)
     known = {"artifact": records.locator(path, task_dir), "status": "missing", "gaps": []}
     try:
-        _, other_fields, other, _, _ = parse(storage.load(path).data, other_kind)
+        other_doc, other_fields, other, _, _ = parse(storage.load(path).data, other_kind)
         known["status"] = "read"
         if fields["Task"] != other_fields["Task"]:
             known["gaps"].append("Task identity mismatch")
@@ -144,12 +185,48 @@ def coverage(task_dir, kind, data, counterpart=None):
                 known["gaps"].append(identity + ": missing counterpart Objective")
             elif objectives[identity].title != other[identity].title:
                 known["gaps"].append(identity + ": exact name mismatch")
+        actual_groups, other_groups = groups(doc), groups(other_doc)
+        if bool(actual_groups) != bool(other_groups):
+            known["gaps"].append("grouped/ungrouped mode mismatch")
+        if list(actual_groups) != list(other_groups):
+            known["gaps"].append("Group identity/order mismatch")
+        for identity in sorted(actual_groups.keys() & other_groups.keys()):
+            if actual_groups[identity].title != other_groups[identity].title:
+                known["gaps"].append(identity + ": exact Group name mismatch")
+            if membership(doc, objectives)[identity] != membership(other_doc, other)[identity]:
+                known["gaps"].append(identity + ": ordered membership mismatch")
     except FileNotFoundError:
         pass
     except (OSError, ValueError):
         known["status"] = "unreadable_or_invalid"
     return {"missing_required_content": missing, "missing_local_dependencies": gaps,
+            "dependency_cycles": dependency_cycles(dependencies),
+            "groups": [{"id": i, "title": h.title.split(" | ", 1)[1], "objectives": membership(doc, objectives)[i]}
+                       for i, h in groups(doc).items()],
             "counterpart": known, "authority": "not_evaluated", "semantic_completeness": "not_evaluated"}
+
+
+def dependency_cycles(dependencies):
+    """Return deterministic back-edge witnesses, not every possible cycle."""
+    done, active, result = set(), [], []
+    for root in sorted(dependencies):
+        if root in done:
+            continue
+        stack = [(root, iter(sorted(dependencies[root])))]
+        active.append(root)
+        while stack:
+            identity, edges = stack[-1]
+            child = next(edges, None)
+            if child is None:
+                done.add(identity)
+                active.pop()
+                stack.pop()
+            elif child in active:
+                result.append(active[active.index(child):] + [child])
+            elif child in dependencies and child not in done:
+                active.append(child)
+                stack.append((child, iter(sorted(dependencies[child]))))
+    return result
 
 
 def local_dependencies(doc, objectives):
@@ -226,7 +303,7 @@ def finish(task_dir, kind, snapshot, after, operation, selected, identity=None, 
         header = (f"# Task {kind.title()}\n\n" + metadata_text(fields) + "\n\n").encode().replace(b"\n", doc.newline)
         after = header + after[header_end:]
         doc, _, _, _, _ = parse(after, kind)
-    result = {"status": "unchanged" if not changed else {"add": "added", "set": "updated", "update": "updated", "delete": "deleted"}[operation],
+    result = {"status": "unchanged" if not changed else {"add": "added", "set": "updated", "update": "updated", "regroup": "updated", "delete": "deleted"}[operation],
               "operation": operation, "artifact": records.locator(snapshot.path, task_dir),
               "coverage": coverage(task_dir, kind, after, counterpart),
               "verification": {"read_back_matched": True, "created_preserved": True}}
@@ -307,23 +384,32 @@ def section(task_dir, kind, operation, names, content="", expected_version=None,
     return finish(task_dir, kind, snapshot, after, operation, selected, counterpart=counterpart, runtime_configuration=runtime_configuration)
 
 
-def objective(task_dir, kind, operation, identity=None, title=None, content="", block=None, expected_version=None, override=None, counterpart=None):
+def objective(task_dir, kind, operation, identity=None, title=None, content="", block=None, expected_version=None, override=None, counterpart=None, group_id=None):
     path = target(task_dir, kind, override)
     snapshot = storage.load(path)
     doc, fields, objectives, _, header_end = parse(snapshot.data, kind)
     container = find(doc, doc.headings[0], "Objectives")
     if operation == "add":
+        group_map = groups(doc)
+        if group_map:
+            if group_id not in group_map:
+                raise RecordError("grouped Objective add requires an existing Group", "unknown_id")
+            container = group_map[group_id]
+        elif group_id:
+            raise RecordError("unknown Objective Group", "unknown_id")
         if kind == "brief":
             if identity:
                 raise RecordError("Brief allocates the Objective ID")
             identity = f"O{int(fields['Objective ID High-Water Mark']) + 1:02d}"
         else:
-            _, other_fields, other, _, _ = parse(storage.load(target(task_dir, "brief", counterpart)).data, "brief")
+            other_doc, other_fields, other, _, _ = parse(storage.load(target(task_dir, "brief", counterpart)).data, "brief")
             if identity not in other or other_fields["Task"] != fields["Task"]:
                 raise RecordError("Plan needs a matching Brief Objective and Task", "unknown_id")
             actual_title = other[identity].title.split(" | ", 1)[1]
             if title and title != actual_title:
                 raise RecordError("Plan name must exactly match Brief")
+            if group_id != objective_group(other_doc, other[identity]):
+                raise RecordError("Plan Objective Group must match Brief")
             title = actual_title
         if identity in objectives or block:
             raise RecordError("duplicate Objective or invalid add selector")
@@ -331,6 +417,8 @@ def objective(task_dir, kind, operation, identity=None, title=None, content="", 
             fields["Objective ID High-Water Mark"] = str(int(identity[1:]))
     elif identity not in objectives:
         raise RecordError("unknown Objective", "unknown_id")
+    elif group_id:
+        raise RecordError("Group selector is for Objective add; use regroup to move")
     h = objectives.get(identity)
     if block and h:
         if block.casefold() == "tools & skills":
@@ -355,10 +443,11 @@ def objective(task_dir, kind, operation, identity=None, title=None, content="", 
     if operation not in ("add", "update"):
         raise RecordError("unsupported Objective operation")
     if block:
-        level, heading_title = 4, h.title if h else single(block)
         parent = objectives[identity]
+        level, heading_title = parent.level + 1, h.title if h else single(block)
     else:
-        level, parent = 3, container
+        parent = container
+        level = container.level + 1 if operation == "add" else objectives[identity].level
         if operation == "update":
             old_title = objectives[identity].title.split(" | ", 1)[1]
             title = title or old_title
@@ -370,8 +459,8 @@ def objective(task_dir, kind, operation, identity=None, title=None, content="", 
     semantic = body(content, level + 1)
     if not block:
         parsed = Markdown((semantic + "\n").encode())
-        if not parsed.headings or parsed.headings[0].start != 0 or parsed.headings[0].level != 4:
-            raise RecordError("Objective content must start with a level-four subsection")
+        if not parsed.headings or parsed.headings[0].start != 0 or parsed.headings[0].level != level + 1:
+            raise RecordError("Objective content must start with a parent-relative subsection")
     replacement = (heading_line(level, heading_title) + "\n" + semantic + "\n").encode().replace(b"\n", doc.newline)
     after = (snapshot.data[:h.start] + replacement + snapshot.data[h.end:]) if h else (snapshot.data[:parent.stop] + doc.newline + replacement + doc.newline + snapshot.data[parent.stop:])
     if operation == "add" and kind == "brief":
@@ -381,6 +470,134 @@ def objective(task_dir, kind, operation, identity=None, title=None, content="", 
         result = parse(parsed.data, kind)[2][identity]
         return find(parsed, result, block) if block else result
     return finish(task_dir, kind, snapshot, after, operation, selected, identity, counterpart)
+
+
+def shift_objective(doc, objective, level):
+    data = doc.data[objective.start:objective.end]
+    delta = level - objective.level
+    if not delta:
+        return data
+    for h in reversed([h for h in doc.headings if objective.start <= h.start < objective.end]):
+        if not 1 <= h.level + delta <= 6:
+            raise RecordError("regroup exceeds supported heading depth")
+        start, end = h.start - objective.start, h.body_start - objective.start
+        line = re.sub(rb"^( {0,3})#{1,6}(?=[ \t\r\n])", lambda m: m[1] + b"#" * (h.level + delta), data[start:end])
+        data = data[:start] + line + data[end:]
+    return data
+
+
+def group(task_dir, kind, operation, identity=None, title=None, content="", expected_version=None, override=None, counterpart=None):
+    path = target(task_dir, kind, override)
+    snapshot = storage.load(path)
+    doc, fields, objectives, _, header_end = parse(snapshot.data, kind)
+    collection = find(doc, doc.headings[0], "Objectives")
+    group_map = groups(doc)
+    h = group_map.get(identity) if identity else collection
+    if operation == "read":
+        if h is None:
+            raise RecordError("unknown Group", "unknown_id")
+        result = {"status": "read", "operation": operation, "artifact": records.locator(path, task_dir),
+                  "record": unit(doc, h, identity), "coverage": coverage(task_dir, kind, snapshot.data, counterpart)}
+        return result
+    if operation != "add" and (h is None or storage.digest(snapshot.data[h.start:h.end]) != expected_version):
+        raise RecordError("Group/collection changed or missing update basis", "stale_version")
+    if kind == "plan":
+        other_doc, other_fields, other, _, _ = parse(storage.load(target(task_dir, "brief", counterpart)).data, "brief")
+        if fields["Task"] != other_fields["Task"]:
+            raise RecordError("Plan needs a matching Brief Task")
+        other_groups = groups(other_doc)
+
+    def resolved(group_id, group_title):
+        if kind == "brief" and group_id is None:
+            mark = int(fields.get("Group ID High-Water Mark", "0")) + 1
+            fields["Group ID High-Water Mark"] = str(mark)
+            group_id = f"G{mark:02d}"
+        elif group_id not in (group_map if kind == "brief" else other_groups):
+            raise RecordError("unknown Group identity", "unknown_id")
+        if kind == "plan":
+            actual = other_groups[group_id].title.split(" | ", 1)[1]
+            if group_title is not None and group_title != actual:
+                raise RecordError("Plan Group name must match Brief")
+            group_title = actual
+        elif group_title is None and group_id in group_map:
+            group_title = group_map[group_id].title.split(" | ", 1)[1]
+        return group_id, group_id + " | " + single(group_title or "")
+
+    if operation == "regroup":
+        if identity or title:
+            raise RecordError("regroup selects the complete Objectives collection")
+        def unique_object(pairs):
+            value = dict(pairs)
+            if len(value) != len(pairs):
+                raise RecordError("duplicate regroup JSON key")
+            return value
+        try:
+            requested = json.loads(content, object_pairs_hook=unique_object)
+        except (ValueError, TypeError) as exc:
+            raise RecordError("regroup requires a JSON array") from exc
+        if not isinstance(requested, list):
+            raise RecordError("regroup requires a JSON array")
+        seen, used_groups, chunks = [], set(), []
+        for item in requested:
+            if (not isinstance(item, dict) or set(item) - {"id", "title", "objectives"}
+                    or not isinstance(item.get("objectives"), list)
+                    or "id" in item and not isinstance(item["id"], str)
+                    or "title" in item and not isinstance(item["title"], str)):
+                raise RecordError("invalid regroup Group specification")
+            group_id, group_title = resolved(item.get("id"), item.get("title"))
+            if group_id in used_groups:
+                raise RecordError("duplicate regroup Group")
+            used_groups.add(group_id)
+            chunks.append(heading_line(3, group_title).encode().replace(b"\n", doc.newline))
+            for objective_id in item["objectives"]:
+                if not isinstance(objective_id, str) or objective_id not in objectives or objective_id in seen:
+                    raise RecordError("regroup requires each existing Objective exactly once")
+                if kind == "plan" and (objective_id not in other or objective_group(other_doc, other[objective_id]) != group_id):
+                    raise RecordError("Plan Objective membership must match Brief")
+                seen.append(objective_id)
+                chunks.append(shift_objective(doc, objectives[objective_id], 4))
+        if requested and set(seen) != set(objectives):
+            raise RecordError("regroup requires each existing Objective exactly once")
+        if not requested:
+            if kind == "plan" and other_groups:
+                raise RecordError("Plan grouping mode must match Brief")
+            chunks = [shift_objective(doc, o, 3) for o in objectives.values()]
+        replacement = heading_line(2, "Objectives").encode().replace(b"\n", doc.newline)
+        replacement += doc.newline + (doc.newline * 2).join(chunk.rstrip(b"\r\n") for chunk in chunks)
+        replacement = replacement.rstrip(b"\r\n") + doc.newline
+        after = snapshot.data[:collection.start] + replacement + snapshot.data[collection.end:]
+        selected = lambda d: find(d, d.headings[0], "Objectives")
+    elif operation == "add":
+        if not group_map and objectives:
+            raise RecordError("use regroup to introduce Groups around existing flat Objectives")
+        if kind == "brief" and identity:
+            raise RecordError("Brief allocates new Group identities")
+        identity, heading_title = resolved(identity, title)
+        if identity in group_map:
+            raise RecordError("duplicate Group identity")
+        replacement = heading_line(3, heading_title).encode().replace(b"\n", doc.newline)
+        after = snapshot.data[:collection.stop] + doc.newline + replacement + doc.newline + snapshot.data[collection.stop:]
+        selected = lambda d: groups(d)[identity]
+    elif operation == "update":
+        if not identity:
+            raise RecordError("Group update requires G-ID")
+        _, heading_title = resolved(identity, title)
+        after = snapshot.data[:h.start] + heading_line(3, heading_title).encode().replace(b"\n", doc.newline) + snapshot.data[h.body_start:]
+        selected = lambda d: groups(d)[identity]
+    elif operation == "delete":
+        if not identity:
+            raise RecordError("Group delete requires G-ID")
+        if membership(doc, objectives)[identity]:
+            raise RecordError("Group deletion requires no remaining Objectives", "dependent_objectives")
+        after = snapshot.data[:h.start] + snapshot.data[h.stop:]
+        selected = None
+    else:
+        raise RecordError("unsupported Group operation")
+    if kind == "brief" and fields != parse(snapshot.data, kind)[1]:
+        header = ("# Task Brief\n\n" + metadata_text(fields) + "\n\n").encode().replace(b"\n", doc.newline)
+        after = header + after[header_end:]
+    return finish(task_dir, kind, snapshot, after, operation, selected, identity, counterpart,
+                  unit(doc, h, identity) if operation == "delete" else None)
 
 
 def tool(task_dir, operation, identity=None, title=None, content="", objective_id=None, expected_version=None, override=None, counterpart=None):

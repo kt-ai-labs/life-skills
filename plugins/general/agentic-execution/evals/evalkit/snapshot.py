@@ -15,11 +15,15 @@ import stat
 import subprocess
 from pathlib import Path
 from typing import Any
+from .owned_process import checked_run, check_operation
 
 from .util import (COMMIT_RE, EvalKitError, SCHEMA_VERSION, fingerprint, read_json, safe_relpath, sha256_bytes,
                    sha256_file, utc_now, write_json)
 
 DEFAULT_SKILL_PATH = "plugins/general/agentic-execution/skills/agentic-execution"
+DEFAULT_ADAPTER_PATH = "plugins/general/agentic-execution/codex"
+COMPONENTS = {"skill": (DEFAULT_SKILL_PATH, "SKILL.md"),
+              "recovery-adapter": (DEFAULT_ADAPTER_PATH, "adapter.py")}
 # Never part of a Skill's effective content; recorded in the manifest so the rule is auditable.
 DEFAULT_EXCLUDES = (".DS_Store", "__pycache__", "*.pyc", "*.pyo", ".git", ".gitignore-local", "*.swp")
 HARNESS_SKILL_DIRS = {"codex": ".agents/skills", "claude": ".claude/skills"}  # supported discovery locations
@@ -30,7 +34,7 @@ GIT_ENV = {"GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_SYSTEM": os.devnull, "GI
 
 def _git(repo: Path, *args: str, check: bool = True, text: bool = True) -> subprocess.CompletedProcess:
     env = {**os.environ, **GIT_ENV}
-    result = subprocess.run(["git", "--no-optional-locks", "-C", str(repo), *args], capture_output=True, text=text, env=env)
+    result = checked_run(["git", "--no-optional-locks", "-C", str(repo), *args], capture_output=True, text=text, env=env)
     if check and result.returncode != 0:
         detail = result.stderr if text else result.stderr.decode(errors="replace")
         raise EvalKitError(f"git {' '.join(args[:2])} failed: {detail.strip()[:300]}")
@@ -79,6 +83,7 @@ def _capture_git(repo: Path, ref: str, skill_path: str, excludes) -> tuple[dict[
     contents, modes = {}, {}
     prefix = skill_path.rstrip("/") + "/"
     for entry in filter(None, listing.split(b"\0")):
+        check_operation()
         meta, name = entry.split(b"\t", 1)
         mode, kind, oid = meta.decode().split()
         path = name.decode()
@@ -130,6 +135,7 @@ def _capture_worktree(repo: Path, skill_path: str, excludes):
     def read_all():
         data, modes, stats = {}, {}, {}
         for name in names:
+            check_operation()
             relative = name[len(prefix):]
             if _excluded(relative, excludes):
                 continue
@@ -158,27 +164,101 @@ def _capture_worktree(repo: Path, skill_path: str, excludes):
     return first[0], first[1], provenance
 
 
-def _capture_directory(path: Path, excludes):
-    if not path.is_dir():
-        raise EvalKitError("Skill directory does not exist")
-    def read_all():
-        data, modes, stats = {}, {}, {}
-        for p in sorted(path.rglob("*")):
+def _confidential_name(name: str) -> bool:
+    name = name.casefold()
+    return (name in {"private-evidence", ".auth", ".env", "auth.json", "credentials.json",
+                     "cookies.json", "auth-state.json"}
+            or name.startswith(".env.") or name.endswith(".auth-state.json")
+            or (name.endswith(".json") and name.startswith(("storage-state", "storage_state", "storagestate"))))
+
+
+def _directory_inventory(path: Path, excludes) -> dict[str, os.stat_result]:
+    """Validate all eligible names/types before any selected contents are read."""
+    if _confidential_name(path.name):
+        raise EvalKitError("Directory source contains a recognized confidential artifact")
+    inventory = {}
+
+    def visit(directory):
+        for p in sorted(directory.iterdir()):
             relative = p.relative_to(path).as_posix()
-            info = p.lstat()
+            if _confidential_name(p.name):
+                raise EvalKitError("Directory source contains a recognized confidential artifact")
             if _excluded(relative, excludes):
                 continue
-            if stat.S_ISLNK(info.st_mode):
-                raise EvalKitError(f"Unsupported Skill entry (symlink): {relative}")
+            info = p.lstat()
             if stat.S_ISDIR(info.st_mode):
-                continue
-            if not stat.S_ISREG(info.st_mode):
-                raise EvalKitError(f"Unsupported Skill entry (special file): {relative}")
-            data[safe_relpath(relative)] = p.read_bytes()
+                visit(p)
+            elif not stat.S_ISREG(info.st_mode) or p.resolve() != p:
+                raise EvalKitError("Unsupported directory Skill entry (symlink/special file)")
+            else:
+                inventory[safe_relpath(relative)] = info
+
+    visit(path)
+    return inventory
+
+
+def _validate_directory_ignores(path: Path, names) -> None:
+    # This directory-only query honors global/info/nested excludes; _git intentionally does not.
+    env = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "LC_ALL": "C"}
+    command = ["git", "--no-optional-locks", "-C", str(path)]
+    try:
+        discovery = checked_run([*command, "rev-parse", "--is-inside-work-tree"],
+                                   capture_output=True, env=env)
+        if discovery.returncode:
+            if discovery.returncode == 128 and discovery.stderr.startswith(b"fatal: not a git repository"):
+                return
+            raise EvalKitError("Cannot establish directory source Git ignore boundary")
+        if discovery.stdout.strip() == b"false":
+            return
+        if discovery.stdout.strip() != b"true":
+            raise EvalKitError("Unexpected directory source Git discovery result")
+        candidates = b"".join(os.fsencode(path / name) + b"\0" for name in sorted(names))
+        ignored = checked_run([*command, "check-ignore", "-z", "--stdin"],
+                                 input=candidates, capture_output=True, env=env)
+    except OSError as exc:
+        raise EvalKitError("Native Git is required for directory ignore validation") from exc
+    if ignored.returncode not in (0, 1) or ignored.stderr:
+        raise EvalKitError("Cannot validate directory source Git ignores")
+    if ignored.stdout:
+        raise EvalKitError("Directory source contains Git-ignored capture candidates")
+    if ignored.returncode != 1:
+        raise EvalKitError("Unexpected directory source Git ignore result")
+
+
+def _capture_directory(path: Path, excludes):
+    if path.is_symlink() or not path.is_dir():
+        raise EvalKitError("Skill directory does not exist or is linked")
+    path = path.resolve()
+
+    def inventory():
+        selected = _directory_inventory(path, excludes)
+        _validate_directory_ignores(path, selected)
+        return selected
+
+    def read_all(selected):
+        data, modes, stats = {}, {}, {}
+        for relative, original in sorted(selected.items()):
+            p = path / relative
+            info = p.lstat()
+            if (not stat.S_ISREG(info.st_mode) or p.resolve() != p or not os.path.samestat(original, info)
+                    or (info.st_mode, info.st_size, info.st_mtime_ns)
+                    != (original.st_mode, original.st_size, original.st_mtime_ns)):
+                raise EvalKitError("Skill source changed during capture; refusing an inconsistent snapshot")
+            data[relative] = p.read_bytes()
             modes[relative] = _is_executable(info.st_mode)
             stats[relative] = (info.st_size, info.st_mtime_ns)
         return data, modes, stats
-    first, second = read_all(), read_all()
+
+    selected = inventory()
+    first = read_all(selected)
+    second_selected = inventory()
+    def signatures(items):
+        return {name: (info.st_dev, info.st_ino, info.st_mode, info.st_size, info.st_mtime_ns)
+                for name, info in items.items()}
+
+    if signatures(selected) != signatures(second_selected):
+        raise EvalKitError("Skill source changed during capture; refusing an inconsistent snapshot")
+    second = read_all(second_selected)
     if first != second:
         raise EvalKitError("Skill source changed during capture; refusing an inconsistent snapshot")
     if not first[0]:
@@ -203,14 +283,18 @@ def _package_metadata(repo: Path | None, skill_path: str, ref: str | None) -> di
         return None
 
 
-def capture(source: dict[str, Any], *, excludes: tuple[str, ...] = DEFAULT_EXCLUDES) -> dict[str, Any]:
-    """Capture an effective Skill into memory and return {manifest, contents}.
+def capture(source: dict[str, Any], *, excludes: tuple[str, ...] = DEFAULT_EXCLUDES,
+            component: str = "skill") -> dict[str, Any]:
+    """Capture a selected Skill or production adapter using one content mechanism.
 
     source: {"type": "git", "repo": PATH, "ref": REV} | {"type": "worktree", "repo": PATH} |
             {"type": "directory", "path": PATH}; optional "skill_path" (repository-relative).
     """
+    if component not in COMPONENTS:
+        raise EvalKitError("Unsupported snapshot component")
+    default_path, entrypoint = COMPONENTS[component]
     kind = source.get("type")
-    skill_path = safe_relpath(source.get("skill_path", DEFAULT_SKILL_PATH)) if kind != "directory" else None
+    skill_path = safe_relpath(source.get("skill_path", default_path)) if kind != "directory" else None
     package = None
     if kind == "git":
         repo = Path(source["repo"])
@@ -224,21 +308,27 @@ def capture(source: dict[str, Any], *, excludes: tuple[str, ...] = DEFAULT_EXCLU
         contents, modes, prov = _capture_directory(Path(source["path"]), excludes)
     else:
         raise EvalKitError(f"Unknown snapshot source type: {kind!r}")
-    if "SKILL.md" not in contents:
-        raise EvalKitError("A Skill snapshot must contain its discoverable SKILL.md entrypoint")
+    if entrypoint not in contents:
+        raise EvalKitError(f"A {component} snapshot must contain its {entrypoint} entrypoint")
     files = [_file_record(p, contents[p], modes.get(p, False)) for p in sorted(contents)]
     manifest = {"schema": f"ae-eval-skill-snapshot/{SCHEMA_VERSION}", "fingerprint": content_fingerprint(files),
                 "source": prov, "skill_path": skill_path, "excludes": list(excludes), "files": files,
                 "file_count": len(files), "total_bytes": sum(f["size"] for f in files),
                 "package_metadata": package, "captured_utc": utc_now()}
+    if component != "skill":
+        manifest.update(schema=f"ae-eval-recovery-adapter-snapshot/{SCHEMA_VERSION}",
+                        component=component, entrypoint=entrypoint, component_path=manifest.pop("skill_path"))
     return {"manifest": manifest, "contents": contents}
 
 
 # ----------------------------------------------------------------------------- store / install / verify
 
-def freeze(source: dict[str, Any], store: Path, *, excludes: tuple[str, ...] = DEFAULT_EXCLUDES) -> dict[str, Any]:
+def freeze(source: dict[str, Any], store: Path, *, excludes: tuple[str, ...] = DEFAULT_EXCLUDES,
+           component: str = "skill") -> dict[str, Any]:
     """Capture and persist an immutable copy under `store/<fingerprint>/`. Idempotent for equal content."""
-    captured = capture(source, excludes=excludes)
+    check_operation()
+    captured = capture(source, excludes=excludes, component=component)
+    check_operation()
     manifest, contents = captured["manifest"], captured["contents"]
     target = store / manifest["fingerprint"]
     files_dir = target / "files"
@@ -246,7 +336,8 @@ def freeze(source: dict[str, Any], store: Path, *, excludes: tuple[str, ...] = D
     if manifest_path.exists():
         existing = read_json(manifest_path)
         problems = verify_tree(files_dir, existing)
-        if problems["ok"] and existing["fingerprint"] == manifest["fingerprint"]:
+        if (problems["ok"] and existing["fingerprint"] == manifest["fingerprint"]
+                and existing.get("component", "skill") == component):
             # content is shared; provenance (source and package metadata) belongs to this capture
             return {**existing, "reused_existing_store_entry": True, "this_capture_source": manifest["source"],
                     "package_metadata": manifest["package_metadata"],
@@ -254,6 +345,7 @@ def freeze(source: dict[str, Any], store: Path, *, excludes: tuple[str, ...] = D
         raise EvalKitError("Existing snapshot store entry is inconsistent; refusing to overwrite")
     files_dir.mkdir(parents=True, exist_ok=False)
     for relative, data in contents.items():
+        check_operation()
         dest = files_dir / relative
         dest.parent.mkdir(parents=True, exist_ok=True)
         with dest.open("xb") as f:
@@ -272,7 +364,10 @@ def freeze(source: dict[str, Any], store: Path, *, excludes: tuple[str, ...] = D
 def verify_tree(root: Path, manifest: dict[str, Any]) -> dict[str, Any]:
     """Check an actual copy against a frozen manifest: missing, changed, extra, links, mode."""
     expected = {f["path"]: f for f in manifest["files"]}
-    fingerprint_matches = ("SKILL.md" in expected and len(expected) == len(manifest["files"])
+    component = manifest.get("component", "skill")
+    entrypoint = COMPONENTS.get(component, (None, None))[1]
+    fingerprint_matches = (entrypoint in expected and manifest.get("entrypoint", entrypoint) == entrypoint
+                           and len(expected) == len(manifest["files"])
                            and content_fingerprint(manifest["files"]) == manifest["fingerprint"])
     missing, changed, extra, links = [], [], [], []
     seen = set()
@@ -280,6 +375,7 @@ def verify_tree(root: Path, manifest: dict[str, Any]) -> dict[str, Any]:
         return {"ok": False, "missing": sorted(expected), "changed": [], "extra": [], "links": [], "checked": 0,
                 "fingerprint_matches": fingerprint_matches}
     for p in sorted(root.rglob("*")):
+        check_operation()
         relative = p.relative_to(root).as_posix()
         if p.is_symlink():
             links.append(relative)
@@ -301,12 +397,14 @@ def verify_tree(root: Path, manifest: dict[str, Any]) -> dict[str, Any]:
 
 def install(store_entry: Path, dest: Path) -> dict[str, Any]:
     """Copy a frozen snapshot to `dest` (a new directory) and verify the copy against its manifest."""
+    check_operation()
     manifest = read_json(store_entry / "manifest.json")
     if verify_tree(store_entry / "files", manifest)["ok"] is not True:
         raise EvalKitError("Frozen snapshot store entry no longer matches its manifest")
     if dest.exists():
         raise EvalKitError("Install destination already exists")
     for rec in manifest["files"]:
+        check_operation()
         target = dest / rec["path"]
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(store_entry / "files" / rec["path"], target)

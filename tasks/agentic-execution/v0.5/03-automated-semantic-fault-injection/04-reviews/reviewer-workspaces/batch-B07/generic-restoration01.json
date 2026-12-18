@@ -1,0 +1,46 @@
+{
+  "snapshot": "e1576d1cc1a241c4ee147e422af688237773ea31",
+  "sources": {
+    "plugins/general/agentic-execution/codex/adapter.py": "dac924ed72c0d9df44cd6bc90c6daed639215e8b241afcb45c7328193afbd38d",
+    "plugins/general/agentic-execution/skills/agentic-execution/scripts/common/context.py": "2e58933f9dffd3c18653fea11c6296928503bfb47585da883c87e025ce49b244",
+    "plugins/general/agentic-execution/skills/agentic-execution/scripts/common/records.py": "861879291c604b2d70904cadd7675ce2fa3cd30a6bde1dc46e7e85f592fb8df0",
+    "plugins/general/agentic-execution/skills/agentic-execution/scripts/common/task_records.py": "3e9099246fe22e56bc4a4b84c3295717a31e88eb290203216e1668a1ea1afc54"
+  },
+  "checks": [
+    {
+      "phase": "Inventory",
+      "generic_framing": true,
+      "selected_owners_preserved": true,
+      "complete_hd_fallback": true,
+      "excluded_histories_and_private": true,
+      "child_and_unregistered_silent": true,
+      "matched_failure_exact_and_bounded": true,
+      "success_sha256": "9ec894af508f672e4761ec79e99f939a801ba7c1e3d15da47d28f3548b881359",
+      "failure_sha256": "c3fafd77d287be1de353a5c5bec36309d49ecb1dd7d61480d797ba1d937b6cdb"
+    },
+    {
+      "phase": "Analysis",
+      "generic_framing": true,
+      "selected_owners_preserved": true,
+      "complete_hd_fallback": true,
+      "excluded_histories_and_private": true,
+      "child_and_unregistered_silent": true,
+      "matched_failure_exact_and_bounded": true,
+      "success_sha256": "56bb981c1bd141c0a1f00dbf7cb69610cd8117a17386a09966678ff10aa6f745",
+      "failure_sha256": "c3fafd77d287be1de353a5c5bec36309d49ecb1dd7d61480d797ba1d937b6cdb"
+    },
+    {
+      "phase": "Delivery",
+      "generic_framing": true,
+      "selected_owners_preserved": true,
+      "complete_hd_fallback": true,
+      "excluded_histories_and_private": true,
+      "child_and_unregistered_silent": true,
+      "matched_failure_exact_and_bounded": true,
+      "success_sha256": "e76679678cd3b28456bf60e0c0b5185f19c93d1da7c7e45c7e3fedd5291c2f20",
+      "failure_sha256": "c3fafd77d287be1de353a5c5bec36309d49ecb1dd7d61480d797ba1d937b6cdb"
+    }
+  ],
+  "passed": true,
+  "limits": "Actual production assembly/restore/main and readers; synthetic private files and mocked Git-root lookup. No native, registration/trust, model, pair, Git, network or shared writes."
+}

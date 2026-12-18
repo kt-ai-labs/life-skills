@@ -1,0 +1,54 @@
+{
+  "mode": "identity",
+  "python": "3.12.11 (main, Aug 18 2025, 19:02:39) [Clang 20.1.4 ]",
+  "result": {
+    "canonical_files": 102,
+    "canonical_tree": "3aeac57d23ee8fe6b186525605c84a857a2cd1c8",
+    "example_records_preserved": 6,
+    "governing_tree": "dfee4345d640ec0247e38d2acbcd51b4377d7012",
+    "histories": {
+      "agentic": 13,
+      "human": 20,
+      "ledger": 76,
+      "risk": 3
+    },
+    "installed_files": 99,
+    "later_events": [
+      "LE077"
+    ],
+    "manifest": {
+      "plugins/general/agentic-execution/skills/agentic-execution/references/consumer-policies.md": "e16a451b65a17a4b2ce317823fa40572422659e3f1079d30835668da9002349b",
+      "plugins/general/agentic-execution/skills/agentic-execution/references/examples/README.md": "e0c3b9ff2b25c895be8b200f0304f4e10aecd4c60624db1e587e835cbbe37db9",
+      "plugins/general/agentic-execution/skills/agentic-execution/references/examples/synthetic-forecasting/task-brief.md": "304d23bbb6d3d51a7212b62615ea42635c508a7ab5884dd67509febff838d2c9",
+      "plugins/general/agentic-execution/skills/agentic-execution/references/examples/synthetic-forecasting/task-plan.md": "024444f8a5de7b9d29e72dcf4b71ecfb3fd7771a0b407a79c27553a2c2d40f55",
+      "plugins/general/agentic-execution/skills/agentic-execution/references/record-helpers/documents.md": "3fe51088d2340f2e55784679ab5c06a726fe557d273ddaf955d13bc2d98a801f",
+      "plugins/general/agentic-execution/skills/agentic-execution/references/task-artifacts.md": "b3d5d06541fbdecbf99167bc608557d8746a583be32e54bab04d4e79dd53120e",
+      "plugins/general/agentic-execution/skills/agentic-execution/references/task-definition.md": "505b8e52bb54807bfdb33936b43cac5ea74a92f8f13fea9e777b8ca939e21c66",
+      "plugins/general/agentic-execution/skills/agentic-execution/scripts/brief/groups.py": "62f4057e6082de9c0edab79529e05cbce444eb89d6271bb8046e0c89afd0ffbf",
+      "plugins/general/agentic-execution/skills/agentic-execution/scripts/common/document_cli.py": "0aed70798ba7af2aef83888a7d2d764a43c424c1f7354866496f72064641a1af",
+      "plugins/general/agentic-execution/skills/agentic-execution/scripts/common/documents.py": "10d4e858035c12021433b26356d45c4985dd56ad3efc57758c511bee8ebb2852",
+      "plugins/general/agentic-execution/skills/agentic-execution/scripts/plan/groups.py": "460c9b9600a654715e532f73919591849273a17bf0348e92f30c11e453b37b1f",
+      "plugins/general/agentic-execution/skills/agentic-execution/tests/test_document_groups.py": "f424caebd59b525a85ad83ad9bb24a0e8d18a284da0f07e1d200b46e5aedb1e4",
+      "plugins/general/agentic-execution/skills/agentic-execution/tests/test_skill_integration.py": "e9421ac66700de7498e949b4642b807868f772f9c8c985227f7d5c3cd93e0779"
+    },
+    "sizes": {
+      "B02": {
+        "all_markdown_bytes": 318181,
+        "all_markdown_files": 48,
+        "entrypoint": 8976,
+        "operational_bytes": 275323,
+        "operational_files": 38
+      },
+      "B05": {
+        "all_markdown_bytes": 316429,
+        "all_markdown_files": 48,
+        "entrypoint": 15024,
+        "operational_bytes": 274269,
+        "operational_files": 38
+      }
+    }
+  },
+  "scope": "Independent B02 implementation checks only; no Git writes, network or empirical evaluation",
+  "script_sha256": "43204973e6136804ac686ccd9b8f1e0447c11d352d14a2db0f705493101de688",
+  "snapshot": "cc31e2111ea1f9257dbf5db708f07ff72be53db3"
+}

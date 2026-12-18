@@ -48,6 +48,43 @@ class DocumentCliTests(unittest.TestCase):
         self.assertEqual(result["authority"], "not_evaluated")
         self.assertEqual(documents.parse(original, "brief")[1]["Objective ID High-Water Mark"], "0")
 
+    def test_misplaced_numeric_identities_reject_mutation_without_writes(self):
+        for kind, identities in (("brief", ("O02", "O02suffix", "G01", "G01suffix", "O02 | Second", "G01 | Related")),
+                                 ("plan", ("TS001", "TS001suffix", "TS001 | Tool"))):
+            path = self.root / f"01-task/task-{kind}.md"
+            baseline = path.read_bytes()
+            for newline in (b"\n", b"\r\n"):
+                path.write_bytes(baseline.replace(b"\n", newline))
+                before = path.read_bytes()
+                for identity in identities:
+                    with self.subTest(kind=kind, newline=newline, identity=identity):
+                        content = f"### {identity}\n\nFictional detail.\n"
+                        with self.assertRaises(storage.RecordError) as caught:
+                            documents.section(self.root, kind, "set", ["Notes"], content)
+                        self.assertEqual(caught.exception.code, "invalid_structure")
+                        self.assertEqual(caught.exception.write_state, "not_written")
+                        result = self.command(f"{kind}/section.py", "set", "Notes", content=content, expected=1)
+                        self.assertEqual(result["error"]["code"], "invalid_structure")
+                        self.assertEqual(path.read_bytes(), before)
+
+    def test_ordinary_and_fenced_identity_mentions_remain_valid(self):
+        content = ("### Notes for O02\n\nFictional detail.\n\n"
+                   "```markdown\n### O02\n### G01suffix\n### TS001\n```\n")
+        for kind in ("brief", "plan"):
+            path = self.root / f"01-task/task-{kind}.md"
+            baseline = path.read_bytes()
+            for newline in (b"\n", b"\r\n"):
+                with self.subTest(kind=kind, newline=newline):
+                    path.write_bytes(baseline.replace(b"\n", newline))
+                    result = self.command(f"{kind}/section.py", "set", "Notes", content=content)
+                    self.assertEqual(result["status"], "updated")
+                    before = path.read_bytes()
+                    documents.parse(before, kind)
+                    retrieved = self.command(f"{kind}/section.py", "read", "Notes")["record"]["markdown"]
+                    self.assertIn("### Notes for O02", retrieved)
+                    self.assertIn("### G01suffix", retrieved)
+                    self.assertEqual(path.read_bytes(), before)
+
     def test_plan_init_requires_explicit_mode_and_never_defaults_or_creates_git(self):
         destination = self.root / "new" / "task-plan.md"
         for args in ((), ("--checkpointing", "archive")):

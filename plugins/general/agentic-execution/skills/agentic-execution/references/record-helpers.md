@@ -4,14 +4,15 @@ Read this shared contract and only the operation page needed now; reuse reliably
 
 ## Choose an operation
 
-| Need                                                                    | Operation contract                                            |
-| ----------------------------------------------------------------------- | ------------------------------------------------------------- |
-| Initialize, append/read records, update risks or set the Ledger pointer | [Collections](record-helpers/collections.md)                  |
-| Initialize/edit Brief or Plan Objectives, sections or tool choices      | [Documents](record-helpers/documents.md)                      |
-| Retrieve complete working Brief/Plan and current pointer                | [Task Context](record-helpers/context.md)                     |
-| Reviewer writes its assigned original                                   | [Original review response](record-helpers/review-response.md) |
-| Reviewer initializes/maintains its assigned recovery Ledger             | [Review Ledger](record-helpers/review-ledger.md)              |
-| Uncertain write, lost receipt, unsupported history or authorized repair | [Exceptional recovery](record-helpers/recovery.md)            |
+| Need                                                                                         | Operation contract                                                       |
+| -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Initialize, append/read records or Request exchanges, update risks or set the Ledger pointer | [Collections](record-helpers/collections.md)                             |
+| Initialize/edit Brief/Plan, or read/set existing Execution Plan regions                      | [Documents](record-helpers/documents.md)                                 |
+| Retrieve complete working Brief/Plan and current pointer                                     | [Task Context](record-helpers/context.md)                                |
+| Check selected cross-artifact structure without mutation                                     | [Task preflight](record-helpers/context.md#bounded-structural-preflight) |
+| Reviewer writes its assigned original                                                        | [Original review response](record-helpers/review-response.md)            |
+| Reviewer initializes/maintains its assigned recovery Ledger                                  | [Review Ledger](record-helpers/review-ledger.md)                         |
+| Uncertain write, lost receipt, unsupported history or authorized repair                      | [Exceptional recovery](record-helpers/recovery.md)                       |
 
 The interfaces require Python 3.12+ and the standard library; no installation, Git, database or runtime formatter. Invoke scripts directly from any working directory; `--help` gives argument spelling. Collection/document commands take an existing `<task-dir>` and default to their operation page's paths. `--path` is an established authorized mapping, relative to Task Directory or absolute, not path discovery or authorization. Context and review writing have their own path arguments.
 

@@ -6,6 +6,7 @@
 - **Created:** 2026-01-01 09:00:00Z
 - **Last Updated:** 2026-01-01 09:00:00Z
 - **Objective ID High-Water Mark:** 3
+- **Group ID High-Water Mark:** 2
 
 ## Research Question
 
@@ -17,49 +18,53 @@ An evidence-backed comparison of the three requested forecasting methods, with r
 
 ## Objectives
 
-### O01 | Establish a valid evaluation dataset and protocol
+### G01 | Prepare Comparable Forecasts
 
-#### Obligation
+#### O01 | Establish a valid evaluation dataset and protocol
+
+##### Obligation
 
 Create a reproducible synthetic daily dataset with documented seasonality, noise and demand change, and establish a common chronological evaluation protocol that prevents holdout leakage.
 
-#### Dependencies
+##### Dependencies
 
 - None.
 
-#### References
+##### References
 
 - [R2 — evaluation constraints](request.md#r2--evaluation-constraints): governs data generation, chronological isolation and comparable forecast dates.
 - [R4 — deliverables](request.md#r4--deliverables): requires reproducibility and excludes real data.
 
-### O02 | Produce comparable forecasts for all candidate methods
+#### O02 | Produce comparable forecasts for all candidate methods
 
-#### Obligation
+##### Obligation
 
 Produce one-day-ahead predictions for the requested three methods on the same dates; preserve missing or failed predictions and their provenance.
 
-#### Dependencies
+##### Dependencies
 
 - O01: validated generated dataset and fixed evaluation protocol.
 
-#### References
+##### References
 
 - [R1 — forecasting question](request.md#r1--forecasting-question): establishes comparative purpose.
 - [R3 — candidate methods](request.md#r3--candidate-methods): specifies candidates and forecast-time feature availability.
 - [R2 — evaluation constraints](request.md#r2--evaluation-constraints): requires a common evaluation population and no hidden exclusions.
 
-### O03 | Assess performance and limitations
+### G02 | Assess the Evidence
 
-#### Obligation
+#### O03 | Assess performance and limitations
+
+##### Obligation
 
 Compare mean absolute errors across the common evaluation and predeclared periods, explain limitations and deliver reproducible evidence, including any negative or inconclusive result.
 
-#### Dependencies
+##### Dependencies
 
 - O01: evaluation protocol and period definitions.
 - O02: identifiable comparable forecasts and failure records.
 
-#### References
+##### References
 
 - [R3 — candidate methods](request.md#r3--candidate-methods): establishes primary metric and period-specific reporting.
 - [R4 — deliverables](request.md#r4--deliverables): requires reproducible evidence and comparative report; no assumed positive outcome.

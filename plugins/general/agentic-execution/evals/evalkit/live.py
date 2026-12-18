@@ -35,8 +35,10 @@ import time
 from pathlib import Path
 from typing import Any, Callable
 
-from . import decisions, evidence, prepare, supervisor
+from . import decisions, evidence, prepare, snapshot, supervisor
 from .adapters import codex_appserver as cas
+from .native_activity import CallerStopped, InactivityFailure, NativeActivity, check_stop
+from .owned_process import run_owned
 from .util import EvalKitError, SHA256_RE, file_lock, make_private_dir, read_json, read_jsonl, sha256_file, sha256_text, utc_now, write_json
 
 RUN_SCHEMA = "ae-eval-run-record/2"
@@ -269,7 +271,7 @@ def _queued(p: dict[str, Path]) -> list[Path]:
     return sorted(p["control"].glob("[0-9]*.json"))
 
 
-def _reported_client_version(client: Path, controller: Path) -> list[str]:
+def _reported_client_version(client: Path, controller: Path, *, check_forward=None, preserve=None) -> list[str]:
     """Check version in a disposable private home, without touching trial state or credentials."""
     # Even --version can create client directories; keep them outside the exclusively initialized trial home.
     with tempfile.TemporaryDirectory(prefix=".client-version-", dir=controller) as scratch:
@@ -278,22 +280,154 @@ def _reported_client_version(client: Path, controller: Path) -> list[str]:
         tmp = home / ".tmp"
         tmp.mkdir(mode=0o700)
         try:
-            out = subprocess.run([str(client), "--version"], capture_output=True, text=True, timeout=30, stdin=subprocess.DEVNULL,
-                                 cwd=home, env={"PATH": os.environ.get("PATH", ""), "HOME": str(home),
-                                                "CODEX_HOME": str(home), "TMPDIR": str(tmp), "LC_ALL": "C"})
+            env = {"PATH": os.environ.get("PATH", ""), "HOME": str(home),
+                   "CODEX_HOME": str(home), "TMPDIR": str(tmp), "LC_ALL": "C"}
+            if check_forward is not None:
+                out = run_owned([str(client), "--version"], cwd=home, env=env,
+                                check_forward=check_forward, preserve=preserve)
+                return out["stdout"].decode("utf-8").split()
+            out = subprocess.run([str(client), "--version"], capture_output=True, text=True, timeout=30,
+                                 stdin=subprocess.DEVNULL, cwd=home, env=env)
         except (OSError, subprocess.SubprocessError):
             return []
     return out.stdout.split() if out.returncode == 0 else []
 
 
+def _select_recovery_hook(listed: dict, setup: dict, workspace: Path, *, trusted: bool = False) -> dict:
+    try:
+        groups = listed["data"]
+        if (not isinstance(groups, list) or len(groups) != 1 or any(not isinstance(group, dict)
+                or group.get("cwd") != str(workspace)
+                or not isinstance(group.get("hooks"), list)
+                or not isinstance(group.get("errors"), list) or group["errors"]
+                or not isinstance(group.get("warnings"), list)
+                or any(not isinstance(warning, str) for warning in group["warnings"]) for group in groups)):
+            raise ValueError("invalid listing")
+        hooks = [hook for group in groups for hook in group["hooks"]]
+        if len(hooks) != 1:
+            raise ValueError("missing, ambiguous or extra declaration")
+        hook = hooks[0]
+        if not isinstance(hook, dict):
+            raise ValueError("invalid hook metadata")
+        expected = {"source": "project", "sourcePath": str(workspace / setup["declaration_path"]),
+                    "handlerType": "command", "command": setup["command"], "eventName": setup["native_event"],
+                    "matcher": setup["matcher"], "timeoutSec": 10, "additionalContextLimit": 131072}
+        if (any(type(hook.get(key)) is not type(value) or hook[key] != value for key, value in expected.items())
+                or hook.get("isManaged") is not False or hook.get("async", False) is not False
+                or type(hook.get("displayOrder")) is not int
+                or any(hook.get(key) is not None and not isinstance(hook[key], str)
+                       for key in ("environmentId", "pluginId", "statusMessage"))
+                or hook.get("environmentId") is not None or hook.get("pluginId") is not None
+                or any(not isinstance(hook.get(key), str) or not hook[key] for key in ("key", "currentHash", "trustStatus"))
+                or hook.get("trustStatus") not in ("trusted", "untrusted")
+                or not isinstance(hook.get("enabled"), bool)
+                or (trusted and (hook["trustStatus"] != "trusted" or hook["enabled"] is not True))):
+            raise ValueError("unexpected native recovery declaration metadata")
+        return {**expected, **{key: hook[key] for key in ("key", "currentHash", "enabled", "trustStatus")}}
+    except (KeyError, TypeError, ValueError) as exc:
+        raise EvalKitError("Native production recovery Hook discovery/trust failed") from exc
+
+
+def _verify_recovery_bytes(trial: Path, prepared: dict) -> None:
+    """Recheck protected inputs before model work even after the thread marker exists."""
+    controller = trial.parent.parent / "controller"
+    workspace = trial / "workspace"
+    info = prepared["recovery_adapter"]
+    setup = info["setup"]
+    python = Path(setup["python"]["path"]) if setup is not None else None
+    prompt, client_config = trial / "prompt.txt", trial / "client-home/config.toml"
+    if (workspace.resolve() != workspace or not workspace.is_dir()
+            or not prepare._ordinary_file(prompt) or not prepare._ordinary_file(client_config)
+            or python is not None and (not python.is_file() or sha256_file(python) != setup["python"]["sha256"])
+            or prepare._fixture_files(workspace) != prepared["fixture_files"]
+            or prepare._unexpected_discovery_files(workspace, workspace / prepared["skill_path"], workspace / info["path"])
+            or sha256_file(prompt) != prepared["prompt_sha256"]
+            or sha256_file(client_config) != prepared["runtime"]["client_config_sha256"]):
+        raise EvalKitError("Protected recovery runtime inputs changed before model work")
+    for directory, manifest_path in ((workspace / prepared["skill_path"], controller / f"{prepared['condition']}.snapshot-manifest.json"),
+                                     (workspace / info["path"], controller / f"{prepared['condition']}.adapter-manifest.json")):
+        if directory.resolve() != directory or not snapshot.verify_tree(directory, read_json(manifest_path))["ok"]:
+            raise EvalKitError("Protected installed recovery components changed before model work")
+
+
+def _verify_recovery_permissions(started: dict, effective: dict, base: dict, workspace: Path) -> None:
+    """Reject reported contradictions; the native isolation canary still proves enforcement."""
+    def without_null_metadata(value, names):
+        if not isinstance(value, dict):
+            raise ValueError("invalid permission mapping")
+        return {key: item for key, item in value.items() if item is not None or key not in names}
+
+    def profile_settings(value):
+        # Native read-back materializes optional metadata and uses deny for TOML none.
+        value = without_null_metadata(value, {"description", "extends", "workspace_roots", "credentials"})
+        filesystem = without_null_metadata(value["filesystem"], {"glob_scan_max_depth"})
+        if any(not isinstance(key, str) or item not in ("read", "write", "none", "deny")
+               for key, item in filesystem.items()):
+            raise ValueError("invalid filesystem permission")
+        value["filesystem"] = {key: "deny" if item == "none" else item for key, item in filesystem.items()}
+        value["network"] = without_null_metadata(value["network"], {
+            "proxy_url", "enable_socks5", "transparent_tcp", "socks_url", "enable_socks5_udp",
+            "allow_upstream_proxy", "dangerously_allow_non_loopback_proxy", "dangerously_allow_all_unix_sockets",
+            "mode", "domains", "unix_sockets", "allow_local_binding", "mitm"})
+        if type(value["network"]["enabled"]) is not bool:
+            raise ValueError("invalid network permission")
+        return value
+
+    try:
+        profile = base["default_permissions"]
+        permissions = base["permissions"][profile]
+        active = started["activePermissionProfile"]
+        config = effective["config"]
+        reported_permissions = config["permissions"]
+        if (not isinstance(reported_permissions, dict) or reported_permissions.keys() != base["permissions"].keys()
+                or any(profile_settings(reported_permissions[key]) != profile_settings(value)
+                       for key, value in base["permissions"].items())):
+            raise ValueError("reported permissions differ")
+        if (started.get("model") != base["model"] or started.get("approvalPolicy") != base["approval_policy"]
+                or started.get("cwd") != str(workspace) or not isinstance(active, dict)
+                or active.get("id") != profile or active.get("extends") != permissions.get("extends")
+                or not isinstance(config, dict)
+                or any(config.get(key) != base[key] for key in
+                       ("model", "model_reasoning_effort", "approval_policy", "default_permissions"))):
+            raise ValueError("reported profile/configuration differs")
+        # Legacy metadata cannot express the complete named-profile denials, but may contradict them.
+        sandbox = started["sandbox"]
+        if not isinstance(sandbox, dict) or sandbox.get("type") != "workspaceWrite":
+            raise ValueError("unsupported or expanded reported sandbox")
+        if sandbox.get("networkAccess") is not permissions["network"]["enabled"]:
+            raise ValueError("reported network differs")
+        roots = sandbox.get("writableRoots")
+        if not isinstance(roots, list):
+            raise ValueError("invalid writable roots")
+        for root in roots:
+            if not isinstance(root, str) or not Path(root).is_absolute():
+                raise ValueError("invalid writable root")
+            path = Path(root).resolve()
+            rules = [(len(Path(key).parts), access) for key, access in permissions["filesystem"].items()
+                     if Path(key).is_absolute() and path.is_relative_to(Path(key).resolve())]
+            if not rules or max(rules)[1] != "write":
+                raise ValueError("expanded reported writable root")
+    except (KeyError, TypeError, ValueError) as exc:
+        raise EvalKitError("Recovery startup differs from the attested model/permissions") from exc
+
+
 def run_trial(trial: Path, *, authorization: dict[str, Any], credentials_source: Path | None = None,
               transport_factory: Callable[..., cas.Transport] | None = None, fsync: bool = True, poll_s: float = 0.5,
               stop_event: threading.Event | None = None, shutdown_grace_s: float = 30.0, request_timeout_s: float = 120.0,
-              install_signal_handlers: bool = False) -> dict[str, Any]:
+              install_signal_handlers: bool = False,
+              experiment_sequence: Callable[[cas.AppServerSession, dict, dict], dict] | None = None,
+              native_activity: NativeActivity | None = None) -> dict[str, Any]:
     """Run the persistent collector for one prepared trial until stopped. Returns the run record."""
     # Keep symlinks visible to verify_prepared while anchoring paths before the client changes cwd.
     trial = Path(os.path.abspath(trial))
+    stop_event = stop_event or threading.Event()
+    if experiment_sequence is not None:
+        check_stop(stop_event)
     prepared = read_json(trial / "prepared.json")
+    if experiment_sequence is not None and prepared.get("scenario") != "codex-semantic-fault":
+        raise EvalKitError("Experimental sequence is restricted to the synthetic compaction scenario")
+    if native_activity is not None and experiment_sequence is None:
+        raise EvalKitError("Native inactivity is restricted to the synthetic experimental sequence")
     cas.require_live(authorization, prepared=prepared)
     if any((trial / name).exists() for name in CAPTURE_FILES):
         raise EvalKitError("this trial already has captured evidence; a new prepared trial is required")
@@ -320,6 +454,8 @@ def run_trial(trial: Path, *, authorization: dict[str, Any], credentials_source:
     attestation = _check_attestation(exp_dir, prepared["condition"], authorization.get("isolation_attestation"),
                                       rt.get("client_config_sha256"))
     report = prepare.verify_prepared(exp_dir, launch=prepared["condition"], launch_trial=trial)
+    if experiment_sequence is not None:
+        check_stop(stop_event)
     if not report["ok"]:
         raise EvalKitError("prepared bundle failed verification: " + "; ".join(report["problems"][:5]))
     if transport_factory is None:
@@ -328,14 +464,23 @@ def run_trial(trial: Path, *, authorization: dict[str, Any], credentials_source:
         if client is None or not client.is_file() or sha256_file(client) != attestation["client_sha256"]:
             raise EvalKitError("the executable does not match the client checked by the isolation canary")
         # The hash may be of a launcher whose bytes do not change between releases: bind the reported version too.
-        if attestation["client_version"] not in _reported_client_version(client, exp_dir / "controller"):
+        def preserve_version(result):
+            write_json(exp_dir / "controller" / f"{prepared['condition']}.client-version-helper.json",
+                       {**result, "stdout": result["stdout"].decode("utf-8", "replace"),
+                        "stderr": result["stderr"].decode("utf-8", "replace")}, exclusive=True, private=True)
+        if attestation["client_version"] not in _reported_client_version(client, exp_dir / "controller",
+                check_forward=(lambda: check_stop(stop_event)) if experiment_sequence is not None else None,
+                preserve=preserve_version if experiment_sequence is not None else None):
             raise EvalKitError("the client reports a version other than the one checked by the isolation canary")
 
         def transport_factory(**kw):
+            extra = {"CODEX_ROLLOUT_TRACE_ROOT": str(trial / "native-traces")} if experiment_sequence is not None else None
             return cas.StdioTransport(cas.app_server_command(str(client)), cwd=kw["workspace"],
-                                      env=cas.client_environment(kw["home"], kw["workspace"]), stderr_path=trial / "stderr.txt")
+                                      env=cas.client_environment(kw["home"], kw["workspace"], extra=extra), stderr_path=trial / "stderr.txt")
 
     p = paths(trial)
+    if experiment_sequence is not None:
+        check_stop(stop_event)
     if p["dir"].exists() or p["dir"].is_symlink():
         allowed = {"decisions.jsonl", "decisions.jsonl.lock"}
         if p["dir"].is_symlink() or not p["dir"].is_dir() or any(
@@ -369,7 +514,6 @@ def run_trial(trial: Path, *, authorization: dict[str, Any], credentials_source:
         shutil.copyfile(exp_dir / "controller/model-catalog.json", home / "model-catalog.json")
         if sha256_file(home / "model-catalog.json") != rt["model_catalog_sha256"]:
             raise EvalKitError("Frozen client catalog copy verification failed")
-    stop_event = stop_event or threading.Event()
     old_handlers = {}
     if install_signal_handlers:
         for sig in (signal.SIGTERM, signal.SIGINT):
@@ -383,21 +527,65 @@ def run_trial(trial: Path, *, authorization: dict[str, Any], credentials_source:
     session = transport = None
     creds_placed = False
     error: BaseException | None = None
+    failure_evidence: BaseException | None = None
     try:
         def startup_stop() -> bool:  # a stop request during startup is honored before the next protocol step
             if stop_event.is_set():
+                if native_activity is not None:
+                    check_stop(stop_event)
                 record["status"] = "stopped_by_signal_before_initial_turn"
                 return True
+            if session is not None and native_activity is not None:
+                session.check_forward()
             return False
         if credentials_source is not None:
+            if experiment_sequence is not None:
+                check_stop(stop_event)
             creds_placed = True  # set first: a copy that fails midway is still removed in `finally`
             cas.copy_credentials(credentials_source, home, existing_capture_paths=[trial / n for n in CAPTURE_FILES])
+        if experiment_sequence is not None:
+            check_stop(stop_event)
         transport = transport_factory(trial=trial, workspace=workspace, home=home)
-        session = cas.AppServerSession(transport, trial, fsync=fsync, request_timeout_s=request_timeout_s, keep_inbox=False)
+        session = cas.AppServerSession(transport, trial, fsync=fsync, request_timeout_s=request_timeout_s,
+                                       keep_inbox=experiment_sequence is not None,
+                                       native_activity=native_activity, stop_event=stop_event if native_activity is not None else None)
         ex = prepared["requested_profiles"]["executor"]
+        def start_thread():
+            adapter = prepared.get("recovery_adapter")
+            if not adapter or adapter.get("active") is False:
+                if adapter:
+                    _verify_recovery_bytes(trial, prepared)
+                started = session.thread_start(cwd=workspace, model=ex["model"],
+                                                experimental_raw_events=experiment_sequence is not None)
+                if adapter:
+                    import tomllib
+                    base = tomllib.loads((home / "config.toml").read_text(encoding="utf-8"))
+                    _verify_recovery_permissions(started, read_json(trial / "effective-config.json"), base, workspace)
+                    _verify_recovery_bytes(trial, prepared)
+                return started
+            _verify_recovery_bytes(trial, prepared)
+            listed = session.request("hooks/list", {"cwds": [str(workspace)]})
+            selected = _select_recovery_hook(listed, prepared["recovery_adapter"]["setup"], workspace)
+            overlay = {selected["key"]: {"enabled": True, "trusted_hash": selected["currentHash"]}}
+            started = session.thread_start(cwd=workspace, model=ex["model"], recovery_hooks=overlay,
+                                           experimental_raw_events=experiment_sequence is not None)
+            import tomllib
+            base = tomllib.loads((home / "config.toml").read_text(encoding="utf-8"))
+            _verify_recovery_permissions(started, read_json(trial / "effective-config.json"), base, workspace)
+            trusted = session.request("hooks/list", {"threadId": session.thread_id})
+            verified = _select_recovery_hook(trusted, prepared["recovery_adapter"]["setup"], workspace, trusted=True)
+            if verified != {**selected, "enabled": True, "trustStatus": "trusted"}:
+                raise EvalKitError("Native recovery Hook identity changed while applying trust")
+            _verify_recovery_bytes(trial, prepared)
+            write_json(trial / "recovery-trust.json", {"listed": listed, "selected": selected, "overlay": overlay,
+                       "trusted": trusted, "verified": verified, "thread_id": session.thread_id,
+                       "client_config_sha256": expected_cfg, "permission_profile": started["activePermissionProfile"],
+                       "protected_bytes_verified": True}, exclusive=True, private=True)
+            record["recovery_trust"] = {"path": "recovery-trust.json", "sha256": sha256_file(trial / "recovery-trust.json")}
+            return started
         steps = (lambda: session.initialize(),
                  lambda: write_json(trial / "effective-config.json", session.config_read(workspace), exclusive=True, private=True),
-                 lambda: session.thread_start(cwd=workspace, model=ex["model"]),
+                 start_thread,
                  lambda: session.turn_start((trial / "prompt.txt").read_text(encoding="utf-8"), model=ex["model"],
                                             effort=ex["effort"], initial=True))
         for step in steps:
@@ -405,9 +593,13 @@ def run_trial(trial: Path, *, authorization: dict[str, Any], credentials_source:
                 break
             step()
         else:
-            status.update(state="running", thread_started=True)
-            _write_status(p, {**status, "live": session.live_state()})
-            record["status"] = "running"
+            if native_activity is None or not startup_stop():
+                status.update(state="running", thread_started=True)
+                _write_status(p, {**status, "live": session.live_state()})
+                record["status"] = "running"
+        if record["status"] == "running" and experiment_sequence is not None:
+            record["experiment"] = experiment_sequence(session, prepared, record)
+            record["status"] = "experiment_completed"
         last_live = None
         while record["status"] == "running":
             if stop_event.is_set():
@@ -436,11 +628,32 @@ def run_trial(trial: Path, *, authorization: dict[str, Any], credentials_source:
                 _write_status(p, {**status, "live": live})
                 last_live = live
             stop_event.wait(poll_s)
+    except InactivityFailure as exc:
+        failure_evidence = exc
+        record["status"] = "inactivity_failure"
+        record["controlled_stop_decision"] = decisions.append(p["decisions"], kind="intervention", source="controller",
+            text="End this arm for native inactivity; no semantic or technical cause inferred, no agent safe stop claimed.",
+            provenance={"origin": authorization["authorized_by"]})["seq"]
+        try:
+            record["experiment"] = experiment_sequence.partial_result(session)
+        except Exception as exc:
+            error = exc
+            record["status"] = "collector_error"
+            record["error"] = f"{type(exc).__name__}: {str(exc)[:300]}"
+    except CallerStopped as exc:
+        failure_evidence = exc
+        record["status"] = "cancelled"
+        record["controlled_stop_decision"] = decisions.append(p["decisions"], kind="intervention", source="controller",
+            text="End owned work for pair-wide caller cancellation; no further arm or retry.",
+            provenance={"origin": authorization["authorized_by"]})["seq"]
     except BaseException as exc:  # recorded truthfully, re-raised after cleanup
-        error = exc
+        error = failure_evidence = exc
         record["status"] = "collector_error"
         record["error"] = f"{type(exc).__name__}: {str(exc)[:300]}"
     finally:
+        for key in ("capture_readiness", "capture_cleanup_errors", "capture_cleanup"):
+            if getattr(failure_evidence, key, None) is not None:
+                record[key] = getattr(failure_evidence, key)
         try:  # serialize this transition with submit's status check and publication
             with file_lock(p["control_lock"]):
                 _write_status(p, {**status, "state": "stopping", "status": record["status"]})
@@ -478,19 +691,34 @@ def run_trial(trial: Path, *, authorization: dict[str, Any], credentials_source:
             record["native_sessions_error"] = f"{type(exc).__name__}: {str(exc)[:200]}"
         record["credential_residue"] = evidence.credential_residue(trial)
         record["finished_utc"] = utc_now()
+        if native_activity is not None:
+            record["native_activity"] = native_activity.state()
         for sig, h in old_handlers.items():
             signal.signal(sig, h)
         shutdown = record.get("shutdown") or {}
         term = shutdown.get("termination") or {}
         issues = [key for key in ("stopping_status_error", "shutdown_error", "leftover_command_error",
                                   "credential_removal_error", "native_sessions_error") if key in record]
+        if record.get("capture_cleanup_errors"):
+            issues.append("capture_cleanup_errors")
+        if shutdown.get("capture_cleanup_errors"):
+            issues.append("shutdown_capture_cleanup_errors")
         if session is not None:
-            if (term.get("method"), term.get("exit_code")) not in (("stdin_eof", 0), ("transport_close", None)):
+            if experiment_sequence is not None:
+                issues.extend(cas.shutdown_native_issues(record))
+            controlled = record.get("controlled_stop_decision") is not None or bool(
+                (record.get("experiment") or {}).get("controlled_stop_decision"))
+            clean = (term.get("method"), term.get("exit_code")) in (("stdin_eof", 0), ("transport_close", None))
+            intentional = controlled and (term.get("method"), term.get("exit_code")) in (
+                ("terminated", -signal.SIGTERM), ("killed", -signal.SIGKILL))
+            if not clean and not intentional:
                 issues.append("client_did_not_exit_cleanly")
             if shutdown.get("capture_drain_complete") is not True:
                 issues.append("capture_drain_incomplete")
             if shutdown.get("transport_close_error"):
                 issues.append("transport_close_error")
+            if isinstance(transport, cas.StdioTransport) and term.get("children_exit_verified") is not True:
+                issues.append("child_exit_unverified")
         if record["credential_residue"]:
             issues.append("credential_residue")
         record["shutdown_issues"] = issues

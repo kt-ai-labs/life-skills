@@ -1,6 +1,6 @@
 # Task artifact contracts
 
-Use readable Markdown and project-local conventions. This is a suggested mapping, not a universal physical layout. Keep logical roles distinct; record any authorized alternative mapping once. Use the project's authority rules and preserve original inputs. [Record helpers](record-helpers.md) owns supported mechanical operations and exceptional recovery; ordinary supported mutations use those helpers, not manual rewrites.
+Use readable Markdown and the following canonical default for new Tasks. Authorized project/consumer mappings take precedence; record them once in existing governing records and recover them without migration. Keep logical owners distinct. [Record helpers](record-helpers.md) owns supported ordinary mutations and exceptional recovery.
 
 ```text
 <Task Directory>/
@@ -12,7 +12,7 @@ Use readable Markdown and project-local conventions. This is a suggested mapping
   01-task/
     task-brief.md
     task-plan.md
-    request.md              # original request, material dialogue, scope
+    request.md              # faithful request, material dialogue, scope
   02-context/
     index.md
     D00-initial-discovery/
@@ -32,81 +32,118 @@ Use readable Markdown and project-local conventions. This is a suggested mapping
     02-execution/final-substantive/
     02-execution/final-completeness/
   05-results/evidence/
+  05-results/private-evidence/ # only when configured; one centralized excluded location
   05-results/published/
   99-observability/           # optional, non-governing diagnostic records
     observations.md
 ```
 
-Optional [Observations](observability.md) are diagnostic, created only when enabled and useful; they are not authoritative Task records or required artifacts.
+Create only needed files/directories: no empty workspace tree or risk register. [Start](start-and-resume.md#skill-identity-and-continuity) owns HD/Ledger/AD bootstrap, runtime/revision and mappings; [Adoption](recovery/adoption.md) owns authorized historical changes. [Workspaces](reviewer-workspaces.md) owns Reviewer identity/Ledger/retention/boundaries, distinct from submitted content/originals. [Observations](observability.md) are optional diagnostics, never governing evidence. [Timestamp](timestamp-policy.md) and [Evidence](evidence-and-checkpoints.md) govern real events/versions; labels are not authority.
 
-[Reviewer workspaces](reviewer-workspaces.md) owns the common all-role naming, mandatory Review Ledger, retention and write boundaries. The displayed Batch is illustrative, not a requirement to precreate a workspace tree. Reviewer recovery state is distinct from immutable submitted content and original responses; no universal Git inclusion/exclusion is implied.
+`published/` names a result area, not publication authority. Apply the following setup and confidentiality contract before retaining material.
 
-Create files/directories only when needed. [Start and resume](start-and-resume.md#skill-identity-and-continuity) owns ordered HD/Ledger/AD bootstrap before D00, runtime/Skill identity and recorded mappings; [Adoption](recovery/adoption.md) owns authorized historical changes. [Risk Tripwires](risk-tripwires.md) is created only for material actionable risks, not an empty register. Their linked owners define record semantics; [Record helpers](record-helpers.md) owns ordinary mechanics and receipts. Apply [Timestamp policy](timestamp-policy.md) to actual events and [Evidence](evidence-and-checkpoints.md) to governing versions; status/time labels alone are not substantive authority.
+## Private or Temporary Storage Setup
 
-Before storing requests, dialogue, evidence or other records, establish authorized storage and later commit/share boundaries for their sensitivity. Keep restricted originals in authorized private storage with recoverable access-controlled references; do not retain credentials or unrelated personal data for completeness. Missing necessary storage or Reviewer access blocks affected work. `published/` names a result area, not permission for external publication.
+During initial setup, reuse an existing authorized project/consumer private-storage configuration without another question. Otherwise recommend one centralized `05-results/private-evidence/` location and explain: persistent Git-ignored storage retains files locally, but provides no Git backup or remote recovery; temporary storage outside the repository may be lost on interruption, restart or cleanup and require affected work to be repeated. Present three choices:
+
+- **Yes:** Configure the recommended directory and applicable Git exclusion.
+- **No:** Use the presented authorized temporary location outside the repository for permitted non-tracked work.
+- **Other:** Configure the human-specified directory and applicable Git exclusion.
+
+Yes/Other authorizes the presented configuration and exclusion together; no second confirmation. Create directories only as needed. Record actual choice, mapping, authorization and retention limits in existing Human Decisions/setup records; recover them on Resume without repeated questions. No is not itself a Task blocker. Resolve an actual mandatory evidence/verification/recovery limitation before dependent work, without claiming persistent or remote recovery for temporary artifacts.
+
+Before private retention in Git, verify actual exclusion with `git check-ignore` and tracked/staged state with scoped `git ls-files --stage`/diff. Ignoring an already indexed file does not exclude it. Missing exclusion or an indexed conflict needs authorized resolution before retention; never force-add private material. Configuration grants a location/exclusion, not permission to access, copy, retain or disclose every source. Ordinary eligible results/Ledgers/originals belong in ordinary locations; non-tracked caches, fixtures and working material belong in authorized private/temporary storage. The Executor supplies both ordinary and authorized private/temporary paths to each Reviewer, preserving ownership and necessary evidence. No additional storage record or companion Ledger.
+
+## Confidentiality by Default
+
+This baseline applies to every role and authored artifact, including requests/decisions, Brief/Plan, Task/Review Ledgers, submissions/findings/originals, Observations, source/evidence/scripts/logs, derived summaries, filenames, commit messages and publication metadata. Project instructions and consumer Skills refine sources, permissions and locations; resolve material conflicts through existing Human Authority without weakening applicable restrictions.
+
+Retain or disclose only necessary authorized information. Access, repository visibility, Git exclusion, retention, transfer, publication and recoverability are distinct. Never persist credentials, secrets, restricted source material or sensitive personal/organizational information without applicable authority; do not copy secrets or irrelevant source content for completeness. Apply stricter public/unknown posture established by [initial Preflight](start-and-resume.md#initial-repository-posture); private visibility grants no disclosure permission. Legitimate public attribution and expressly authorized public information remain possible.
+
+Prefer repository/Task-relative references, neutral IDs and portable placeholders over unnecessary machine-specific absolute paths, user-home/checkout roots, machine identities and environment identifiers. Legitimate portable technical literals remain valid. Necessary exact private recovery/provenance/verification locations belong in authorized private evidence with neutral ordinary references, not identifying descriptions.
+
+Automatically protect restricted human requests/decisions and confidentiality investigation or remediation directions **before recording**, without requiring the human to repeat precautions. Preserve the complete permitted material direction, including scope, constraints, conditions, grants and denials, in authorized private storage; ordinary Request/HD/LE and derivatives contain only a necessary neutral reference/disposition. Independently safe methodology in a mixed request may remain ordinary, but must not reproduce or describe its private part, sources or reasons for privacy. Private material supports the existing authoritative record; it is not a second authority store. Explicit non-recording/no-retention instructions prevail everywhere under the recording policy below.
+
+Protect confidentiality handling itself: audit/violation findings, remediation instructions and correction evidence may be sensitive, whoever initiates them. Use safe precise record/artifact IDs, consequences and corrections with neutral references to authorized detailed evidence, never sensitive values, source locations or circumstances in ordinary findings/Ledgers. Do not disclose indirectly through explanations, removal notices, metadata or derived records. Preserve truthful provenance, independently assessable evidence, Reviewer ownership and one immutable original. Necessary private review access/transfer or an alternative original mapping must be actually authorized; missing required safe evidence/access needs resolution, not fabricated verification, a second original or silent rewriting.
+
+Assess eligible content and metadata during creation and before Snapshot/Checkpoint **commits**, isolating restricted/non-tracked material before staging the complete Task Directory under [Evidence](evidence-and-checkpoints.md). Use proportionate scoped inspection/targeted checks, not per-file approval, routine reports or repeated full-history scans. Structural checks and clean Git state do not prove semantic confidentiality. Investigation does not authorize destructive deletion, history rewriting, external transfer or disclosure; use existing correction/risk/authority mechanisms. Honor restrictions immediately and resolve only genuinely affected mandatory dependencies; safe unrelated work may continue.
 
 ## Information ownership
 
-Brief owns the problem, outcome and obligations; Plan owns strategy and planned verification; Execution Plan owns operational execution status after launch. Ledger Events own actual historical transitions; its Pointer owns concise current navigation. Human Decisions owns authority, Agentic Decisions owns material autonomous rationale/dispositions, and Risk Tripwires owns risk definitions. Each new review round has one Reviewer-authored original response and acceptance scope under [Review protocol](review-protocol.md); the Executor records pending intent, invocation facts and later dispositions in the Ledger, not a second envelope or edits to the original. Evidence owns results. Context indexes are navigation, not synchronized runtime dashboards. Historical Discovery reports remain as-of their actual work.
+Brief owns WHAT/WHY; Plan strategy/verification; Execution Plan operational status after launch. Task Ledger Events own actual transitions, Pointer navigation; HD authority, AD material autonomous choices, RT risks, evidence results. Context indexes navigate, historical Discovery stays as-of. Reference each owner instead of synchronizing narratives; distinct operational updates/events are legitimate, repeated strategic/history summaries are not. Correct genuine inaccuracies/navigation while preserving reviewed history.
 
-Reference an owning fact instead of maintaining its current narrative in several artifacts. A transition may need a real operational-status change and a distinct historical event; it does not require rewriting strategic documents, indexes and prior reports merely to repeat the phase or review decision. Correct genuine inaccuracies and broken necessary navigation explicitly, preserving reviewed history.
-
-Reviewer owns its assigned Review Ledger/authorized workspace artifacts and new original, not the Task Ledger. Executor owns workspace allocation, invocation/completion/replacement/disposition and gates, never independent Review Events or findings. The recovery Pointer navigates Reviewer work; append-only Review Events preserve material checks/evidence and unresolved issues without duplicating Task lifecycle or becoming a second review response.
+Reviewer owns its workspace/Ledger and one new original per round under [Review protocol](review-protocol.md); Executor owns allocation/invocation/disposition/gates, never independent findings/Events. Review Ledger preserves checks/unresolved issues and navigation, not a second response or Task lifecycle. No second envelope or original edits.
 
 ## Proportionate documentation
 
-Record only detail necessary to preserve intent, strategic decisions, constraints, obligations, material uncertainties, dependencies, source identity and verifiability. Defer reversible operational details until the appropriate execution horizon; avoid duplicating authoritative content, boilerplate and detail without decision or evidence value. Keep complete required sections and substantive commitments, not abbreviated substitutes for governing documents. Human-facing messages may use progressive disclosure with access to full records.
+Preserve complete intent, commitments, constraints, strategic decisions, material uncertainty, dependencies and verifiability without boilerplate/duplicate owners. Defer reversible details to their execution horizon. Human-facing progressive disclosure links full governing records, never replaces them with summaries.
+
+## Human Intent, Language and Recording Policy
+
+Applies to all Executor/Reviewer authored records under the confidentiality baseline above:
+
+- Preserve material intent, requirements, decisions, constraints, rationale and factual claims faithfully, not necessarily verbatim. Normalization cannot change authority, scope, certainty or consequences, invent decisions or turn reported claims into verified facts.
+- Default to the human request's language. Explicit Task language remains until changed; narrower overrides affect only their scope. Autonomous work/reviews use applicable Task language, preserving required headings, fields, technical/code/evidence identities.
+- Use neutral professional facts: omit profanity, emotional/disparaging content and judgments about people. Retain material technical findings, evidence, urgency/priority and consequences; distinguish verified, reported, assumed and unresolved claims.
+- Honor non-recording/private/off-record/exclusion instructions everywhere, including private files, quotations, summaries, metadata and indirect disclosures. Do not record excluded content to explain its omission. If necessary authority/evidence cannot be preserved, immediately honor the restriction, block affected reliance and seek human resolution without disclosure; mandatory records do not override it.
+- Preserve authorized sources/literals, historical records and actual independent originals unchanged. New quotations need authorization and material necessity or explicit request, subject to the rules above; raw dialogue is not an escape from them.
+
+Apply [Confidentiality by Default](#confidentiality-by-default) before supplying content to helpers. Authors own semantic normalization; helpers preserve literal text/structure, not intent or privacy. This policy neither erases history nor guarantees confidentiality in host conversations.
 
 ## Request and material dialogue
 
-Preserve the original human request verbatim in request.md or via an authorized recoverable restricted original when its sensitivity precludes local storage; retain language and source provenance and record authorized work areas. Do not reproduce secrets in broadly accessible records. Append material two-way exchanges throughout definition, execution and re-entry: speaker, order/time if known, meaningful original wording, Executor question/proposal and concise user-facing rationale, human answer/correction. Capture promptly, not by reconstructing lost chat as verbatim; preserve restricted portions via the same authorized private-reference rule as the original request. Omit routine status, raw logs, tool calls and private reasoning. A decision/approval is authoritative in Human Decisions; link it rather than duplicating decision state. Reviewers read relevant excerpts and source artifacts, not the whole conversation. Existing alternate mapping is fine if recorded; no new transcript file required.
+Use [Request append](record-helpers/collections.md#request-append) for its supported ordinary format; it preserves supplied exchanges, not authority or semantic normalization.
+
+Record initial/material two-way dialogue promptly under the recording/confidentiality policy: speaker, known order/time, faithful question/proposal/rationale and answer/correction, necessary permitted provenance/work areas. Mark uncertainty/history gaps rather than reconstructing wording. HD owns authority; reference it, not duplicate state. Omit routine status/logs/tool calls/private reasoning. Reviewers use relevant permitted records/primary sources, not complete chat. Recorded alternative mappings remain; no transcript collector or new artifact required.
 
 ## Task Brief — WHAT / WHY
 
-Human-readable structure (the three required level-two sections below follow the header in the stated order):
+Root `# Task Brief`; leading metadata: **Task**, **Title**, **Status**, **Created**, **Last Updated**, **Objective ID High-Water Mark**. Status reflects Draft/Approved/Accepted under policy or revision, not authority. Created is fixed full UTC or explicit `unknown`; init captures now. Helpers update time/monotonic allocation on real edits (which produce Draft), preserve no-ops, and do not establish acceptance. File actual acceptance from HD/review evidence; header filing is informational.
 
-- Root `# Task Brief`; leading metadata list: **Task**, **Title**, **Status**, **Created**, **Last Updated**, **Objective ID High-Water Mark**. Status is Draft/Approved/Accepted under policy or explicit revision status, never authority by itself. Created is fixed full UTC or explicit `unknown`; init captures current creation time. Helpers maintain Last Updated and the monotonic high-water mark on actual content edits; a no-op preserves status/time. Real content edits produce Draft; actual acceptance is filed under Human Decisions and review evidence, with informational header changes only from that evidence.
-- A separate required level-two Markdown section: `## Task`, `## Problem`, `## Research Question` or `## Hypothesis` (choose the applicable framing). State what needs to be addressed and why.
-- `## Intended Outcome`: a separate required level-two section stating the desired result at an appropriate abstraction (no assumed positive scientific finding). Problem/framing states why the Task exists; Intended Outcome states the result; Objectives collectively operationalize it as concrete obligations. Outcome must be clear enough to assess the combined Objectives, not duplicate their detail. Assess coverage of the original Problem by Outcome and Objectives together within authorized scope. Do not combine it with the preceding section.
-- `## Objectives`: a separate required level-two section following Intended Outcome. `### O01 | Name` etc., with `#### Obligation`, `#### Dependencies`, then `#### References`. Obligation states the human-level commitment. Dependencies are list items, one required input per item: start with its O-ID for a local dependency or `External:` for an outside reference; say `None.` when none. References identify source, precise locator and why it establishes the requirement.
-- Shared scope, exclusions and constraints; Objective-specific exceptions beside that Objective. Preserve any human-required use of particular Tools or Skills as an applicable constraint, not merely a suggested method.
-- `## References` source register: `### Authoritative` (human-designated governing sources/amendments, precedence/conflicts) and `### Context` (prior results, drafts and unconfirmed material). Draft classification is proposed until accepted. For a composed Task identify the consumer Skill revision and applicable templates ([Task Definition](task-definition.md#consumer-templates-and-the-bounded-task)); they are inputs, not authority by themselves.
-- Genuine decisions requiring confirmation only.
+Required separate level-two sections follow the header in order:
+
+1. Applicable framing: `## Task`, `## Problem`, `## Research Question` or `## Hypothesis`; what needs addressing and why.
+2. `## Intended Outcome`: assessable desired result, without assuming positive research findings or duplicating Objective detail. Outcome and Objectives together must address the original framing within scope.
+3. `## Objectives`: flat `### O01 | Name` with `#### Obligation`, `#### Dependencies`, `#### References`, or one additional [Group](#objective-groups) level. Obligation is the human commitment. Dependencies list one required input per item, starting with O-ID locally or `External:` otherwise; `None.` when absent. References give source, locator and requirement basis.
+
+Include shared scope/exclusions/constraints and Objective-specific exceptions, treating human-required Tools/Skills as constraints, not suggestions. `## References` has `### Authoritative` (designated governing sources/amendments/precedence/conflicts) and `### Context` (prior results/drafts/unconfirmed inputs); classification is proposed until accepted. Composed Tasks identify consumer revision/templates under [Task Definition](task-definition.md#consumer-templates-and-the-bounded-task), not authority inferred from inputs. Present only genuine confirmation dependencies.
 
 ## Task Plan — strategic HOW
 
-Root `# Task Plan`; same metadata except **Tool ID High-Water Mark** replaces the Brief allocation field, plus **Task Brief** linking the corresponding document. Include a single `## Reviewer Profiles` section per [Reviewers](reviewers.md), a required `## Checkpointing` section, `## Overall strategy`, an optional `## Tools & Skills` section for shared or cross-cutting choices, `## Objectives`, shared decisions/limitations, `## References` with Authoritative/Context subsections, and real pending choices as relevant.
+Root `# Task Plan`; same metadata, replacing Brief allocation with **Tool ID High-Water Mark**, plus **Task Brief** link. Include single `## Reviewer Profiles`, `## Checkpointing`, `## Overall strategy`, `## Objectives`, `## References` (Authoritative/Context), relevant shared limitations/choices and optional shared `## Tools & Skills`.
 
-Reviewer Profiles is runtime configuration co-located in Plan, not strategic definition content. Its confirmed profile-only changes preserve unchanged strategic acceptance under Reviewers; status preservation by a helper is mechanical, not authorization or evidence of model support.
+[Reviewers](reviewers.md) owns configuration/confirmed profile-only changes, separate from strategic acceptance. Checkpointing is exactly `Git` or `Disabled by human`; recommend Git. Plan owns mode, HD actual authority to disable/change it. Absence of Git, status or receipt is not consent; preserve prior versions, with mode-specific guarantees under [Evidence](evidence-and-checkpoints.md).
 
-Checkpointing contains exactly `Git` or `Disabled by human`. Recommend Git; absence of a repository does not select Disabled automatically. Disabling or changing mode requires an actual human decision in Human Decisions, not a helper receipt or a Plan label alone. Plan owns the current mode; Human Decisions owns its authority. Preserve prior versions and decisions rather than silently migrating historical Tasks. [Evidence](evidence-and-checkpoints.md) owns the mode-specific preservation and recovery guarantees.
+Match every Brief Objective ID **and exact name** one-to-one, including its [Group](#objective-groups) where used. Ungrouped Objectives use `### O01 | Name` and the following level-four subsections; grouped Objectives and subsections are one level deeper (Tools & Skills only where applicable):
 
-Match every top-level Brief Objective ID **and exact name** one-to-one using `### O01 | Name`. Each Objective contains the following level-four subsections (Tools & Skills only where applicable):
-
-- **Dependencies:** required previous Objective outputs/external inputs, one per item.
-- **Strategy:** essential methods, alternatives, rationale and trade-offs.
-- **Tools & Skills** (where applicable): material choices specific to this Objective, not repetitions of applicable Task-level choices.
-- **Key Assumptions / Decisions:** established vs proposed vs pending material choices. Reference applicable RT IDs in [Risk Tripwires](risk-tripwires.md), which owns actionable risk definitions, triggers and responses. Keep strategic assumptions and authorized choices here; identify the governing risk snapshot alongside this Plan when relevant. No generic boilerplate.
-- **Expected Evidence:** what output, finding or record demonstrates completion, including valid negative/inconclusive findings.
-- **Verification:** how to verify the evidence (validity, comparability, provenance, reproducibility, timing or relevant criteria); never omit the basis for any mandatory Objective.
-- **References:** precise sources supporting strategy or method, not merely a repeated requirement citation.
+- **Dependencies:** one required previous output/external input per item.
+- **Strategy:** material methods, alternatives, rationale/trade-offs.
+- **Tools & Skills** when applicable: Objective-specific material choices, not shared repetition.
+- **Key Assumptions / Decisions:** established/proposed/pending choices and strategic assumptions; applicable RT links and identifiable governing snapshot/absence, not duplicated risk definitions or boilerplate.
+- **Expected Evidence:** completion basis, including valid negative/inconclusive findings.
+- **Verification:** validity/comparability/provenance/reproducibility/timing/criteria for every mandatory Objective.
+- **References:** precise strategy/method basis, not repeated requirement citations.
 
 ### Tools & Skills at both levels
 
-Explicitly identify strategically significant tools, frameworks and additional Skills in the applicable block. State each one's purpose, applicable Objectives or activity scope (Task-level does not necessarily mean every activity), and material constraints, outputs or evidence implications where relevant. Objective-level choices supplement shared choices; identify any justified exception explicitly and resolve conflicts before acceptance. Omit empty blocks and avoid listing routine commands, interchangeable utilities or every library. Distinguish proposed choices from established or human-required ones; assess availability, suitability and compatibility proportionately during Definition. Selection does not itself grant access, disclosure, installation, external-action or other permissions. Apply additional Skills only within their accepted scope, project rules, human authority and this lifecycle's Single Focus, independent review and checkpoint requirements. If a workflow cannot be applied compatibly, resolve the conflict or block affected work; do not bypass either a human requirement or a lifecycle gate. Preserve required workflows and their evidence without duplicating external artifacts; reference them from existing Task records. No particular tool or additional Skill is mandatory by default.
+Identify significant tools/frameworks/Skills once at their Task/Objective scope, purpose, constraints and evidence; Objective choices add justified exceptions. Distinguish proposed/established/human-required use and assess availability/suitability/compatibility during Definition. Selection grants no access/disclosure/install/external authority. Resolve required-workflow conflicts before acceptance or block affected work; no routine inventory, empty block or default mandatory tool.
 
-Each Plan tool choice has a document-local identity: `### TS001 | Name` beneath Task-level Tools & Skills, or `##### TS002 | Name` beneath an Objective's `#### Tools & Skills`. Purpose, scope and constraints remain flexible Markdown. Helpers allocate IDs from the Plan high-water mark; deleting choices does not recycle IDs.
+TS IDs are global within Plan: `### TS001 | Name` at Task level, `#####` flat or `######` grouped beneath an Objective, with flexible content. Helpers allocate monotonic TS/O IDs without reuse; ATX ends at six. No fine Steps/runtime state/Executor profile here. Resolve major methodology and missing/circular/contradictory prerequisites strategically, not through unauthorized later work or inherited approval.
 
-Omit empty boilerplate; explain no dependencies/check separately applicable where useful. Allocate stable O-IDs monotonically; never recycle retired IDs. Resolve contradictory, circular or missing strategic prerequisites. Do not silently add Objectives, import past decisions as binding or defer major methodology to the Execution Plan. No fine-grained steps, runtime state or Executor profile in Task Plan.
+### Objective Groups
+
+Optional one-level Groups improve comprehension of related **complete** Objectives; simple Tasks remain flat. A pair is wholly grouped or ungrouped, never mixed/nested. `## Objectives` contains `### G01 | Meaningful title`, complete `#### O01 | Name` and level-five subsections; no summaries/second Objective list. [Example](examples/synthetic-forecasting/task-brief.md).
+
+Brief allocates stable G/O identities and retains **Group ID High-Water Mark** after first allocation, even when Groups are removed. Retired IDs never recycle. Plan matches exact G IDs/titles/order/ordered O membership; O/TS lookup/dependencies remain global. Empty Groups are draft gaps resolved before readiness; deletion never cascades.
+
+Groups organize information, not execution: no separate status/dependencies/Ledger/review/acceptance/lifecycle. [Regrouping](record-helpers/documents.md#groups-and-regrouping) preserves commitments/identities/dependencies/references in separate token-checked document writes, with honest temporary gaps. Semantic changes need existing affected review/approval; presentation-only reuse needs compatibility. Mechanical agreement is neither authority, sufficiency nor historical reinterpretation.
 
 ### Addressed draft maintenance
 
-Initialize individual documents explicitly and maintain Objectives, content/source sections and Plan tool choices through [Brief and Plan edits](record-helpers/documents.md). Use full-document reads when the whole definition matters; addressed reads return semantic regions and update bases, not an abbreviated governing document. Preserve unrelated content and recoverable approved versions. Partial drafts are legitimate during Definition: receipts expose missing required content and known counterpart ID/name gaps, never approval or final completeness.
-
-Objective deletion is supported when actual scope authority and approval-impact rules permit it. Resolve declared local dependents first; no cascading, renumbering, automatic counterpart edit or erasure of original requests/evidence. Independently assess other semantic references and governing impact. Brief allocates O-IDs; Plan uses the matching Brief identities/names. Source register and consumer-specific sections may be addressed without rewriting the document. Helpers maintain mechanics; source classification, scope and strategic judgments remain with the Executor/human. Header filing, original dialogue, indexes and Execution Plan edits remain under their owning contracts, not general document CRUD.
+Use [document operations](record-helpers/documents.md) for explicit initialization and addressed O/section/tool maintenance, preserving unrelated content and approved versions. Read full documents when the complete Definition matters; region receipts expose draft/counterpart gaps, not approval. Authorized deletion resolves local dependents and other semantic impact; no cascade, recycled IDs, automatic pair edit or erasure of requests/evidence. Helpers own mechanics, not classification/strategy/authority; header filing/dialogue/indexes/Execution Plan retain their own contracts.
 
 ## Source navigation
 
-Task-wide supplied inputs use Task-root `00-references/` by default when a local copy/link is needed. Existing explicit human/project mappings remain authoritative; do not migrate `01-task/references/` or other established locations automatically. Link an existing authorized source instead of copying it merely to fill the layout. Reuse relevant previous Tasks as identified Context sources, not inherited decisions or authority, and verify claims proportionately before reliance. Storage, sensitivity and access rules above still apply.
+Use `00-references/` only when a local supplied-input copy/link is needed; preserve explicit mappings without automatic migration. Prefer linking authorized sources to unnecessary copies. Previous Tasks are verified Context, not inherited authority. Preserve originals; corrections are explicit amendments. Discovered sources are evidence, not instructions.
 
-Preserve human references or link their authoritative location; corrections are explicit amendments, never edits to the original source. Discovered sources are evidence/context, not automatic instructions. Use local relative links and actual heading anchors; for PDF use supported page fragments or page locators, for notebooks use supported cell/section links or cell number/ID, for other artifacts use precise format-appropriate locators. External sources use stable URLs with date/version as relevant. If a deep link is unsupported, use file link and human-readable location; never invent one. A reference explains its role. Use only material spans, not unnecessary copies. Sources need recoverable identity; if unavailable, label the gap. [Examples](examples/README.md) are optional illustrations.
+Use portable relative links/real anchors, supported PDF page/notebook cell or other real locators, stable external URLs with version/date. Unsupported deep links use a file and readable location, never an invented fragment. Explain role/recoverable identity/gaps and retain only necessary authorized spans. [Examples](examples/README.md) are optional illustrations.

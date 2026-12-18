@@ -1,0 +1,33 @@
+{
+  "snapshot": "e1576d1cc1a241c4ee147e422af688237773ea31",
+  "scope": "Model-free current-source synthetic workers/helpers only; process-status access restored; no native/model/Git execution",
+  "blocked_input_error": {
+    "scope": "Actual owned input worker SIGSTOP, synthetic transport/clock; no native/model execution",
+    "persisted_native_error": "Native error or failed/interrupted terminal",
+    "error_cancelled_capture": false,
+    "input_exception": [
+      {
+        "type": "InactivityFailure",
+        "message": "1800 seconds of continuous meaningful-native inactivity"
+      }
+    ],
+    "native_sends": 0,
+    "worker_direct_exit": -15,
+    "worker_exit_verified": true,
+    "capture_drain_complete": false,
+    "native_error_before_shutdown": "Native error or failed/interrupted terminal"
+  },
+  "selected_tests": {
+    "classes": [
+      "tests.test_native_inactivity.CaptureBoundaryTests",
+      "tests.test_native_inactivity.OwnedHelperTests"
+    ],
+    "ran": 10,
+    "failures": 0,
+    "errors": 0,
+    "skips": [],
+    "passed": true,
+    "output_sha256": "e98431a4cf7665f3ca18f8b179dfe2aa674782cbf747322048a15493727556dd",
+    "output": "private-evidence/reviewer-workspaces/batch-B07/execution-workers02/worker-tests.txt"
+  }
+}

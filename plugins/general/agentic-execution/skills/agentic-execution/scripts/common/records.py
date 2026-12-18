@@ -35,6 +35,67 @@ POINTER_FIELDS = {
     "review": ({"Assignment", "Round", "Submitted Versions", "Focus", "Next"}, {"Blocker"}),
 }
 
+RELATIONSHIPS = ("Supersedes", "Revokes", "Refines", "Conflicts With")
+
+
+def relationships(items):
+    """Validate only explicit earlier-HD links; scope and consent are not inferred."""
+    seen, links = set(), []
+    for identity, item in items.items():
+        used = set()
+        for name, value in item.fields.items():
+            normalized = re.sub(r"[^a-z]", "", name.lower())
+            canonical = {re.sub(r"[^a-z]", "", key.lower()): key for key in RELATIONSHIPS}
+            if name not in RELATIONSHIPS:
+                if normalized in canonical or normalized.startswith(("supersed", "revok", "refin", "conflict")):
+                    raise RecordError("unsupported HD relationship field: " + name, "invalid_relationship")
+                continue
+            targets = re.split(r"[\s,]+", value.strip())
+            if (not targets or any(not re.fullmatch(r"HD[0-9]{3,}", target) for target in targets)
+                    or len(targets) != len(set(targets)) or used.intersection(targets)
+                    or not set(targets) <= seen):
+                raise RecordError("HD relationships need distinct existing earlier targets: " + identity,
+                                  "invalid_relationship")
+            used.update(targets)
+            links.extend({"id": identity, "relationship": name, "target": target} for target in targets)
+        seen.add(identity)
+    return links
+
+
+def recorded_effective(items):
+    links = relationships(items)
+    replacements, exclusions = {}, {}
+    for link in links:
+        if link["relationship"] in ("Supersedes", "Revokes"):
+            exclusions.setdefault(link["target"], []).append(link)
+        if link["relationship"] == "Supersedes":
+            replacements.setdefault(link["target"], []).append(link["id"])
+    # Earlier-only edges make this reverse pass acyclic, without recursive depth limits.
+    tips = {}
+    for identity in reversed(items):
+        tips[identity] = set().union(*(tips[i] for i in replacements[identity])) if identity in replacements else (
+            set() if identity in exclusions else {identity})
+    warnings, retain = [], set()
+    for identity, successors in replacements.items():
+        if len(tips[identity]) > 1:
+            warnings.append({"kind": "competing_replacements", "id": identity,
+                             "alternatives": sorted(tips[identity])})
+            retain.add(identity)
+    for link in links:
+        if link["relationship"] == "Conflicts With":
+            left, right = tips[link["id"]], tips[link["target"]]
+            if left and right and (left != right or len(left) != 1):
+                warnings.append({"kind": "declared_conflict", **link})
+                retain.update((link["id"], link["target"]))
+    excluded = [{"id": i, "witnesses": exclusions[i]} for i in items if i in exclusions and i not in retain]
+    excluded_ids = {item["id"] for item in excluded}
+    return {"ids": [i for i in items if i not in excluded_ids], "excluded": excluded,
+            "relationships": links, "warnings": warnings,
+            "undeclared_relationship_ids": [i for i, item in items.items()
+                                            if not set(RELATIONSHIPS).intersection(item.fields)],
+            "authority": "not_evaluated", "applicability": "not_evaluated",
+            "atomicity_conditions_and_scope": "not_evaluated"}
+
 
 def spec(kind):
     return review.SPEC if kind == "review" else SPECS[kind]
@@ -115,6 +176,8 @@ def parse(data, kind):
                 raise RecordError("empty semantic section: " + name, "invalid_structure")
         records[identity] = Record(identity, title, h, fields)
         last = number
+    if kind == "human":
+        relationships(records)
     return doc, records, f"{prefix}{last + 1:03d}"
 
 
@@ -215,18 +278,38 @@ def add(task_dir, kind, title, semantic, fields, override=None, create=False):
             "verification": {"read_back_matched": True, "history_bytes_preserved": True}}
 
 
-def read(task_dir, kind, identities=(), last=None, listing=False, all_records=False, override=None, only_pointer=False):
+def read(task_dir, kind, identities=(), last=None, listing=False, all_records=False, override=None, only_pointer=False,
+         contains=None, limit=None, effective=False):
+    if effective and (kind != "human" or identities or last is not None or all_records or only_pointer
+                      or contains is not None or limit is not None):
+        raise RecordError("--recorded-effective is an HD-only selector; only --list may be combined")
     if kind == "review":
         task_dir = review.directory(task_dir)
     path = target(task_dir, kind, override)
     snapshot = storage.load(path)
     doc, records, _ = parse(snapshot.data, kind)
+    if effective:
+        projection = recorded_effective(records)
+        payload = [result_record(doc, records[i]) for i in projection.pop("ids")]
+        if listing:
+            for item in payload:
+                del item["markdown"]
+        return {"status": "read", "operation": "read", "artifact": locator(path, task_dir, kind),
+                "source_version": storage.digest(snapshot.data), "selection": "recorded-effective",
+                "coverage": {"total_records": len(records), "selected_records": len(payload),
+                             "parsed_prefix": list(records), "full_collection": not projection["excluded"] and not listing,
+                             **projection}, "records": payload}
+    if contains is not None:
+        if not isinstance(contains, str) or not contains or identities or last is not None or all_records or only_pointer:
+            raise RecordError("--contains needs a nonempty literal and cannot combine with IDs/last/all/pointer")
+    if limit is not None and (contains is None or not isinstance(limit, int) or isinstance(limit, bool) or limit <= 0):
+        raise RecordError("positive --limit requires --contains")
     if only_pointer:
         h = doc.section("Current Recovery Pointer", 2)
         return {**binding(doc, kind), "status": "read", "operation": "read", "artifact": locator(path, task_dir, kind),
                 "selection": "pointer", "markdown": doc.record(h)}
-    if sum((bool(identities), last is not None, listing, all_records)) != 1:
-        raise RecordError("choose IDs, --last, --list or --all")
+    if contains is None and sum((bool(identities), last is not None, listing, all_records)) != 1:
+        raise RecordError("choose IDs, --last, --list, --all or --contains")
     if last is not None and last <= 0:
         raise RecordError("--last must be positive")
     if len(identities) != len(set(identities)) or set(identities) - records.keys():
@@ -236,13 +319,20 @@ def read(task_dir, kind, identities=(), last=None, listing=False, all_records=Fa
         selected = [i for i in selected if i in identities]
     elif last is not None:
         selected = selected[-last:]
+    if contains is not None:
+        selected = [i for i in selected if contains in doc.record(records[i].heading)]
+    matched = len(selected)
+    if limit is not None:
+        selected = selected[:limit]
     payload = [result_record(doc, records[i], kind == "risk") for i in selected]
     if listing:
         for item in payload:
             del item["markdown"]
     return {**binding(doc, kind), "status": "read", "operation": "read", "artifact": locator(path, task_dir, kind),
-            "selection": {"ids": list(identities), "last": last, "list": listing, "all": all_records},
+            "selection": {"ids": list(identities), "last": last, "list": listing, "all": all_records,
+                          **({"contains": contains, "limit": limit} if contains is not None else {})},
             "coverage": {"total_records": len(records), "selected_records": len(selected),
+                         **({"matched_records": matched, "omitted_matches": matched - len(selected)} if contains is not None else {}),
                          "full_collection": len(selected) == len(records) and not listing}, "records": payload}
 
 

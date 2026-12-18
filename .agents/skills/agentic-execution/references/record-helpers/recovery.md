@@ -1,0 +1,9 @@
+# Exceptional helper recovery
+
+Read when an operation fails uncertainly, a receipt is lost, history is unsupported or exceptional repair/adoption is authorized; ordinary successful operations use the [shared contract](../record-helpers.md) and their operation page only.
+
+An uncertain write or lost success receipt may already have changed the target. Inspect actual content and reconcile recorded intent before further mutation; never automatically retry. Preserve failure evidence and available prior versions under the explicit [Checkpointing mode](../evidence-and-checkpoints.md#checkpointing-mode), without a surrogate history duty in Disabled. Missing evidence necessary to reconcile a safe write still blocks that mutation. Candidate IDs in uncertain errors are unverified. Reconcile helper-created temporary remnants safely; they are not authority. Original-response failure also requires actual authorship/completion reconciliation under [Review protocol](../review-protocol.md).
+
+Unsupported histories and unavailable safe host capabilities are exceptional recovery, not an equivalent ordinary manual route. Preserve the pinned historical contract and original IDs/mappings; do not reformat or seed missing history to satisfy new helpers. Explicitly authorized repair may use evidence-preserving version-aware native edits after establishing the actual historical maximum and unchanged guarantees; otherwise block affected work. [Adoption](../recovery/adoption.md) owns governing-version changes, relocation and legacy Ledger reconciliation. Historical helper interfaces belong to their pinned governing revision; they are not shipped in the current package.
+
+Optional Observation failure can simply be skipped. Reconcile only if choosing to resume capture; it creates no governing recovery prerequisite, review or Task obligation.

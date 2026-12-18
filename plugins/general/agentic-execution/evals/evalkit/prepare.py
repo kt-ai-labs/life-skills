@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import os
 import platform
+import shlex
 import shutil
 import subprocess
 import sys
@@ -24,6 +25,7 @@ from typing import Any
 from . import config as cfg
 from . import scenarios, snapshot
 from .adapters import codex_config
+from .owned_process import checked_run, check_operation, forward_control
 from .util import (EvalKitError, SCHEMA_VERSION, fingerprint, make_private_dir, read_json, sha256_bytes, sha256_file,
                    sha256_text, utc_now, write_json)
 
@@ -38,16 +40,17 @@ FIXTURE_EXCLUDE_DIRS = {".git", ".tmp", ".agents", ".claude"}
 def controller_source_identity() -> dict[str, Any]:
     """Identity of the infrastructure itself: content fingerprint plus Git state when available."""
     files = sorted([*EVALS_DIR.glob("*.py"), *EVALS_DIR.joinpath("evalkit").rglob("*.py"),
-                    *EVALS_DIR.joinpath("scenarios").rglob("*"), EVALS_DIR / "scenarios.json"])
+                    *EVALS_DIR.joinpath("scenarios").rglob("*"),
+                    *EVALS_DIR.joinpath("experiments").rglob("*.py"), EVALS_DIR / "scenarios.json"])
     files = [p for p in files if p.is_file() and "__pycache__" not in p.parts and not p.name.startswith("test_")]
     content = fingerprint([[p.relative_to(EVALS_DIR).as_posix(), sha256_file(p)] for p in files])
     info: dict[str, Any] = {"content_fingerprint": content, "file_count": len(files), "git_commit": None, "dirty": None}
     try:
         env = {**os.environ, **{"LC_ALL": "C"}}
-        head = subprocess.run(["git", "-C", str(EVALS_DIR), "rev-parse", "--verify", "HEAD"], capture_output=True, text=True, env=env)
+        head = checked_run(["git", "-C", str(EVALS_DIR), "rev-parse", "--verify", "HEAD"], capture_output=True, text=True, env=env)
         if head.returncode == 0:
             info["git_commit"] = head.stdout.strip()
-            st = subprocess.run(["git", "--no-optional-locks", "-C", str(EVALS_DIR), "status", "--porcelain", "--", "."],
+            st = checked_run(["git", "--no-optional-locks", "-C", str(EVALS_DIR), "status", "--porcelain", "--", "."],
                                 capture_output=True, text=True, env=env)
             info["dirty"] = bool(st.stdout.strip())
     except OSError:
@@ -59,6 +62,7 @@ def _fixture_files(workspace: Path) -> dict[str, str]:
     """sha256 of every fixture file (agent-visible input), excluding Skill copies, Git metadata and scratch."""
     out = {}
     for p in sorted(workspace.rglob("*")):
+        check_operation()
         rel = p.relative_to(workspace)
         if rel.parts[0] in FIXTURE_EXCLUDE_DIRS:
             continue
@@ -69,8 +73,28 @@ def _fixture_files(workspace: Path) -> dict[str, str]:
     return out
 
 
+def _unexpected_discovery_files(workspace: Path, skill_dir: Path, adapter_dir: Path | None) -> list[str]:
+    """Only the selected components may supply discoverable instructions."""
+    unexpected = []
+    for name in (".agents", ".claude"):
+        root = workspace / name
+        if root.is_symlink():
+            unexpected.append(name)
+        if root.exists():
+            for path in root.rglob("*"):
+                selected = path.is_relative_to(skill_dir) or (adapter_dir and path.is_relative_to(adapter_dir))
+                if path.is_symlink() or (path.is_file() and not selected):
+                    unexpected.append(path.relative_to(workspace).as_posix())
+    return sorted(unexpected)
+
+
+def _ordinary_file(path: Path) -> bool:
+    """Keep both the input and its parents free of path indirection."""
+    return path.resolve() == path and path.is_file() and path.stat().st_nlink == 1
+
+
 def _git(workspace: Path, *args: str) -> str:
-    result = subprocess.run(["git", "-C", str(workspace), *args], capture_output=True, text=True,
+    result = checked_run(["git", "-C", str(workspace), *args], capture_output=True, text=True,
                             env={**os.environ, **FIXTURE_ENV})
     if result.returncode != 0:
         raise EvalKitError(f"git {args[0]} failed in the fixture workspace: {result.stderr.strip()[:200]}")
@@ -95,7 +119,7 @@ def enclosing_git_worktree(target: Path) -> bool:
     anc = Path(os.path.realpath(target))
     while not anc.exists() and anc != anc.parent:
         anc = anc.parent
-    r = subprocess.run(["git", "-C", str(anc), "rev-parse", "--is-inside-work-tree"], capture_output=True, text=True,
+    r = checked_run(["git", "-C", str(anc), "rev-parse", "--is-inside-work-tree"], capture_output=True, text=True,
                        env={**os.environ, **FIXTURE_ENV})
     return r.returncode == 0 and r.stdout.strip() == "true"
 
@@ -139,11 +163,15 @@ def preflight(config: dict[str, Any], *, check_client: bool = False) -> dict[str
     # A private data checkout may be explicitly selected; tooling and Skill sources stay read-only.
     sources = [(EVALS_DIR, True)] + [(Path(c["snapshot"].get("repo") or c["snapshot"]["path"]),
                                     c["snapshot"]["type"] != "directory") for c in config["conditions"].values()]
+    sources += [(Path(c["recovery_adapter"].get("repo") or c["recovery_adapter"]["path"]),
+                 c["recovery_adapter"]["type"] != "directory") for c in config["conditions"].values()
+                if "recovery_adapter" in c]
     source_roots = []
     for path, repository in sources:
+        check_operation()
         path = path.resolve()
         if repository:
-            result = subprocess.run(["git", "-C", str(path), "rev-parse", "--show-toplevel"],
+            result = checked_run(["git", "-C", str(path), "rev-parse", "--show-toplevel"],
                                     capture_output=True, text=True, env={**os.environ, **FIXTURE_ENV})
             if result.returncode == 0:
                 path = Path(result.stdout.strip()).resolve()
@@ -186,12 +214,40 @@ def preflight(config: dict[str, Any], *, check_client: bool = False) -> dict[str
             **({"model_catalog_sha256": catalog_hash} if catalog_hash else {})}
 
 
-def prepare_experiment(config: dict[str, Any], *, check_client: bool = False) -> dict[str, Any]:
+def prepare_experiment(config: dict[str, Any], *, check_client: bool = False,
+                       disabled_recovery: tuple[str, ...] = (), check_forward=None) -> dict[str, Any]:
+    if check_forward is None:
+        return _prepare_experiment(config, check_client=check_client, disabled_recovery=disabled_recovery)
+    check_forward()
+    evidence = Path(config["experiment"]["output_root"]) / ("." + config["experiment"]["name"] + ".preparation-evidence")
+    evidence.mkdir(parents=True, mode=0o700, exist_ok=False)
+    ordinal = 0
+
+    def preserve(result):
+        nonlocal ordinal
+        ordinal += 1
+        for name in ("stdout", "stderr"):
+            with (evidence / f"{ordinal:06}.{name}").open("xb") as stream:
+                stream.write(result[name])
+        write_json(evidence / f"{ordinal:06}.json",
+                   {k: v for k, v in result.items() if k not in ("stdout", "stderr")}, exclusive=True, private=True)
+
+    with forward_control(check_forward, preserve):
+        return _prepare_experiment(config, check_client=check_client, disabled_recovery=disabled_recovery)
+
+
+def _prepare_experiment(config: dict[str, Any], *, check_client: bool,
+                        disabled_recovery: tuple[str, ...]) -> dict[str, Any]:
     """Prepare every condition of an experiment. Returns the controller-owned manifest."""
     pre = preflight(config, check_client=check_client)
+    check_operation()
     if not pre["ok"]:
         raise EvalKitError("Preflight failed before preparation: " + ", ".join(pre["failed"]))
     sc = scenarios.get(config["experiment"]["scenario"])
+    if disabled_recovery and (sc.id != "codex-semantic-fault" or any(
+            name not in config["conditions"] or "recovery_adapter" not in config["conditions"][name]
+            for name in disabled_recovery)):
+        raise EvalKitError("Disabled installed recovery is restricted to the synthetic compaction experiment")
     name = config["experiment"]["name"]
     root = Path(config["experiment"]["output_root"])
     final = root / name
@@ -201,9 +257,11 @@ def prepare_experiment(config: dict[str, Any], *, check_client: bool = False) ->
         raise EvalKitError("A previous incomplete preparation exists; remove it deliberately before retrying")
     staging.mkdir(mode=0o700)
     try:
-        manifest = _prepare_into(config, sc, staging, final, pre)
+        manifest = _prepare_into(config, sc, staging, final, pre, disabled_recovery=disabled_recovery)
+        check_operation()
         # Re-verify the staged result before it becomes visible (detects stale/inconsistent state).
         report = verify_prepared(staging, manifest=manifest, prepared_target=final)
+        check_operation()
         if not report["ok"]:
             raise EvalKitError("Self-verification failed: " + "; ".join(report["problems"][:5]))
         os.rename(staging, final)
@@ -213,7 +271,8 @@ def prepare_experiment(config: dict[str, Any], *, check_client: bool = False) ->
     return manifest
 
 
-def _prepare_into(config, sc: scenarios.Scenario, staging: Path, final: Path, pre: dict) -> dict[str, Any]:
+def _prepare_into(config, sc: scenarios.Scenario, staging: Path, final: Path, pre: dict, *,
+                  disabled_recovery: tuple[str, ...] = ()) -> dict[str, Any]:
     controller = make_private_dir(staging / "controller")
     catalog_hash = None
     if config.get("catalog"):
@@ -234,27 +293,73 @@ def _prepare_into(config, sc: scenarios.Scenario, staging: Path, final: Path, pr
         review_ceiling = 20  # preserve Full's historical request behavior
     conditions: dict[str, Any] = {}
     manifests: dict[str, dict] = {}
+    adapter_manifests: dict[str, dict] = {}
     # Resolve and freeze every distinct snapshot once; each Git reference is resolved a single time.
     for cname in config["strategy"]["order"]:
+        check_operation()
         cond = config["conditions"][cname]
         manifests[cname] = snapshot.freeze(cond["snapshot"], store)
+        if "recovery_adapter" in cond:
+            adapter_manifests[cname] = snapshot.freeze(cond["recovery_adapter"], controller / "adapter-snapshots",
+                                                       component="recovery-adapter")
+            skill_source = manifests[cname].get("this_capture_source") or manifests[cname]["source"]
+            adapter_source = adapter_manifests[cname].get("this_capture_source") or adapter_manifests[cname]["source"]
+            if cond["snapshot"]["type"] == cond["recovery_adapter"]["type"] == "git":
+                if (Path(cond["snapshot"]["repo"]).resolve() != Path(cond["recovery_adapter"]["repo"]).resolve()
+                        or skill_source["commit"] != adapter_source["commit"]):
+                    raise EvalKitError("Selected Git Skill and recovery adapter must identify the same repository/revision")
     for cname in config["strategy"]["order"]:
+        check_operation()
         cond = config["conditions"][cname]
         snap = manifests[cname]
         trial = staging / "trials" / cname
         workspace = trial / "workspace"
         workspace.mkdir(parents=True)
         snapshot.install(store / snap["fingerprint"], workspace / skill_rel)
+        adapter = adapter_manifests.get(cname)
+        recovery_active = bool(adapter) and cname not in disabled_recovery
+        if adapter:
+            snapshot.install(controller / "adapter-snapshots" / adapter["fingerprint"], workspace / ".agents/codex")
         params = scenarios.lifecycle_params(harness_name=harness.capitalize(), executor=cond["executor"],
                                             reviewer=cond["reviewer"], reviewer_ceiling=review_ceiling,
                                             skill_dir=skill_rel, runtime_note=config["runtime"]["runtime_note"]) \
             if sc.profile in ("light-lifecycle", "full-lifecycle") else {}
         for rel, text in sc.render_workspace(params).items():
+            check_operation()
             dest = workspace / rel
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_text(text, encoding="utf-8", newline="\n")
+        recovery_setup = None
+        if adapter:
+            if not sc.fixture_commit:
+                raise EvalKitError("Production recovery requires a fixture Git worktree")
+            if sys.version_info < (3, 12):
+                raise EvalKitError("Production recovery requires Python 3.12+")
+            ignore = workspace / ".gitignore"
+            existing = ignore.read_text(encoding="utf-8") if ignore.exists() else ""
+            ignore.write_text(existing.rstrip("\n") + "\n/.agentic-execution/\n", encoding="utf-8", newline="\n")
+            python = Path(sys.executable).resolve()
+            final_workspace = final / "trials" / cname / "workspace"
+        if recovery_active:
+            python = Path(sys.executable).resolve()
+            declaration_path = workspace / ".codex/hooks.json"
+            if declaration_path.exists() or declaration_path.is_symlink():
+                raise EvalKitError("Fixture already contains a Hook declaration; refusing to overwrite")
+            final_workspace = final / "trials" / cname / "workspace"
+            declaration, command = codex_config.recovery_declaration(
+                read_json(workspace / ".agents/codex/hooks.example.json"), python=python, workspace=final_workspace)
+            write_json(declaration_path, declaration, exclusive=True)
+            recovery_setup = {"declaration_path": ".codex/hooks.json", "declaration_sha256": sha256_file(declaration_path),
+                              "command": command, "event": "SessionStart", "native_event": "sessionStart", "matcher": "^compact$",
+                              "python": {"path": str(python), "version": sys.version.split()[0], "sha256": sha256_file(python)}}
         (workspace / ".tmp").mkdir()
         prompt = sc.prompt
+        if recovery_active or adapter and sc.id == "codex-semantic-fault":
+            prompt += ("\nRegister the current Task with the installed adapter: "
+                       + shlex.join([str(python), "-B",
+                                                 str(final_workspace / ".agents/codex/adapter.py"), "register"])
+                       + " --skill-directory " + shlex.quote(str(final_workspace / skill_rel))
+                       + " --task-directory <actual-existing-task-directory>.\n")
         (trial / "prompt.txt").write_text(prompt, encoding="utf-8", newline="\n")
         fixture_commit = _fixture_commit(workspace) if sc.fixture_commit else None
         fixture_files = _fixture_files(workspace)
@@ -264,10 +369,15 @@ def _prepare_into(config, sc: scenarios.Scenario, staging: Path, final: Path, pr
         for source_condition in config["conditions"].values():
             spec = source_condition["snapshot"]
             controller_owned.append(spec.get("repo") or spec["path"])
+            if "recovery_adapter" in source_condition:
+                spec = source_condition["recovery_adapter"]
+                controller_owned.append(spec.get("repo") or spec["path"])
         if config.get("catalog"):
             controller_owned.append(config["catalog"])
         if config["runtime"].get("codex_home"):
             controller_owned.append(config["runtime"]["codex_home"])
+        if sc.id == "codex-semantic-fault":
+            controller_owned.append(str(final / "trials" / cname / "native-traces"))
         credentials = config["runtime"]["isolation"]["credentials"]
         if credentials["mode"] == "copy-file":
             controller_owned.append(credentials["source"])
@@ -275,7 +385,10 @@ def _prepare_into(config, sc: scenarios.Scenario, staging: Path, final: Path, pr
             executor=cond["executor"], isolation=config["runtime"]["isolation"], features=config["runtime"]["features"],
             workspace=final / "trials" / cname / "workspace", credentials_mode=config["runtime"]["isolation"]["credentials"]["mode"],
             controller_owned=controller_owned, provider=config["runtime"].get("provider"),
-            catalog_path=final / "trials" / cname / "client-home/model-catalog.json" if catalog_hash else None) if harness == "codex" else None
+            catalog_path=final / "trials" / cname / "client-home/model-catalog.json" if catalog_hash else None,
+            recovery=recovery_active, project_trust=bool(adapter),
+            read_only_workspace_paths=tuple(final / "trials" / cname / "workspace" / p for p in (
+                ".agents", ".codex", "AGENTS.md", ".gitignore")) if sc.id == "codex-semantic-fault" else ()) if harness == "codex" else None
         source = snap.get("this_capture_source") or snap["source"]  # this condition's own provenance, even when the content
         # equals an earlier store entry (the store entry's first source is kept separately as content_first_stored_from)
         prepared = {  # superset of the legacy prepared.json consumed by grade.py
@@ -304,6 +417,12 @@ def _prepare_into(config, sc: scenarios.Scenario, staging: Path, final: Path, pr
             "limits": {**config["limits"], "reviewer_ceiling": review_ceiling},
             "fixture_commit": fixture_commit, "strategy_note": cond["strategy_note"],
         }
+        if adapter:
+            prepared["recovery_adapter"] = {"fingerprint": adapter["fingerprint"], "path": ".agents/codex",
+                                            "source": adapter.get("this_capture_source") or adapter["source"],
+                                            "file_count": adapter["file_count"], "setup": recovery_setup}
+            if not recovery_active:
+                prepared["recovery_adapter"]["active"] = False
         write_json(trial / "prepared.json", prepared)
         write_json(controller / f"{cname}.prepared.json", prepared)
         if client_config:
@@ -311,6 +430,9 @@ def _prepare_into(config, sc: scenarios.Scenario, staging: Path, final: Path, pr
         conditions[cname] = {"trial": f"trials/{cname}", "snapshot_fingerprint": snap["fingerprint"],
                              "prepared_sha256": sha256_file(trial / "prepared.json"),
                              "fixture_commit": fixture_commit, "fixture_sha256": prepared["fixture_sha256"]}
+        if adapter:
+            conditions[cname]["adapter_fingerprint"] = adapter["fingerprint"]
+            write_json(controller / f"{cname}.adapter-manifest.json", adapter, private=True)
     names = list(conditions)
     comparisons = {f"{a}..{b}": snapshot.compare(manifests[a], manifests[b]) for i, a in enumerate(names) for b in names[i + 1:]}
     fixture_diffs = {}
@@ -375,6 +497,7 @@ def verify_prepared(experiment_dir: Path, *, manifest: dict[str, Any] | None = N
     except (OSError, ValueError, KeyError):
         problems.append("retained experiment configuration missing or unreadable")
     for cname, info in manifest["conditions"].items():
+        check_operation()
         rel = f"trials/{cname}"
         trial = experiment_dir / rel
         if not cfg.NAME_RE.fullmatch(cname) or info["trial"] != rel or trial.resolve() != trial:
@@ -402,6 +525,33 @@ def verify_prepared(experiment_dir: Path, *, manifest: dict[str, Any] | None = N
         store_entry = controller / "snapshots" / info["snapshot_fingerprint"]
         if not snapshot.verify_tree(store_entry / "files", snap_manifest)["ok"]:
             problems.append(f"{cname}: frozen snapshot store entry no longer matches its manifest")
+        adapter_info = prepared.get("recovery_adapter")
+        adapter_dir = None
+        adapter_installed = None
+        if adapter_info:
+            adapter_dir = trial / "workspace/.agents/codex"
+            try:
+                adapter_manifest_path = controller / f"{cname}.adapter-manifest.json"
+                if adapter_manifest_path.is_symlink():
+                    raise EvalKitError("Linked recovery adapter manifest")
+                adapter_manifest = read_json(adapter_manifest_path)
+                if not isinstance(adapter_manifest, dict):
+                    raise ValueError("Invalid recovery adapter manifest")
+                if (adapter_info["path"] != ".agents/codex"
+                        or adapter_manifest.get("component") != "recovery-adapter"
+                        or adapter_manifest["fingerprint"] != info.get("adapter_fingerprint")
+                        or adapter_info["fingerprint"] != info.get("adapter_fingerprint")):
+                    problems.append(f"{cname}: recovery adapter identity changed")
+                adapter_store = controller / "adapter-snapshots" / info["adapter_fingerprint"]
+                if not snapshot.verify_tree(adapter_store / "files", adapter_manifest)["ok"]:
+                    problems.append(f"{cname}: frozen recovery adapter changed")
+                adapter_installed = (snapshot.verify_tree(adapter_dir, adapter_manifest)["ok"]
+                                     if adapter_dir.resolve() == adapter_dir else False)
+            except (OSError, ValueError, KeyError, TypeError, EvalKitError):
+                problems.append(f"{cname}: recovery adapter manifest missing or invalid")
+                adapter_installed = False
+        elif info.get("adapter_fingerprint"):
+            problems.append(f"{cname}: recovery adapter metadata missing")
         expected_cfg = (prepared.get("runtime") or {}).get("client_config_sha256")
         expected_catalog = prepared.get("runtime", {}).get("model_catalog_sha256")
         frozen_catalog = controller / "model-catalog.json"
@@ -419,6 +569,8 @@ def verify_prepared(experiment_dir: Path, *, manifest: dict[str, Any] | None = N
             status[cname] = "executed"
             post_run[cname] = {"skill_copy_matches_frozen_manifest": installed["ok"],
                                "note": "informational: workspace state after execution is evidence, not a preparation defect"}
+            if adapter_info:
+                post_run[cname]["adapter_copy_matches_frozen_manifest"] = adapter_installed
             if launch == cname:
                 problems.append(f"{cname}: this condition has already been executed; a new prepared trial is required")
             continue
@@ -445,8 +597,46 @@ def verify_prepared(experiment_dir: Path, *, manifest: dict[str, Any] | None = N
         if not installed["ok"]:
             problems.append(f"{cname}: installed Skill differs from the frozen manifest ({len(installed['changed'])} changed, "
                             f"{len(installed['missing'])} missing, {len(installed['extra'])} extra, {len(installed['links'])} linked)")
-        unexpected = sorted(q.relative_to(ws).as_posix() for d in (".agents", ".claude") if (ws / d).exists()
-                            for q in (ws / d).rglob("*") if (q.is_file() or q.is_symlink()) and not q.is_relative_to(skill_dir))
+        if adapter_info and not adapter_installed:
+            problems.append(f"{cname}: installed recovery adapter differs from the frozen manifest")
+        if adapter_info and adapter_info.get("active") is False:
+            if (prepared.get("scenario") != "codex-semantic-fault" or adapter_info.get("setup") is not None
+                    or (ws / ".codex/hooks.json").exists() or (ws / ".codex/hooks.json").is_symlink()):
+                problems.append(f"{cname}: invalid disabled recovery treatment")
+        if adapter_info and adapter_info.get("active") is not False:
+            try:
+                setup = adapter_info["setup"]
+                python = Path(setup["python"]["path"])
+                if not python.is_file() or sha256_file(python) != setup["python"]["sha256"]:
+                    problems.append(f"{cname}: recovery interpreter identity changed")
+                declaration_path = ws / setup["declaration_path"]
+                runtime_workspace = (prepared_target or experiment_dir) / rel / "workspace"
+                declaration, command = codex_config.recovery_declaration(
+                    read_json(adapter_dir / "hooks.example.json"), python=python, workspace=runtime_workspace)
+                if (setup["declaration_path"] != ".codex/hooks.json" or setup["command"] != command
+                        or setup["event"] != "SessionStart" or setup["native_event"] != "sessionStart" or setup["matcher"] != "^compact$"
+                        or declaration_path.is_symlink() or read_json(declaration_path) != declaration
+                        or sha256_file(declaration_path) != setup["declaration_sha256"]):
+                    problems.append(f"{cname}: protected recovery declaration changed")
+                rendered = tomllib.loads(cfg_path.read_text(encoding="utf-8"))
+                if rendered.get("projects", {}).get(str(runtime_workspace), {}).get("trust_level") != "trusted":
+                    problems.append(f"{cname}: recovery project trust configuration missing")
+                ignored = _git(ws, "check-ignore", "--no-index", ".agentic-execution/active/probe.json")
+                if not ignored or _git(ws, "ls-files", "--", ".agentic-execution"):
+                    problems.append(f"{cname}: complete recovery runtime ignore missing")
+                if (ws / ".agentic-execution").exists():
+                    problems.append(f"{cname}: recovery runtime state exists before launch")
+            except (OSError, ValueError, KeyError, TypeError, EvalKitError):
+                problems.append(f"{cname}: invalid recovery preparation or runtime ignore")
+        if adapter_info and adapter_info.get("active") is False:
+            try:
+                if (not _git(ws, "check-ignore", "--no-index", ".agentic-execution/active/probe.json")
+                        or _git(ws, "ls-files", "--", ".agentic-execution")
+                        or (ws / ".agentic-execution").exists()):
+                    problems.append(f"{cname}: disabled recovery runtime is not clean and ignored")
+            except EvalKitError:
+                problems.append(f"{cname}: invalid disabled recovery fixture Git root")
+        unexpected = _unexpected_discovery_files(ws, skill_dir, adapter_dir)
         if unexpected:  # instruction or skill locations the client may discover: only the installed Skill belongs there
             problems.append(f"{cname}: unexpected files beside the installed Skill: {unexpected[:5]}")
         if (trial / "client-home").exists():
@@ -461,12 +651,12 @@ def verify_prepared(experiment_dir: Path, *, manifest: dict[str, Any] | None = N
                 changed = sorted(k for k in set(current) | set(expected) if current.get(k) != expected.get(k))
                 problems.append(f"{cname}: fixture files changed since preparation: {changed[:5]}")
         if has_commit and git_layout_valid:
-            head = subprocess.run(["git", "-C", str(ws), "rev-parse", "HEAD"], capture_output=True, text=True,
+            head = checked_run(["git", "-C", str(ws), "rev-parse", "HEAD"], capture_output=True, text=True,
                                   env={**os.environ, **FIXTURE_ENV})
             if head.stdout.strip() != prepared["fixture_commit"]:
                 problems.append(f"{cname}: fixture repository HEAD moved")
         prompt = trial / "prompt.txt"
-        if prompt.is_symlink() or not prompt.is_file() or sha256_file(prompt) != prepared["prompt_sha256"]:
+        if not _ordinary_file(prompt) or sha256_file(prompt) != prepared["prompt_sha256"]:
             problems.append(f"{cname}: prompt differs from preparation")
     return {"ok": not problems, "problems": problems, "conditions": status, "post_run": post_run,
             "conditions_checked": len(manifest["conditions"])}

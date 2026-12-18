@@ -42,6 +42,9 @@ class SkillIntegrationTests(unittest.TestCase):
             self.assertEqual(coverage["missing_required_content"], [])
             self.assertEqual(coverage["missing_local_dependencies"], [])
             self.assertEqual(coverage["counterpart"]["gaps"], [])
+            self.assertEqual(coverage["dependency_cycles"], [])
+            self.assertEqual([(group["id"], group["objectives"]) for group in coverage["groups"]],
+                             [("G01", ["O01", "O02"]), ("G02", ["O03"])])
             self.assertEqual(coverage["authority"], "not_evaluated")
         self.assertEqual(records.read(self.root, "agentic", all_records=True)["coverage"]["total_records"], 2)
         self.assertEqual(records.read(self.root, "risk", all_records=True)["coverage"]["total_records"], 1)
@@ -181,9 +184,8 @@ class SkillIntegrationTests(unittest.TestCase):
                 result.add(slug + (f"-{count}" if count else ""))
             return result
 
-        development = [SKILL.parents[4] / "docs/agentic-execution/README.md",
-                       SKILL.parents[4] / "docs/agentic-execution/v0.4/architecture-scope.md",
-                       SKILL.parents[4] / "docs/agentic-execution/v0.4/recoverable-review.md",
+        development = [SKILL.parents[4] / "README.md",
+                       *sorted((SKILL.parents[4] / "docs/agentic-execution").rglob("*.md")),
                        SKILL.parents[1] / "evals/README.md", SKILL.parents[1] / "evals/REVIEW-RECOVERY.md"]
         # Distributed copies need only their self-contained operational links.
         for source in [SKILL / "SKILL.md", *sorted((SKILL / "references").rglob("*.md")),
@@ -197,6 +199,136 @@ class SkillIntegrationTests(unittest.TestCase):
                     self.assertTrue(target.exists(), destination)
                     if link.fragment and target.suffix == ".md":
                         self.assertIn(unquote(link.fragment), anchors(target.read_text()))
+
+    def test_compact_entrypoint_retains_routes_to_governing_owners(self):
+        """Static disclosure/size checks, not semantic or client verification."""
+        data = (SKILL / "SKILL.md").read_bytes()
+        self.assertLessEqual(len(data), 9000)
+        text = data.decode()
+        for owner in ("start-and-resume", "state-and-recovery", "task-definition",
+                      "discovery", "execution-planning", "execution", "human-approvals",
+                      "consumer-policies", "reviewers", "review-submission",
+                      "review-protocol", "reviewer-workspaces", "record-helpers",
+                      "task-artifacts", "task-ledger", "evidence-and-checkpoints",
+                      "timestamp-policy", "waiting-and-continuation", "final-acceptance"):
+            with self.subTest(owner=owner):
+                self.assertIn(f"references/{owner}.md", text)
+        self.assertIn("references/discovery.md#re-entry", text)
+        self.assertIn("references/reviewer-workspaces.md#recover-and-reuse", text)
+        self.assertIn("Final Human Acceptance", text)
+
+    def test_aggregate_operational_source_stays_within_pinned_baseline(self):
+        """Byte criterion only; no token, context-retention or efficiency claim."""
+        paths = [path for path in SKILL.rglob("*.md")
+                 if not path.relative_to(SKILL).as_posix().startswith("references/examples/")]
+        self.assertEqual(len(paths), 38)
+        self.assertLessEqual(sum(len(path.read_bytes()) for path in paths), 274269)
+
+    def test_repository_package_and_backlog_have_one_current_owner(self):
+        """Repository-only coherence; installed standalone copies need no product docs."""
+        root = SKILL.parents[4]
+        backlog = root / "docs/agentic-execution/product-backlog.md"
+        if not backlog.is_file():
+            self.skipTest("product documentation not part of a standalone installation")
+        text = backlog.read_text()
+        identities = {int(value) for value in re.findall(r"\bP(\d{2})\b", text)}
+        for first, last in re.findall(r"\bP(\d{2})-P(\d{2})\b", text):
+            identities.update(range(int(first), int(last) + 1))
+        self.assertEqual(set(range(38)) - identities, set(), "missing proposal identities")
+        self.assertIn("No original A10/A12 report is reconstructed", text)
+        self.assertIn("P16 Final Human Acceptance", text)
+        self.assertIn("P16 lightweight correction extension", text)
+        for version in ("0.3", "0.4", "0.5"):
+            index = (root / f"docs/agentic-execution/v{version}/proposal.md").read_text()
+            self.assertIn("../product-backlog.md", index)
+            self.assertNotIn("- Candidate checks", index)
+        version = "0.5.0"
+        for path in (SKILL.parents[1] / "plugin.json",
+                     SKILL.parents[1] / ".claude-plugin/plugin.json"):
+            package = json.loads(path.read_text())
+            self.assertEqual(package["name"], "agentic-execution")
+            self.assertEqual(package["version"], version)
+        for path in (root / ".agents/plugins/marketplace.json",
+                     root / ".claude-plugin/marketplace.json"):
+            registration = next(entry for entry in json.loads(path.read_text())["plugins"]
+                                if entry["name"] == "agentic-execution")
+            source = registration["source"]
+            self.assertEqual(source["path"] if isinstance(source, dict) else source,
+                             "./plugins/general/agentic-execution")
+        releases = [line for line in (SKILL / "SKILL.md").read_text().splitlines()
+                    if line.startswith("Package release:")]
+        self.assertEqual(releases, [f"Package release: `{version}`."])
+        self.assertTrue((SKILL / "LICENSE").is_file())
+
+    def test_necessity_cues_reference_one_shared_test(self):
+        """Check instruction ownership; an independent audit assesses meaning."""
+        target = "review-protocol.md#work-necessity-and-proportionality"
+        owners = ("discovery", "task-definition", "execution-planning", "execution",
+                  "changes-and-corrections", "final-acceptance")
+        for owner in owners:
+            with self.subTest(owner=owner):
+                self.assertIn(target, (SKILL / f"references/{owner}.md").read_text())
+        protocol = (SKILL / "references/review-protocol.md").read_text()
+        question = "what concrete requirement would remain unsatisfied if this work were omitted?"
+        self.assertEqual(protocol.count(question), 1)
+        for phrase in ("per-trivial-action", "self-imposed", "primary evidence",
+                       "justified preventive controls", "diagnostic/Low",
+                       "invalid criterion", "human obligations", "reserved decisions"):
+            with self.subTest(boundary=phrase):
+                self.assertIn(phrase, protocol)
+        self.assertIn(target, (SKILL / "references/examples/review-response.md").read_text())
+
+    def test_new_discovery_titles_have_one_existing_owner(self):
+        """Owning instruction only, not observed agent title compliance."""
+        text = (SKILL / "references/discovery.md").read_text()
+        self.assertIn("# DNN | Meaningful title", text)
+        self.assertIn("same ID/title pair in queue presentations", text)
+        self.assertIn("Preserve historical identities and reports", text)
+
+    def test_confidentiality_storage_and_posture_have_existing_instruction_owners(self):
+        """Source routing is not observed actor adherence or a semantic privacy proof."""
+        artifact = (SKILL / "references/task-artifacts.md").read_text()
+        start = (SKILL / "references/start-and-resume.md").read_text()
+        evidence = (SKILL / "references/evidence-and-checkpoints.md").read_text()
+        for value in ("Confidentiality by Default", "Private or Temporary Storage Setup",
+                      "05-results/private-evidence/", "**Yes:**", "**No:**", "**Other:**",
+                      "no second confirmation", "no Git backup or remote recovery",
+                      "complete permitted material direction", "grants and denials",
+                      "neutral reference/disposition", "before staging", "one immutable original"):
+            with self.subTest(artifact=value):
+                self.assertIn(value, artifact)
+        for value in ("Initial Repository Posture", "**Private:**", "**Public:**", "**Unknown:**",
+                      "actual repository identity", "no remote", "ambiguous destinations",
+                      "without polling", "No separate acceptance gate"):
+            with self.subTest(start=value):
+                self.assertIn(value, start)
+        for value in ("entire Task Directory", "all non-ignored Task files/changes",
+                      "before the commit", "unrelated working changes", "force-add"):
+            with self.subTest(evidence=value):
+                self.assertIn(value, evidence)
+        for owner in ("review-protocol", "review-submission", "reviewer-workspaces",
+                      "human-approvals", "agentic-decisions", "observability", "consumer-policies"):
+            with self.subTest(owner=owner):
+                self.assertIn("task-artifacts.md#confidentiality-by-default",
+                              (SKILL / f"references/{owner}.md").read_text())
+
+    def test_conditional_adoption_preserves_existing_authority_and_affected_gates(self):
+        """Instruction boundaries, not semantic compatibility or offer usefulness."""
+        text = (SKILL / "references/recovery/adoption.md").read_text()
+        for value in ("meaningfully benefit remaining work", "original completion is adequate",
+                      "Do not poll", "unchanged rejected", "Release labels alone",
+                      "Pending attempt records leave original authority intact",
+                      "Before changing authoritative Task state", "Incompatibility is legitimate",
+                      "before the effective switch", "explicitly authorized safe fallback",
+                      "without redundant confirmation", "isolated authorized location",
+                      "Never roll back", "Pre-switch original authority remains",
+                      "after an effective switch", "not retroactive requirements"):
+            with self.subTest(boundary=value):
+                self.assertIn(value, text)
+        self.assertIn("conditional-opportunity-and-authority",
+                      (SKILL / "references/start-and-resume.md").read_text())
+        self.assertIn("conditional-opportunity-and-authority",
+                      (SKILL / "references/consumer-policies.md").read_text())
 
 
 if __name__ == "__main__":

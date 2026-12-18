@@ -1,0 +1,166 @@
+{
+  "candidate_b04_unchanged": true,
+  "candidate_tree": "3a3a82c50607e37685e0fad8e587a887b26e26af",
+  "d17_report_sha256": "94f63b6027cc4e42bfbdc19172f5750ff7ac31ae22925ff4cea00ec1c923a66b",
+  "governing": "99bc92ff02bd5da78ea4dcb134dd99d0cef0df83",
+  "governing_tree": "dfee4345d640ec0247e38d2acbcd51b4377d7012",
+  "histories": {
+    "agentic": {
+      "initial_prefix_preserved": true,
+      "later_records": [],
+      "submitted_prefix_preserved": true,
+      "submitted_records": 16
+    },
+    "human": {
+      "initial_prefix_preserved": true,
+      "later_records": [],
+      "submitted_prefix_preserved": true,
+      "submitted_records": 26
+    },
+    "ledger": {
+      "initial_prefix_preserved": true,
+      "later_records": [
+        "LE107"
+      ],
+      "submitted_prefix_preserved": true,
+      "submitted_records": 106
+    },
+    "risk": {
+      "initial_prefix_preserved": true,
+      "later_records": [],
+      "submitted_prefix_preserved": true,
+      "submitted_records": 3
+    }
+  },
+  "initial_original_sha256": "c22f48a8285c83c62f841650cd17331ba92ffd35656a8a55f4e05116d327a642",
+  "initial_snapshot": "4e898659faf9cd1cb1e66e906abc0413732472bf",
+  "installed_files_matched": 99,
+  "limits": [
+    "Structural checks do not establish semantic readiness, authority or confidentiality.",
+    "Navigation checks only explicitly loaded ordinary targets.",
+    "Historical manifest checks reused on unchanged inputs; no regression rerun.",
+    "No fixture, candidate implementation, external action, evaluation or Git mutation."
+  ],
+  "paired_documents": {
+    "brief": {
+      "coverage": {
+        "authority": "not_evaluated",
+        "counterpart": {
+          "artifact": "01-task/task-plan.md",
+          "gaps": [],
+          "status": "read"
+        },
+        "missing_local_dependencies": [],
+        "missing_required_content": [],
+        "semantic_completeness": "not_evaluated"
+      },
+      "dependencies": {
+        "O01": [],
+        "O02": [
+          "O01"
+        ],
+        "O03": [
+          "O01",
+          "O02"
+        ],
+        "O04": [
+          "O01",
+          "O02",
+          "O03"
+        ]
+      },
+      "objective_names": [
+        "O01 | Simplify the workflow and operational contract",
+        "O02 | Move justified mechanical responsibilities into bounded helpers",
+        "O03 | Maintain a coherent repository and package",
+        "O04 | Establish verified improvement and a recoverable handoff"
+      ],
+      "original_objective_bodies_preserved": true,
+      "status": "Draft"
+    },
+    "plan": {
+      "coverage": {
+        "authority": "not_evaluated",
+        "counterpart": {
+          "artifact": "01-task/task-brief.md",
+          "gaps": [],
+          "status": "read"
+        },
+        "missing_local_dependencies": [],
+        "missing_required_content": [],
+        "semantic_completeness": "not_evaluated"
+      },
+      "dependencies": {
+        "O01": [],
+        "O02": [
+          "O01"
+        ],
+        "O03": [
+          "O01",
+          "O02"
+        ],
+        "O04": [
+          "O01",
+          "O02",
+          "O03"
+        ]
+      },
+      "objective_names": [
+        "O01 | Simplify the workflow and operational contract",
+        "O02 | Move justified mechanical responsibilities into bounded helpers",
+        "O03 | Maintain a coherent repository and package",
+        "O04 | Establish verified improvement and a recoverable handoff"
+      ],
+      "original_objective_bodies_preserved": true,
+      "status": "Draft"
+    }
+  },
+  "retained_batches": [
+    {
+      "batch": "B01",
+      "checkpoint": "444b5f2153e9603f9696a787b7f50cdd478151e4",
+      "initial_result_applicable": true,
+      "manifest_inputs": 12,
+      "records_preserved": true,
+      "reviewed": "5f50289a1072c894a9bd8da08effa759ae0f8bf6",
+      "tests_rerun": false
+    },
+    {
+      "batch": "B02",
+      "checkpoint": "6066ac705f0a87eaa741361beb83653b649fd267",
+      "initial_result_applicable": true,
+      "manifest_inputs": 13,
+      "records_preserved": true,
+      "reviewed": "cc31e2111ea1f9257dbf5db708f07ff72be53db3",
+      "tests_rerun": false
+    },
+    {
+      "batch": "B03",
+      "checkpoint": "9a45346d2bb9028b8838031f2f74421d56ff5d5c",
+      "initial_result_applicable": true,
+      "manifest_inputs": 13,
+      "records_preserved": true,
+      "reviewed": "143d4d159c397804899b12302594cc6967e9bade",
+      "tests_rerun": false
+    },
+    {
+      "batch": "B04",
+      "checkpoint": "8d120913b7a539007f508be557f88556765ca3ec",
+      "initial_result_applicable": true,
+      "manifest_inputs": 17,
+      "records_preserved": true,
+      "reviewed": "562148cd5f79eaaec2d06f80d3c0657235528142",
+      "tests_rerun": false
+    }
+  ],
+  "retained_own_evidence_sha256": {
+    "submission-checks-r01.json": "bfc8c77c79f3926632ca8093c831e93dd9051e6288c83140ecb921db5ff3d021",
+    "verify_submission.py": "dbba1ec449dd3c78f1171eb9773e93a05324b814af262d9e2eb40af04758fac2"
+  },
+  "retained_review_event_prefix": "RE001-RE005",
+  "risk_snapshot_unchanged": true,
+  "selected_ordinary_links_checked": 378,
+  "selected_ordinary_missing_links": [],
+  "snapshot": "62aa4045c48e39c2be9c0399c3bf6947edc86801",
+  "status": "passed"
+}

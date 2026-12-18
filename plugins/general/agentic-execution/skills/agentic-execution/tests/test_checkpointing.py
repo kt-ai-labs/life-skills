@@ -1,17 +1,19 @@
 """Synthetic preservation sequences, not an agent lifecycle or Git wrapper test."""
 
 import json
+import io
 import os
 from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
 import unittest
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
-from common import documents, records, review, timing
+from common import documents, records, review, task_records, timing
 
 
 class CheckpointingTests(unittest.TestCase):
@@ -311,6 +313,119 @@ class CheckpointingTests(unittest.TestCase):
         result = subprocess.run([self.git_executable, "-C", str(linked), "rev-parse", "--show-toplevel"],
                                 env=self.environment, capture_output=True, check=True)
         self.assertEqual(Path(result.stdout.decode().strip()).resolve(), linked.resolve())
+
+    def test_private_direction_and_review_details_stay_outside_complete_checkpoint(self):
+        """Authored safe inputs verify mechanics, not agent confidentiality behavior."""
+        self.repository()
+        (self.root / ".gitignore").write_text("ignored.tmp\nprivate-evidence/\n")
+        self.git("add", "--", ".gitignore")
+        self.git("commit", "--quiet", "-m", "Synthetic storage configuration")
+        private = self.task / "05-results/private-evidence"
+        self.assertEqual(self.git("check-ignore", str(private / "direction.md")).returncode, 0)
+        self.assertEqual(self.git("ls-files", "--stage", "--", str(private)).stdout, b"")
+        private.mkdir(parents=True)
+        material = ("Synthetic protected sentinel PRIVATE_SENTINEL_731.\n"
+                    "Scope: inspect only. Constraint: preserve existing results.\n"
+                    "Authorize local retention; deny external transfer and deletion.\n")
+        private_request = task_records.append_request(
+            self.task, "Human", "Direction", material, timing.capture("now"),
+            override="05-results/private-evidence/direction.md", create=True)
+        self.assertIn(material.strip(), private_request["record"]["markdown"])
+        task_records.append_request(self.task, "Human", "Direction",
+                                    "Reference: 05-results/private-evidence/direction.md.\n",
+                                    timing.capture("now"), create=True)
+        records.initialize(self.task, "human")
+        records.add(self.task, "human", "Direction", "#### Decision\n\n"
+                    "Apply the referenced direction.\n\n#### Basis\n\n"
+                    "05-results/private-evidence/direction.md.\n",
+                    {**timing.capture("now"), "Actor": "Human (fictional)",
+                     "Scope": "Synthetic fixture", "Disposition": "Simulation only"})
+        workspace = self.reviewer_fixture()
+        details = private / "reviewer-workspaces/batch-B01"
+        details.mkdir(parents=True)
+        (details / "detail.txt").write_text("Synthetic PRIVATE_SENTINEL_731 detail.\n")
+        response = self.original("B01-execution-r01.md")
+        original = response.read_bytes()
+        records.add(workspace, "review", "Synthetic neutral check",
+                    "Fixture detail reference: 05-results/private-evidence/reviewer-workspaces/batch-B01/detail.txt.\n",
+                    {**timing.capture("now"), "Round": "B01-execution-r01",
+                     "Submitted Versions": "Synthetic fixture"})
+        self.event("Synthetic neutral disposition", "Apply the referenced direction; simulation only.\n")
+        checkpoint = self.commit_scope("Synthetic complete preservation")
+        paths = self.git("ls-tree", "-r", "--name-only", checkpoint).stdout.decode().splitlines()
+        self.assertFalse(any("private-evidence" in name for name in paths))
+        for name in paths:
+            self.assertNotIn(b"PRIVATE_SENTINEL_731", self.git("show", f"{checkpoint}:{name}").stdout)
+        self.assertEqual(response.read_bytes(), original)
+        self.assertEqual(self.scoped_status(), b"")
+        self.assertIn(material.strip(), (private / "direction.md").read_text())
+
+    def test_ignore_does_not_hide_already_indexed_private_material(self):
+        self.repository()
+        path = self.task / "05-results/private-evidence/indexed.txt"
+        path.parent.mkdir(parents=True)
+        path.write_text("Synthetic ordinary placeholder, not sensitive data.\n")
+        self.git("add", "--", str(path))
+        (self.root / ".gitignore").write_text("private-evidence/\n")
+        self.assertNotEqual(self.git("check-ignore", str(path), check=False).returncode, 0)
+        self.assertTrue(self.git("ls-files", "--stage", "--", str(path.parent)).stdout)
+        self.assertEqual(self.git("check-ignore", "--no-index", str(path)).returncode, 0)
+        # Exclusion pattern is insufficient; no commit or secret retention follows.
+        self.assertEqual(self.git("log", "--format=%s").stdout.decode().strip(), "Synthetic baseline")
+
+    def test_temporary_work_outside_repository_has_no_git_recovery(self):
+        self.repository()
+        temporary = Path(self.temporary.name) / "permitted-temporary"
+        temporary.mkdir()
+        cache = temporary / "cache.txt"
+        cache.write_text("Synthetic disposable cache.\n")
+        (self.task / "evidence.txt").write_text("Durable synthetic result; no cache retention claim.\n")
+        checkpoint = self.commit_scope("Synthetic temporary-storage preservation")
+        self.assertNotIn("cache.txt", self.git("ls-tree", "-r", "--name-only", checkpoint).stdout.decode())
+        cache.unlink()
+        self.assertFalse(cache.exists())
+        self.assertEqual(self.git("show", f"{checkpoint}:tasks/fictional/evidence.txt").stdout,
+                         (self.task / "evidence.txt").read_bytes())
+        self.assertEqual(self.scoped_status(), b"")
+
+    def test_exact_original_skill_recovers_in_isolation_without_worktree_rollback(self):
+        """Git-copy mechanics only; no actual adoption/compatibility decision."""
+        self.repository()
+        source = self.root / "skill"
+        source.mkdir()
+        (source / "SKILL.md").write_text("# Fictional Skill\n\nPackage 0.5.0; original contract.\n")
+        (source / "references").mkdir()
+        (source / "references/contract.md").write_text("Synthetic original guarantees.\n")
+        self.git("add", "--", "skill")
+        self.git("commit", "--quiet", "-m", "Synthetic original Skill")
+        original = self.git("rev-parse", "HEAD").stdout.decode().strip()
+        expected = {p.relative_to(source).as_posix(): p.read_bytes()
+                    for p in source.rglob("*") if p.is_file()}
+        (source / "SKILL.md").write_text("# Fictional Skill\n\nPackage 0.5.0; distinct contract.\n")
+        self.git("add", "--", "skill")
+        self.git("commit", "--quiet", "-m", "Synthetic candidate Skill")
+        candidate = self.git("rev-parse", "HEAD").stdout.decode().strip()
+        self.assertNotEqual(original, candidate)
+        (self.root / "unrelated.txt").write_text("Unrelated staged change.\n")
+        self.git("add", "--", "unrelated.txt")
+        (source / "references/contract.md").write_text("Synthetic unrelated working change.\n")
+        status = self.git("status", "--porcelain").stdout
+        staged = self.git("diff", "--cached").stdout
+        current = {p.relative_to(source).as_posix(): p.read_bytes()
+                   for p in source.rglob("*") if p.is_file()}
+        archive = self.git("archive", f"{original}:skill").stdout
+        isolated = Path(self.temporary.name) / "original-copy"
+        isolated.mkdir()
+        with tarfile.open(fileobj=io.BytesIO(archive)) as content:
+            content.extractall(isolated, filter="data")
+        self.assertEqual(expected, {p.relative_to(isolated).as_posix(): p.read_bytes()
+                                    for p in isolated.rglob("*") if p.is_file()})
+        self.assertEqual(current, {p.relative_to(source).as_posix(): p.read_bytes()
+                                   for p in source.rglob("*") if p.is_file()})
+        self.assertEqual(self.git("rev-parse", "HEAD").stdout.decode().strip(), candidate)
+        self.assertEqual(self.git("status", "--porcelain").stdout, status)
+        self.assertEqual(self.git("diff", "--cached").stdout, staged)
+        self.assertNotEqual(self.git("archive", "missing-revision:skill", check=False).returncode, 0)
 
 
 if __name__ == "__main__":

@@ -2,131 +2,132 @@
 
 ## Purpose
 
-Life Skills develops practical, reusable AI Skills that help humans achieve meaningful, trustworthy outcomes. Combine domain knowledge, agentic judgment, deterministic mechanisms and evidence as the work requires.
-
 **Skills exist to help humans achieve outcomes, not to make agents follow increasingly elaborate processes.**
 
-These principles guide the design, implementation, review and maintenance of every Skill and shared capability. They are not a universal execution workflow: apply the relevant operational contract and actual human authorization. Ordinary repository maintenance does not require activating Agentic Execution, creating its Task artifacts, or imposing its gates or a formal plan.
+Apply these principles when designing, implementing, reviewing or maintaining Skills and shared tools. Follow the relevant operational contract and the human's authorization. Routine repository maintenance needs no Agentic Execution Task, formal plan or review gates.
 
 ## Engineering principles
 
 ### 1. Outcome first
 
-Start with the problem or research question, the intended outcome and the evidence needed to establish it. Derive obligations and choose strategy, tools and activities accordingly; keep these concepts distinct. Assess whether the combined result addresses the original problem within authorized scope, not merely whether individual steps pass. A valid negative or inconclusive research finding can be a successful outcome.
+Start with the problem, the intended outcome and the evidence needed to establish it. Choose the approach from there. Check the combined result against the original question. A well-supported negative or inconclusive research finding can be a successful outcome.
 
 ### 2. Total cost and human attention
 
-Optimize **Total Cost per Verified Outcome**, including execution, model and tool costs, elapsed time, verification, correction, recovery, rework, integration, maintenance and human involvement. Consider the value at risk and the burden on consumers. Choose the level of investment appropriate to the consequences of failure; a stronger model, an independent review or a simpler non-AI solution may be more economical overall. Quantify costs when doing so improves a decision.
+Optimize **Total Cost per Verified Outcome**. Count execution, elapsed time, verification, correction, recovery, integration, maintenance and human effort. Match investment to the consequences of failure. Quantify costs when doing so helps a decision.
 
-Treat human attention as a scarce engineering resource. Seek human input for consequential ambiguity, strategic trade-offs, material uncertainty, reserved decisions and actual authorization. Explain the decision, relevant evidence, consequences and remaining uncertainty; reuse unambiguous answers and continue ready authorized work. Provide concise decision-oriented summaries with access to identifiable complete records.
+Protect human attention. For consequential choices, explain the trade-offs, evidence and remaining uncertainty. Give a concise recommendation with links to the underlying records. Reuse clear answers.
 
 ### 3. Bounded autonomy and human authority
 
-Own authorized work through its result. Make routine and reversible choices autonomously; escalate when required authority is missing or genuinely uncertain. Distinguish proposals, autonomous choices, independent review decisions and human decisions. Record material autonomous decisions and rationale when they can affect human assessment of strategy, results, trade-offs, evidence confidence or risk.
+Carry authorized work through to completion. Make routine, reversible choices independently. Record consequential autonomous choices and their rationale. Ask when authority is missing, a decision is reserved or ambiguity materially affects the outcome.
 
-Honor actual consent, privacy, scope, reserved decisions, governing constraints and the human's right to pause, stop, override or revoke. A recorded choice or reviewer acceptance does not grant human permission. Reassess affected work and evidence when a material assumption, decision or authorization changes; preserve historical evidence and distinguish later dispositions.
+Respect consent, privacy, scope and instructions to pause, stop or change direction. Neither a proposal nor a review verdict grants human approval. When authority or assumptions change, reassess affected work and evidence. Preserve the earlier record and explain what supersedes it.
 
 ### 4. Progress and information value
 
-Perform the next enabled action when its prerequisites are satisfied. Measure progress by advances toward the outcome: meaningful work, consequential uncertainty resolved, evidence established, defects corrected and required verification completed. Reuse verified results while their basis remains valid; repeat work when changed conditions, insufficient evidence, unresolved obligations or a real recovery need justify it. Genuinely wait for pending operations rather than fill time with activity.
+Take the next authorized action once its prerequisites are met. Prefer inexpensive checks that could change a costly decision. Investigate while new information can materially affect the outcome, strategy or risk.
 
-Within actual prerequisites, prioritize inexpensive checks that can invalidate costly dependent work or improve consequential decisions. Deepen investigation while the information can materially affect the outcome, strategy, risk or validity of a claim. Stop when the decision is adequately supported or residual uncertainty has a justified disposition. Distinguish unchecked, blocked, failed and evidenced exclusions; absence of evidence is not evidence of absence. Plan high-impact choices sufficiently and defer reversible details until needed.
+Reuse verified results while their basis holds. Repeat checks when inputs change, evidence is insufficient or recovery requires it. When only a pending operation can advance the work, wait for it.
 
 ### 5. Trust must be engineered
 
-Establish claims through appropriate primary evidence, provenance, reproducibility, checks, recoverable versions and independent review. Match verification depth and independence to obligations and the consequences of error. Required independent review cannot be replaced by self-review. Preserve required evidence and gates; if a necessary capability or evidence is unavailable, state the limitation and block affected work.
+Support claims with primary evidence and identify the revision and environment tested. Distinguish source checks from observed runtime behavior. Match verification depth to risk and preserve required independent review.
 
-Distinguish intent, attempts, completed work, verification, acceptance and authorization. Report actual results, failures, negative findings and material limitations. Never invent evidence, execution, timestamps, reviewer independence, host capabilities, acceptance or human decisions. Verify the identity of the implementation actually tested; distinguish static source checks from observed installed-client behavior.
+Report what was attempted, completed, verified and accepted. Include failures, exclusions and limitations. Never invent evidence, timestamps, capabilities, independence or decisions. If required evidence or capabilities are missing, explain the gap and stop only the affected work.
 
 ### 6. Deterministic where possible, agentic where valuable
 
-Use reliable deterministic mechanisms for mechanical responsibilities (e.g. identifiers, formatting, timestamps, validation and reproducible calculations) and agentic judgment for intent, investigation, strategy, interpretation and material uncertainty. Choose by responsibility and total cost, not preference for AI or automation.
+Use deterministic tools for identifiers, formatting, timestamps, validation and reproducible calculations. Use judgment for intent, strategy, investigation and interpretation.
 
-Give helpers bounded contracts, explicit assumptions and failure behavior, applicable tests and safe recovery or fallback. A tool establishes its actual operation, not the truth, relevance or authority of its inputs. Establish claimed guarantees such as portability, concurrency or idempotency with evidence.
+Define each helper's inputs, guarantees and failure behavior. Test its assumptions and recovery path. A successful tool call alone cannot establish that its inputs were correct or authorized.
 
 ### 7. Proportionate complexity
 
-Prefer the simplest coherent design that preserves the outcome, correctness, human authority, evidence and recovery. Each abstraction, rule, artifact, mandatory read, check, role or gate must address a demonstrated need or justified material risk and warrant its lifecycle cost. Reuse existing mechanisms; remove unnecessary capabilities or requirements when their purpose remains satisfied.
-
-Prefer concise, positive instructions that describe the intended behavior and how to achieve it. Use prohibitions sparingly, where they provide meaningful additional protection. Keep instructions complete, with one authoritative owner per concern; preserve necessary decisions, obligations, evidence and context rather than boilerplate.
-
-Assess the cumulative effects of fixes and safeguards. Address the actual failure without turning every local symptom into a universal restriction, exceptional workflow or extra gate. Simplify the mechanism while preserving the guarantee.
+Choose the simplest design that preserves correctness, human authority, evidence and recovery. Each additional rule, artifact, mandatory read or gate should address a demonstrated need or material risk. Assess the combined burden of safeguards and remove redundant ones.
 
 ### 8. Composition over duplication
 
-Build focused, composable Skills and shared capabilities with explicit responsibilities, applicability, constraints, interfaces and expected evidence. Separate domain methodology from generic execution, verification, recovery and tool interaction. Reuse an appropriate existing owner instead of creating competing lifecycle, authority or evidence systems.
-
-Keep entrypoints focused on purpose, invariants and routing; load relevant instructions when needed and split references by responsibility and applicability. Prefer portable, inspectable interfaces and explicit host adapters when necessary. Verify actual installed capabilities. Preserve supported standalone use; composition itself does not grant permission or require activating unrelated components.
+Give each capability a clear purpose, interface and scope. Reuse the existing owner of each responsibility. Keep domain methods separate from generic execution and host integration. Preserve standalone use and verify host capabilities before relying on them.
 
 ### 9. Evidence-driven evolution
 
-Distinguish observations, hypotheses, proposals, approved requirements, implementation and verified behavior. Investigate actual causes in the governing context, including the Skill, model, harness, consumer and competing instructions, before changing the contract.
+Separate observations, hypotheses and proposals from approved requirements and verified behavior. Investigate causes across the Skill, model, host and surrounding instructions. Correct established defects within scope. Check interactions and cumulative effects across the affected contract.
 
-Correct established defects and assess the complete affected contract, including interactions, compatibility and cumulative complexity. Resolve material blocking findings and repeat affected verification, following applicable full-audit maintenance requirements. Preserve unresolved questions as proposals or eligible research records; implement only authorized scope.
+## Instruction design principles
+
+Write for the agent executing the instruction and the human reading or maintaining it.
+
+- **Simplicity.** Describe the desired action directly. Reserve prohibitions for boundaries that need them.
+- **Unambiguity.** State who acts, what triggers the action and what result is expected. Put exceptions beside the rule they change.
+- **Consistency.** Use stable terms and one authoritative source for each rule.
+- **Information value.** Keep details that change a decision, action or verification. Remove repetition that adds no guidance.
+- **Progressive disclosure.** Put essentials and navigation in the entrypoint. Link to details where they become relevant.
+- **Human readability.** Use natural language. Split independent obligations into separate sentences. Use steps for sequences and tables for competing conditions.
+
+Check whether a reader can identify the next action and explain when it changes. Allow extra words when they make that decision easier.
 
 ## Skill architecture and responsibility boundaries
 
-This is the intended architectural direction, not a claim that existing Skills have all migrated or authorization for unrelated migration.
+- [Agentic Execution](plugins/general/agentic-execution/skills/agentic-execution/SKILL.md) owns the lifecycle of substantial tasks requiring independent verification.
+- [Browser Research](plugins/general/browser-research/skills/browser-research/SKILL.md) owns browser interaction, research methods and isolation constraints.
+- [de-stromwechsel](plugins/de/de-stromwechsel/skills/de-stromwechsel/SKILL.md) owns electricity switching in Germany, including domain evidence, recommendations and consent boundaries.
 
-- [Agentic Execution](plugins/general/agentic-execution/skills/agentic-execution/SKILL.md) owns the generic lifecycle for substantial bounded Tasks requiring independently verified outcomes: definition, authority, discovery, planning, execution, reviews, evidence, correction and recovery. Its versioned contract determines applicability.
-- [Browser Research](plugins/general/browser-research/skills/browser-research/SKILL.md) owns applicable browser interaction and research capabilities, including access and isolation constraints.
-- [de-stromwechsel](plugins/de/de-stromwechsel/skills/de-stromwechsel/SKILL.md) owns electricity-switching methodology, evidence and recommendations. Its intended future architecture composes Agentic Execution and Browser Research where applicable, preserving domain-specific consent and safety boundaries.
-- Deterministic scripts and shared capabilities own their specified mechanical operations; semantic judgment, human authority and acceptance remain with the appropriate owning contract.
-
-Resolve material conflicts explicitly. These principles do not silently amend a versioned operational contract; changes require deliberate authorization, implementation and verification.
+These boundaries guide design. Check the actual versioned contracts before composing Skills. Resolve material conflicts explicitly. Composition grants no additional authority.
 
 ## Repository maintenance
 
 ### Route by responsibility
 
-Identify the affected responsibility and read its current operational files and focused maintenance guidance. For Agentic Execution use [its maintenance guidance](docs/agentic-execution/README.md), including full-audit and versioning requirements. Consult the [root README](README.md), manifests and marketplace registrations when relevant. Load additional material when it can inform the work.
-
-There is no mandatory repository-wide project plan, phase hierarchy or decision-log workflow. The former electricity-switching plan under `docs/plan/` is historical, not governing architecture. Recover relevant domain knowledge and decisions from it or Git history; distinguish current requirements and reconcile material conflicts before changes.
+Start with the affected implementation and its maintenance guidance. For Agentic Execution, follow the [maintenance and versioning requirements](docs/agentic-execution/README.md), including the required full review of the Skill and affected architecture after substantive changes. Repeat that review after corrections. Treat earlier plans under `docs/plan/` as historical context.
 
 ### Maintain coherent contracts and evidence
 
-Update the owning documentation for material changes to architecture, scope, contracts, privacy boundaries or durable guidance. Keep links, examples and package metadata consistent. Preserve significant decision rationale and supersession history in proportionate existing records and recoverable Git history; use stable references where useful.
+Update the owning documentation and preserve material decision rationale. Verify affected instructions, scripts, examples, links, manifests, marketplace registrations and the [root README](README.md).
 
-Verify affected instructions, scripts, links, examples, manifests and packaging as applicable. Preserve published release identities and the governing versions and historical acceptance of unfinished and completed consumer Tasks. Adopt a new version for unfinished Tasks only under the applicable authorized adoption contract.
+Preserve published release identities and historical acceptances. Continue unfinished Tasks under their governing revision unless an authorized version change follows the applicable adoption procedure.
+
+## Agentic Execution — repository conventions
+
+These local conventions apply when Agentic Execution is active. The governing Skill owns the lifecycle, approvals, review and recovery procedures.
+
+- **Location.** Store development Tasks under `tasks/<skill-name>/v<major.minor>/`. Reuse the existing Task Directory on continuation. Keep implementation in the canonical source tree.
+- **Observations.** Enable Observations by default unless the human directs otherwise. Follow the governing retention and confidentiality rules.
+- **Local storage.** Use one Git-ignored `private-evidence/` inside each Task Directory for permitted local evidence, temporary work, caches and disposable artifacts. Verify exclusion and tracked state before use. Ignored files have no Git backup.
+- **Workspace ownership.** Group Executor work under `private-evidence/execution-workspaces/` by cycle or Batch. The Executor supplies each Reviewer with an ordinary workspace and a matching directory under `private-evidence/reviewer-workspaces/`. Keep their names aligned and respect ownership.
+- **Preservation.** Before each Snapshot, Checkpoint or push, inspect the intended changes and verify private storage remains excluded. In Git mode preserve all non-ignored changes across the entire Task Directory. Isolate restricted material before staging. Never commit it to satisfy a preservation rule. Verify no non-ignored Task changes remain. Preserve original reviews and durable verification evidence.
+
+## Confidentiality, privacy and credential handling
+
+Keep restricted evidence, session records and private observations or metrics out of tracked files, filenames and commit messages. Use repository-relative paths and logical identifiers in durable records. Keep any necessary private mappings in authorized local storage.
+
+- Keep credentials outside the repository. This also applies to Git-ignored directories such as `private-evidence/`.
+- Handle secrets in memory. Before saving API responses, select only the fields needed and exclude credentials, temporary tokens and authorization headers.
+- Apply the same filtering before writing logs, diagnostics, reports, caches or archives. Check generated output before sharing it.
+- If a tool requires a credential file, use a unique, access-restricted system temporary directory outside the repository. Remove the file and directory immediately after use, including on failure.
 
 ## Public repository — information boundaries
 
-Life Skills is a public repository that maintains independently developed, reusable capabilities.
+Publish only material explicitly intended and authorized for public distribution. Use public sources and fictional examples. For experiments, use only work conducted for this repository or expressly designated for public use.
 
-- Publish only information explicitly intended and authorized for public distribution.
-- Use public sources, synthetic examples, and experiments specifically conducted for this repository or explicitly designated for public use.
-- Do not transfer information, observations, metrics, telemetry, source code, artifacts, or implementation details from non-public contexts, even in anonymized, aggregated, or generalized form.
-- If the origin or publication eligibility of information is uncertain, exclude it.
-- Apply these restrictions to all files, branches, commit messages, author metadata, pull requests, issues, and other published repository records.
+Permission to access or analyze information does not grant permission to publish it. Preserve unmodified private Task originals separately before preparing explicitly authorized publication versions. Keep restricted local development configuration outside the public tree. Publication-eligible Task records and independently developed experiment implementations, synthetic scenarios, methodology and authorized result summaries may be retained; raw captures, credentials and restricted sources remain private. Project-local Skill installations may remain where their contents are publication-eligible. See [Task record conventions](tasks/README.md) for representation and reproducibility limits. Preserve the distinction between observed results and illustrative examples.
 
-Keep examples fictional or otherwise expressly authorized for publication; do not imply that examples establish actual work, evidence or authority. Consumer projects retain ownership of their private records and evidence. Publication authorization does not follow merely from permission to access or analyze information.
+Exclude restricted source material and derivatives, including code, telemetry, observations and implementation details. Anonymization or aggregation alone does not make them eligible. When origin or eligibility is uncertain, leave the material out.
 
 ### Respect authority, privacy and repository integrity
 
-Preserve unrelated changes, existing authorizations and project-specific constraints. Use safe version-aware edits and non-force Git updates. Commit, push, merge, publish and change configuration only within actual authorization; permission for one does not imply another. Preserve licenses and source provenance. Distinguish local preparation, independent acceptance and remote publication.
+Verify the exact publication tree and history, including filenames, author metadata and commit messages. Apply the same boundaries to branches, tags, issues, pull requests and release notes.
 
-In the final handoff identify the actual result, relevant changed files or versions, verification performed, material findings or decisions, and unresolved limitations or blockers, with links to underlying artifacts where useful.
+Preserve unrelated changes, licenses and source provenance. Use non-force Git updates. Check authorization separately for commits, pushes, merges, publication and configuration changes.
 
-**Apply these principles to the engineering work itself. Do not build a bureaucracy around avoiding bureaucracy.**
+At handoff, summarize the result, affected files or revisions, verification and remaining limitations. Link to supporting evidence where appropriate.
 
 ## Backward Compatibility and Legacy Code
 
-Backward compatibility is not a default requirement. Maintain it only when explicitly required by the human or an applicable external contract.
-
-When replacing an implementation:
-
-- Remove superseded interfaces, implementations, compatibility layers, and obsolete tests.
-- Preserve relevant regression coverage by transferring it to the current implementation.
-- Prefer one canonical implementation over parallel legacy and current implementations.
-- Do not introduce migration mechanisms or compatibility aliases without a concrete requirement.
-
-Preserving historical evidence, published versions, and governing contracts does not require retaining obsolete implementations in the current codebase.
+Maintain backward compatibility only when the human or an applicable external contract requires it. Keep one canonical implementation. Transfer relevant regression coverage and remove obsolete code, interfaces and tests. Add migration tools or aliases only for a concrete requirement.
 
 ## Local Development Environment
 
-Use the repository-local development environment when available.
+Prefer the existing project environment. Run Python through `.venv/bin/python` on macOS or Linux and `.venv/Scripts/python.exe` on Windows. Use repository-local Node.js dependencies and package scripts. If no local environment exists, use a suitable installed runtime.
 
-- For Python, prefer the existing `.venv` and invoke its interpreter directly (`.venv/bin/python` on macOS/Linux, `.venv/Scripts/python.exe` on Windows).
-- For Node.js, prefer repository-local dependencies and package scripts.
-- Use an appropriate installed runtime if no local environment exists.
-- Do not install dependencies, create or replace virtual environments, or modify global runtime configuration without authorization.
+Obtain authorization before installing dependencies, creating or replacing environments, or changing global runtime configuration.

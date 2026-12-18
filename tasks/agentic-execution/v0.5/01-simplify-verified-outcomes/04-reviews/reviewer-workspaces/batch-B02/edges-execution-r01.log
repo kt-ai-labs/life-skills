@@ -1,0 +1,11 @@
+test_crlf_literal_records_survive_group_flat_group_roundtrip (__main__.IndependentEdges.test_crlf_literal_records_survive_group_flat_group_roundtrip) ... ok
+test_cycle_witnesses_match_independent_acyclicity_for_all_three_node_graphs (__main__.IndependentEdges.test_cycle_witnesses_match_independent_acyclicity_for_all_three_node_graphs) ... ok
+test_flat_mode_retains_retired_groups_and_rejects_reuse (__main__.IndependentEdges.test_flat_mode_retains_retired_groups_and_rejects_reuse) ... ok
+test_invalid_late_json_entry_never_persists_allocated_group_or_partial_move (__main__.IndependentEdges.test_invalid_late_json_entry_never_persists_allocated_group_or_partial_move) ... ok
+test_pair_writes_are_separate_and_wrong_membership_cannot_silently_sync (__main__.IndependentEdges.test_pair_writes_are_separate_and_wrong_membership_cannot_silently_sync) ... ok
+test_title_change_invalidates_whole_collection_not_member_token (__main__.IndependentEdges.test_title_change_invalidates_whole_collection_not_member_token) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.211s
+
+OK

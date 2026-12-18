@@ -1,0 +1,1265 @@
+{
+  "affected_regression": {
+    "artifact": "affected-regression-execution-r01.txt",
+    "attribution": "Actual independent current-source affected run",
+    "current_inventory_exact": true,
+    "exit_code": 0,
+    "fixture_storage": "Assigned ignored companion; disposable fixture root removed",
+    "module_counts": {
+      "test_document_cli": 27,
+      "test_document_groups": 15,
+      "test_preflight": 10,
+      "test_record_surface": 17,
+      "test_skill_integration": 16,
+      "test_storage": 26
+    },
+    "result": "OK",
+    "seconds": "77.115",
+    "sha256": "30e15f442cdc9d5a09bbf5964f9f37b801af8eed7904a9f8ee9f1280a4400c4e",
+    "skipped": {
+      "test_storage.NativeLinuxAclTests.test_extended_acl_is_not_lost_on_replace": "skipped 'requires native Linux POSIX ACLs'"
+    },
+    "tests": 111
+  },
+  "boundaries": {
+    "candidate_unchanged": true,
+    "canonical_misplaced_rejected": 12,
+    "cases": [
+      {
+        "api": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "case": "bare_objective",
+        "cli": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "kind": "brief",
+        "layout": "flat",
+        "newline": "LF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 1,
+          "status": "invalid"
+        }
+      },
+      {
+        "api": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "case": "suffix_objective",
+        "cli": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "kind": "brief",
+        "layout": "flat",
+        "newline": "LF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 1,
+          "status": "invalid"
+        }
+      },
+      {
+        "api": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "case": "bare_group",
+        "cli": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "kind": "brief",
+        "layout": "flat",
+        "newline": "LF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 1,
+          "status": "invalid"
+        }
+      },
+      {
+        "api": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "case": "suffix_group",
+        "cli": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "kind": "brief",
+        "layout": "flat",
+        "newline": "LF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 1,
+          "status": "invalid"
+        }
+      },
+      {
+        "api": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "case": "bare_tool",
+        "cli": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "kind": "plan",
+        "layout": "flat",
+        "newline": "LF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 1,
+          "status": "invalid"
+        }
+      },
+      {
+        "api": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "case": "suffix_tool",
+        "cli": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "kind": "plan",
+        "layout": "flat",
+        "newline": "LF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 1,
+          "status": "invalid"
+        }
+      },
+      {
+        "api": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "case": "canonical_objective",
+        "cli": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "kind": "brief",
+        "layout": "flat",
+        "newline": "LF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 1,
+          "status": "invalid"
+        }
+      },
+      {
+        "api": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "case": "canonical_group",
+        "cli": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "kind": "brief",
+        "layout": "flat",
+        "newline": "LF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 1,
+          "status": "invalid"
+        }
+      },
+      {
+        "api": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "case": "canonical_tool",
+        "cli": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "kind": "plan",
+        "layout": "flat",
+        "newline": "LF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 1,
+          "status": "invalid"
+        }
+      },
+      {
+        "api": {
+          "all_read_files_modes_unchanged": true,
+          "exit": 0,
+          "literal_notes_retrieved": true,
+          "status": "updated"
+        },
+        "case": "ordinary_heading",
+        "cli": {
+          "all_read_files_modes_unchanged": true,
+          "exit": 0,
+          "literal_notes_retrieved": true,
+          "status": "updated"
+        },
+        "kind": "brief",
+        "layout": "flat",
+        "newline": "LF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 0,
+          "status": "checked"
+        }
+      },
+      {
+        "api": {
+          "all_read_files_modes_unchanged": true,
+          "exit": 0,
+          "literal_notes_retrieved": true,
+          "status": "updated"
+        },
+        "case": "fenced_headings",
+        "cli": {
+          "all_read_files_modes_unchanged": true,
+          "exit": 0,
+          "literal_notes_retrieved": true,
+          "status": "updated"
+        },
+        "kind": "plan",
+        "layout": "flat",
+        "newline": "LF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 0,
+          "status": "checked"
+        }
+      },
+      {
+        "api": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "case": "bare_objective",
+        "cli": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "kind": "brief",
+        "layout": "flat",
+        "newline": "CRLF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 1,
+          "status": "invalid"
+        }
+      },
+      {
+        "api": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "case": "suffix_objective",
+        "cli": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "kind": "brief",
+        "layout": "flat",
+        "newline": "CRLF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 1,
+          "status": "invalid"
+        }
+      },
+      {
+        "api": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "case": "bare_group",
+        "cli": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "kind": "brief",
+        "layout": "flat",
+        "newline": "CRLF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 1,
+          "status": "invalid"
+        }
+      },
+      {
+        "api": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "case": "suffix_group",
+        "cli": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "kind": "brief",
+        "layout": "flat",
+        "newline": "CRLF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 1,
+          "status": "invalid"
+        }
+      },
+      {
+        "api": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "case": "bare_tool",
+        "cli": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "kind": "plan",
+        "layout": "flat",
+        "newline": "CRLF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 1,
+          "status": "invalid"
+        }
+      },
+      {
+        "api": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "case": "suffix_tool",
+        "cli": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "kind": "plan",
+        "layout": "flat",
+        "newline": "CRLF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 1,
+          "status": "invalid"
+        }
+      },
+      {
+        "api": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "case": "canonical_objective",
+        "cli": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "kind": "brief",
+        "layout": "flat",
+        "newline": "CRLF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 1,
+          "status": "invalid"
+        }
+      },
+      {
+        "api": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "case": "canonical_group",
+        "cli": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "kind": "brief",
+        "layout": "flat",
+        "newline": "CRLF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 1,
+          "status": "invalid"
+        }
+      },
+      {
+        "api": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "case": "canonical_tool",
+        "cli": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "kind": "plan",
+        "layout": "flat",
+        "newline": "CRLF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 1,
+          "status": "invalid"
+        }
+      },
+      {
+        "api": {
+          "all_read_files_modes_unchanged": true,
+          "exit": 0,
+          "literal_notes_retrieved": true,
+          "status": "updated"
+        },
+        "case": "ordinary_heading",
+        "cli": {
+          "all_read_files_modes_unchanged": true,
+          "exit": 0,
+          "literal_notes_retrieved": true,
+          "status": "updated"
+        },
+        "kind": "brief",
+        "layout": "flat",
+        "newline": "CRLF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 0,
+          "status": "checked"
+        }
+      },
+      {
+        "api": {
+          "all_read_files_modes_unchanged": true,
+          "exit": 0,
+          "literal_notes_retrieved": true,
+          "status": "updated"
+        },
+        "case": "fenced_headings",
+        "cli": {
+          "all_read_files_modes_unchanged": true,
+          "exit": 0,
+          "literal_notes_retrieved": true,
+          "status": "updated"
+        },
+        "kind": "plan",
+        "layout": "flat",
+        "newline": "CRLF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 0,
+          "status": "checked"
+        }
+      },
+      {
+        "api": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "case": "bare_objective",
+        "cli": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "kind": "brief",
+        "layout": "grouped",
+        "newline": "LF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 1,
+          "status": "invalid"
+        }
+      },
+      {
+        "api": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "case": "suffix_objective",
+        "cli": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "kind": "brief",
+        "layout": "grouped",
+        "newline": "LF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 1,
+          "status": "invalid"
+        }
+      },
+      {
+        "api": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "case": "bare_group",
+        "cli": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "kind": "brief",
+        "layout": "grouped",
+        "newline": "LF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 1,
+          "status": "invalid"
+        }
+      },
+      {
+        "api": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "case": "suffix_group",
+        "cli": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "kind": "brief",
+        "layout": "grouped",
+        "newline": "LF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 1,
+          "status": "invalid"
+        }
+      },
+      {
+        "api": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "case": "bare_tool",
+        "cli": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "kind": "plan",
+        "layout": "grouped",
+        "newline": "LF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 1,
+          "status": "invalid"
+        }
+      },
+      {
+        "api": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "case": "suffix_tool",
+        "cli": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "kind": "plan",
+        "layout": "grouped",
+        "newline": "LF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 1,
+          "status": "invalid"
+        }
+      },
+      {
+        "api": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "case": "canonical_objective",
+        "cli": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "kind": "brief",
+        "layout": "grouped",
+        "newline": "LF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 1,
+          "status": "invalid"
+        }
+      },
+      {
+        "api": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "case": "canonical_group",
+        "cli": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "kind": "brief",
+        "layout": "grouped",
+        "newline": "LF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 1,
+          "status": "invalid"
+        }
+      },
+      {
+        "api": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "case": "canonical_tool",
+        "cli": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "kind": "plan",
+        "layout": "grouped",
+        "newline": "LF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 1,
+          "status": "invalid"
+        }
+      },
+      {
+        "api": {
+          "all_read_files_modes_unchanged": true,
+          "exit": 0,
+          "literal_notes_retrieved": true,
+          "status": "updated"
+        },
+        "case": "ordinary_heading",
+        "cli": {
+          "all_read_files_modes_unchanged": true,
+          "exit": 0,
+          "literal_notes_retrieved": true,
+          "status": "updated"
+        },
+        "kind": "brief",
+        "layout": "grouped",
+        "newline": "LF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 0,
+          "status": "checked"
+        }
+      },
+      {
+        "api": {
+          "all_read_files_modes_unchanged": true,
+          "exit": 0,
+          "literal_notes_retrieved": true,
+          "status": "updated"
+        },
+        "case": "fenced_headings",
+        "cli": {
+          "all_read_files_modes_unchanged": true,
+          "exit": 0,
+          "literal_notes_retrieved": true,
+          "status": "updated"
+        },
+        "kind": "plan",
+        "layout": "grouped",
+        "newline": "LF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 0,
+          "status": "checked"
+        }
+      },
+      {
+        "api": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "case": "bare_objective",
+        "cli": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "kind": "brief",
+        "layout": "grouped",
+        "newline": "CRLF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 1,
+          "status": "invalid"
+        }
+      },
+      {
+        "api": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "case": "suffix_objective",
+        "cli": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "kind": "brief",
+        "layout": "grouped",
+        "newline": "CRLF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 1,
+          "status": "invalid"
+        }
+      },
+      {
+        "api": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "case": "bare_group",
+        "cli": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "kind": "brief",
+        "layout": "grouped",
+        "newline": "CRLF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 1,
+          "status": "invalid"
+        }
+      },
+      {
+        "api": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "case": "suffix_group",
+        "cli": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "kind": "brief",
+        "layout": "grouped",
+        "newline": "CRLF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 1,
+          "status": "invalid"
+        }
+      },
+      {
+        "api": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "case": "bare_tool",
+        "cli": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "kind": "plan",
+        "layout": "grouped",
+        "newline": "CRLF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 1,
+          "status": "invalid"
+        }
+      },
+      {
+        "api": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "case": "suffix_tool",
+        "cli": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "kind": "plan",
+        "layout": "grouped",
+        "newline": "CRLF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 1,
+          "status": "invalid"
+        }
+      },
+      {
+        "api": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "case": "canonical_objective",
+        "cli": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "kind": "brief",
+        "layout": "grouped",
+        "newline": "CRLF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 1,
+          "status": "invalid"
+        }
+      },
+      {
+        "api": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "case": "canonical_group",
+        "cli": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "kind": "brief",
+        "layout": "grouped",
+        "newline": "CRLF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 1,
+          "status": "invalid"
+        }
+      },
+      {
+        "api": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "case": "canonical_tool",
+        "cli": {
+          "all_files_modes_unchanged": true,
+          "code": "invalid_structure",
+          "exit": 1,
+          "write_state": "not_written"
+        },
+        "kind": "plan",
+        "layout": "grouped",
+        "newline": "CRLF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 1,
+          "status": "invalid"
+        }
+      },
+      {
+        "api": {
+          "all_read_files_modes_unchanged": true,
+          "exit": 0,
+          "literal_notes_retrieved": true,
+          "status": "updated"
+        },
+        "case": "ordinary_heading",
+        "cli": {
+          "all_read_files_modes_unchanged": true,
+          "exit": 0,
+          "literal_notes_retrieved": true,
+          "status": "updated"
+        },
+        "kind": "brief",
+        "layout": "grouped",
+        "newline": "CRLF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 0,
+          "status": "checked"
+        }
+      },
+      {
+        "api": {
+          "all_read_files_modes_unchanged": true,
+          "exit": 0,
+          "literal_notes_retrieved": true,
+          "status": "updated"
+        },
+        "case": "fenced_headings",
+        "cli": {
+          "all_read_files_modes_unchanged": true,
+          "exit": 0,
+          "literal_notes_retrieved": true,
+          "status": "updated"
+        },
+        "kind": "plan",
+        "layout": "grouped",
+        "newline": "CRLF",
+        "seeded": {
+          "all_files_modes_unchanged": true,
+          "api_cli_agree": true,
+          "direct_parse_coverage_expected": true,
+          "exit": 0,
+          "status": "checked"
+        }
+      }
+    ],
+    "complete_context_controls": [
+      {
+        "all_files_modes_unchanged": true,
+        "api_cli_agree": true,
+        "complete_original_bytes": true,
+        "layout": "flat",
+        "newline": "LF"
+      },
+      {
+        "all_files_modes_unchanged": true,
+        "api_cli_agree": true,
+        "complete_original_bytes": true,
+        "layout": "flat",
+        "newline": "CRLF"
+      },
+      {
+        "all_files_modes_unchanged": true,
+        "api_cli_agree": true,
+        "complete_original_bytes": true,
+        "layout": "grouped",
+        "newline": "LF"
+      },
+      {
+        "all_files_modes_unchanged": true,
+        "api_cli_agree": true,
+        "complete_original_bytes": true,
+        "layout": "grouped",
+        "newline": "CRLF"
+      }
+    ],
+    "malformed_forms_rejected": 24,
+    "method": "Current production direct parse/coverage, document API/public CLI and seeded preflight API/public CLI",
+    "valid_controls": 8
+  },
+  "candidate_tree": "95327e9159ae138e1fb5a9d3fc5a4328c4bdcaa3",
+  "inputs": {
+    "candidate": {
+      "files": 115,
+      "tree": "95327e9159ae138e1fb5a9d3fc5a4328c4bdcaa3"
+    },
+    "canonical_manifest": {
+      "files": 115,
+      "sha256": "fb58bf7ded09836a37cecc3f43ba781cf5e17ea0b8c7ba2f48ed48ce469da523",
+      "submitted_live_exact": true
+    },
+    "changed_canonical_paths": [
+      "scripts/common/documents.py",
+      "tests/test_document_cli.py",
+      "tests/test_preflight.py"
+    ],
+    "current": [
+      "B08",
+      "E21",
+      "E22"
+    ],
+    "frozen_task_files": 149,
+    "full_regression": {
+      "attribution": "Actual retained Executor full run; independently checked, not rerun",
+      "current_inventory_exact": true,
+      "module_counts": {
+        "test_checkpointing": 18,
+        "test_decision_relationships": 6,
+        "test_document_cli": 27,
+        "test_document_groups": 15,
+        "test_preflight": 10,
+        "test_profiles": 5,
+        "test_record_cli": 31,
+        "test_record_filter": 6,
+        "test_record_surface": 17,
+        "test_review_ledger": 24,
+        "test_review_write": 11,
+        "test_skill_integration": 16,
+        "test_storage": 26,
+        "test_storage_xattrs": 5,
+        "test_task_records": 12
+      },
+      "result": "OK",
+      "seconds": "52.934",
+      "sha256": "b9dcee8af0ece369bf2fab9536718dd9a9220cd11435d70d87a8e8917302afb0",
+      "skipped": {
+        "test_storage.NativeLinuxAclTests.test_extended_acl_is_not_lost_on_replace": "skipped 'requires native Linux POSIX ACLs'"
+      },
+      "tests": 229
+    },
+    "governing": {
+      "files": 99,
+      "tree": "dfee4345d640ec0247e38d2acbcd51b4377d7012"
+    },
+    "histories": {
+      "agentic": {
+        "exact_prefix": true,
+        "later_records": [],
+        "records": 20
+      },
+      "human": {
+        "exact_prefix": true,
+        "later_records": [],
+        "records": 29
+      },
+      "ledger": {
+        "exact_prefix": true,
+        "later_records": [
+          "LE147"
+        ],
+        "records": 146
+      },
+      "risk": {
+        "exact_prefix": true,
+        "later_records": [],
+        "records": 3
+      }
+    },
+    "preserved_checkpoints": {
+      "B01": "444b5f2153e9603f9696a787b7f50cdd478151e4",
+      "B02": "6066ac705f0a87eaa741361beb83653b649fd267",
+      "B03": "9a45346d2bb9028b8838031f2f74421d56ff5d5c",
+      "B04": "8d120913b7a539007f508be557f88556765ca3ec",
+      "B05": "68e7d29ca2080163c87d6170b2b747806b55006e",
+      "B07": "73839a11e23428b0eb5fded2758136b14c969e2f"
+    },
+    "prior_planning_retained_exact": true,
+    "repository_manifest": {
+      "files": 10,
+      "sha256": "97ade80af92a726f92fcdcee780db4b473984160017963600c6983ed871220bd",
+      "submitted_live_exact": true
+    },
+    "source_criteria": {
+      "baseline_bytes": 274269,
+      "candidate_bytes": 273031,
+      "entrypoint_bytes": 8976,
+      "paths": 38
+    }
+  },
+  "limits": "Current synthetic and affected implementation evidence; not remote, full-audit, agent/evaluation or future preservation acceptance",
+  "round": "B08-execution-r01",
+  "snapshot": "5da2b6179b93ad23638beaf5ed6a1b57be48e7ed"
+}

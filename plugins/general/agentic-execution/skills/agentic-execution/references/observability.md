@@ -16,6 +16,8 @@ Capture is permitted brief incidental work under the Progress invariant and [Wai
 
 ## Content
 
+Apply [Confidentiality by Default](task-artifacts.md#confidentiality-by-default) to all diagnostic content/metadata. Do not disclose sensitive audit/correction circumstances through observations; use only permitted neutral references or skip capture. Ignored storage alone does not authorize retention.
+
 Keep each entry concise and evidence-linked: context, what happened, impact, response and evidence references, as useful. Label the basis of each claim — observed (e.g. tool output), human report, established cause (with evidence), hypothesis or unknown — and state only what that basis supports; hidden reasoning and unobservable model settings stay unknown. Note the event time when known and different from the recording time, labelling retrospective or uncertain timing. Link authoritative Task records instead of copying them, and omit secrets, private reasoning and unrelated sensitive content. Corrections are new entries referring to the earlier IDs.
 
 ## Relationship to the Task

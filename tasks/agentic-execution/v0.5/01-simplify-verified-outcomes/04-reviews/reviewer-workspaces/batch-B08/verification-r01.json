@@ -1,0 +1,1257 @@
+{
+  "boundaries": {
+    "candidate_unchanged": true,
+    "cases": [
+      {
+        "api": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "case": "bare_objective",
+        "cli": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "expected_baseline": "defect",
+        "kind": "brief",
+        "layout": "flat",
+        "newline": "LF"
+      },
+      {
+        "api": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "case": "suffix_objective",
+        "cli": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "expected_baseline": "defect",
+        "kind": "brief",
+        "layout": "flat",
+        "newline": "LF"
+      },
+      {
+        "api": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "case": "bare_group",
+        "cli": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "expected_baseline": "defect",
+        "kind": "brief",
+        "layout": "flat",
+        "newline": "LF"
+      },
+      {
+        "api": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "case": "suffix_group",
+        "cli": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "expected_baseline": "defect",
+        "kind": "brief",
+        "layout": "flat",
+        "newline": "LF"
+      },
+      {
+        "api": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "case": "bare_tool",
+        "cli": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "expected_baseline": "defect",
+        "kind": "plan",
+        "layout": "flat",
+        "newline": "LF"
+      },
+      {
+        "api": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "case": "suffix_tool",
+        "cli": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "expected_baseline": "defect",
+        "kind": "plan",
+        "layout": "flat",
+        "newline": "LF"
+      },
+      {
+        "api": {
+          "code": "invalid_structure",
+          "exit": 1,
+          "unchanged": true,
+          "write_state": "not_written"
+        },
+        "case": "canonical_objective",
+        "cli": {
+          "code": "invalid_structure",
+          "exit": 1,
+          "unchanged": true,
+          "write_state": "not_written"
+        },
+        "expected_baseline": "rejected",
+        "kind": "brief",
+        "layout": "flat",
+        "newline": "LF"
+      },
+      {
+        "api": {
+          "code": "invalid_structure",
+          "exit": 1,
+          "unchanged": true,
+          "write_state": "not_written"
+        },
+        "case": "canonical_group",
+        "cli": {
+          "code": "invalid_structure",
+          "exit": 1,
+          "unchanged": true,
+          "write_state": "not_written"
+        },
+        "expected_baseline": "rejected",
+        "kind": "brief",
+        "layout": "flat",
+        "newline": "LF"
+      },
+      {
+        "api": {
+          "code": "invalid_structure",
+          "exit": 1,
+          "unchanged": true,
+          "write_state": "not_written"
+        },
+        "case": "canonical_tool",
+        "cli": {
+          "code": "invalid_structure",
+          "exit": 1,
+          "unchanged": true,
+          "write_state": "not_written"
+        },
+        "expected_baseline": "rejected",
+        "kind": "plan",
+        "layout": "flat",
+        "newline": "LF"
+      },
+      {
+        "api": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "case": "ordinary_heading",
+        "cli": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "expected_baseline": "valid",
+        "kind": "brief",
+        "layout": "flat",
+        "newline": "LF"
+      },
+      {
+        "api": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "case": "fenced_headings",
+        "cli": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "expected_baseline": "valid",
+        "kind": "brief",
+        "layout": "flat",
+        "newline": "LF"
+      },
+      {
+        "api": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "case": "bare_objective",
+        "cli": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "expected_baseline": "defect",
+        "kind": "brief",
+        "layout": "flat",
+        "newline": "CRLF"
+      },
+      {
+        "api": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "case": "suffix_objective",
+        "cli": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "expected_baseline": "defect",
+        "kind": "brief",
+        "layout": "flat",
+        "newline": "CRLF"
+      },
+      {
+        "api": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "case": "bare_group",
+        "cli": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "expected_baseline": "defect",
+        "kind": "brief",
+        "layout": "flat",
+        "newline": "CRLF"
+      },
+      {
+        "api": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "case": "suffix_group",
+        "cli": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "expected_baseline": "defect",
+        "kind": "brief",
+        "layout": "flat",
+        "newline": "CRLF"
+      },
+      {
+        "api": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "case": "bare_tool",
+        "cli": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "expected_baseline": "defect",
+        "kind": "plan",
+        "layout": "flat",
+        "newline": "CRLF"
+      },
+      {
+        "api": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "case": "suffix_tool",
+        "cli": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "expected_baseline": "defect",
+        "kind": "plan",
+        "layout": "flat",
+        "newline": "CRLF"
+      },
+      {
+        "api": {
+          "code": "invalid_structure",
+          "exit": 1,
+          "unchanged": true,
+          "write_state": "not_written"
+        },
+        "case": "canonical_objective",
+        "cli": {
+          "code": "invalid_structure",
+          "exit": 1,
+          "unchanged": true,
+          "write_state": "not_written"
+        },
+        "expected_baseline": "rejected",
+        "kind": "brief",
+        "layout": "flat",
+        "newline": "CRLF"
+      },
+      {
+        "api": {
+          "code": "invalid_structure",
+          "exit": 1,
+          "unchanged": true,
+          "write_state": "not_written"
+        },
+        "case": "canonical_group",
+        "cli": {
+          "code": "invalid_structure",
+          "exit": 1,
+          "unchanged": true,
+          "write_state": "not_written"
+        },
+        "expected_baseline": "rejected",
+        "kind": "brief",
+        "layout": "flat",
+        "newline": "CRLF"
+      },
+      {
+        "api": {
+          "code": "invalid_structure",
+          "exit": 1,
+          "unchanged": true,
+          "write_state": "not_written"
+        },
+        "case": "canonical_tool",
+        "cli": {
+          "code": "invalid_structure",
+          "exit": 1,
+          "unchanged": true,
+          "write_state": "not_written"
+        },
+        "expected_baseline": "rejected",
+        "kind": "plan",
+        "layout": "flat",
+        "newline": "CRLF"
+      },
+      {
+        "api": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "case": "ordinary_heading",
+        "cli": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "expected_baseline": "valid",
+        "kind": "brief",
+        "layout": "flat",
+        "newline": "CRLF"
+      },
+      {
+        "api": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "case": "fenced_headings",
+        "cli": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "expected_baseline": "valid",
+        "kind": "brief",
+        "layout": "flat",
+        "newline": "CRLF"
+      },
+      {
+        "api": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "case": "bare_objective",
+        "cli": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "expected_baseline": "defect",
+        "kind": "brief",
+        "layout": "grouped",
+        "newline": "LF"
+      },
+      {
+        "api": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "case": "suffix_objective",
+        "cli": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "expected_baseline": "defect",
+        "kind": "brief",
+        "layout": "grouped",
+        "newline": "LF"
+      },
+      {
+        "api": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "case": "bare_group",
+        "cli": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "expected_baseline": "defect",
+        "kind": "brief",
+        "layout": "grouped",
+        "newline": "LF"
+      },
+      {
+        "api": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "case": "suffix_group",
+        "cli": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "expected_baseline": "defect",
+        "kind": "brief",
+        "layout": "grouped",
+        "newline": "LF"
+      },
+      {
+        "api": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "case": "bare_tool",
+        "cli": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "expected_baseline": "defect",
+        "kind": "plan",
+        "layout": "grouped",
+        "newline": "LF"
+      },
+      {
+        "api": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "case": "suffix_tool",
+        "cli": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "expected_baseline": "defect",
+        "kind": "plan",
+        "layout": "grouped",
+        "newline": "LF"
+      },
+      {
+        "api": {
+          "code": "invalid_structure",
+          "exit": 1,
+          "unchanged": true,
+          "write_state": "not_written"
+        },
+        "case": "canonical_objective",
+        "cli": {
+          "code": "invalid_structure",
+          "exit": 1,
+          "unchanged": true,
+          "write_state": "not_written"
+        },
+        "expected_baseline": "rejected",
+        "kind": "brief",
+        "layout": "grouped",
+        "newline": "LF"
+      },
+      {
+        "api": {
+          "code": "invalid_structure",
+          "exit": 1,
+          "unchanged": true,
+          "write_state": "not_written"
+        },
+        "case": "canonical_group",
+        "cli": {
+          "code": "invalid_structure",
+          "exit": 1,
+          "unchanged": true,
+          "write_state": "not_written"
+        },
+        "expected_baseline": "rejected",
+        "kind": "brief",
+        "layout": "grouped",
+        "newline": "LF"
+      },
+      {
+        "api": {
+          "code": "invalid_structure",
+          "exit": 1,
+          "unchanged": true,
+          "write_state": "not_written"
+        },
+        "case": "canonical_tool",
+        "cli": {
+          "code": "invalid_structure",
+          "exit": 1,
+          "unchanged": true,
+          "write_state": "not_written"
+        },
+        "expected_baseline": "rejected",
+        "kind": "plan",
+        "layout": "grouped",
+        "newline": "LF"
+      },
+      {
+        "api": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "case": "ordinary_heading",
+        "cli": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "expected_baseline": "valid",
+        "kind": "brief",
+        "layout": "grouped",
+        "newline": "LF"
+      },
+      {
+        "api": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "case": "fenced_headings",
+        "cli": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "expected_baseline": "valid",
+        "kind": "brief",
+        "layout": "grouped",
+        "newline": "LF"
+      },
+      {
+        "api": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "case": "bare_objective",
+        "cli": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "expected_baseline": "defect",
+        "kind": "brief",
+        "layout": "grouped",
+        "newline": "CRLF"
+      },
+      {
+        "api": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "case": "suffix_objective",
+        "cli": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "expected_baseline": "defect",
+        "kind": "brief",
+        "layout": "grouped",
+        "newline": "CRLF"
+      },
+      {
+        "api": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "case": "bare_group",
+        "cli": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "expected_baseline": "defect",
+        "kind": "brief",
+        "layout": "grouped",
+        "newline": "CRLF"
+      },
+      {
+        "api": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "case": "suffix_group",
+        "cli": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "expected_baseline": "defect",
+        "kind": "brief",
+        "layout": "grouped",
+        "newline": "CRLF"
+      },
+      {
+        "api": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "case": "bare_tool",
+        "cli": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "expected_baseline": "defect",
+        "kind": "plan",
+        "layout": "grouped",
+        "newline": "CRLF"
+      },
+      {
+        "api": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "case": "suffix_tool",
+        "cli": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "expected_baseline": "defect",
+        "kind": "plan",
+        "layout": "grouped",
+        "newline": "CRLF"
+      },
+      {
+        "api": {
+          "code": "invalid_structure",
+          "exit": 1,
+          "unchanged": true,
+          "write_state": "not_written"
+        },
+        "case": "canonical_objective",
+        "cli": {
+          "code": "invalid_structure",
+          "exit": 1,
+          "unchanged": true,
+          "write_state": "not_written"
+        },
+        "expected_baseline": "rejected",
+        "kind": "brief",
+        "layout": "grouped",
+        "newline": "CRLF"
+      },
+      {
+        "api": {
+          "code": "invalid_structure",
+          "exit": 1,
+          "unchanged": true,
+          "write_state": "not_written"
+        },
+        "case": "canonical_group",
+        "cli": {
+          "code": "invalid_structure",
+          "exit": 1,
+          "unchanged": true,
+          "write_state": "not_written"
+        },
+        "expected_baseline": "rejected",
+        "kind": "brief",
+        "layout": "grouped",
+        "newline": "CRLF"
+      },
+      {
+        "api": {
+          "code": "invalid_structure",
+          "exit": 1,
+          "unchanged": true,
+          "write_state": "not_written"
+        },
+        "case": "canonical_tool",
+        "cli": {
+          "code": "invalid_structure",
+          "exit": 1,
+          "unchanged": true,
+          "write_state": "not_written"
+        },
+        "expected_baseline": "rejected",
+        "kind": "plan",
+        "layout": "grouped",
+        "newline": "CRLF"
+      },
+      {
+        "api": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "case": "ordinary_heading",
+        "cli": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "expected_baseline": "valid",
+        "kind": "brief",
+        "layout": "grouped",
+        "newline": "CRLF"
+      },
+      {
+        "api": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "case": "fenced_headings",
+        "cli": {
+          "exit": 0,
+          "objective_inventory": [
+            "O01"
+          ],
+          "preflight": "checked",
+          "public_preflight_exit": 0,
+          "read_checks_unchanged": true,
+          "status": "updated",
+          "tool_inventory": []
+        },
+        "expected_baseline": "valid",
+        "kind": "brief",
+        "layout": "grouped",
+        "newline": "CRLF"
+      }
+    ],
+    "defect_cases": 24,
+    "limits": "Existing defective baseline only; no correction, full-suite rerun, semantic acceptance or agent evaluation",
+    "method": "Direct parse/coverage, document API/public CLI and preflight API/public CLI",
+    "rejected_controls": 12,
+    "valid_controls": 8
+  },
+  "inputs": {
+    "candidate": {
+      "files": 115,
+      "tree": "afdc6e2f8294cb8aed5a1b94d092320cee24bb0c"
+    },
+    "canonical_manifest": {
+      "files": 115,
+      "sha256": "4cb4ca23ff03074233da73fa214cf974daa61a19d7a35c2f41b4e55a5402b272"
+    },
+    "current": [
+      "B08",
+      "E21",
+      "E22"
+    ],
+    "frozen_task_files": 142,
+    "governing": {
+      "files": 99,
+      "tree": "dfee4345d640ec0247e38d2acbcd51b4377d7012"
+    },
+    "histories": {
+      "agentic": {
+        "exact_prefix": true,
+        "later_records": [],
+        "records": 20
+      },
+      "human": {
+        "exact_prefix": true,
+        "later_records": [],
+        "records": 29
+      },
+      "ledger": {
+        "exact_prefix": true,
+        "later_records": [
+          "LE143"
+        ],
+        "records": 142
+      },
+      "risk": {
+        "exact_prefix": true,
+        "later_records": [],
+        "records": 3
+      }
+    },
+    "preserved_checkpoints": {
+      "B01": "444b5f2153e9603f9696a787b7f50cdd478151e4",
+      "B02": "6066ac705f0a87eaa741361beb83653b649fd267",
+      "B03": "9a45346d2bb9028b8838031f2f74421d56ff5d5c",
+      "B04": "8d120913b7a539007f508be557f88556765ca3ec",
+      "B05": "68e7d29ca2080163c87d6170b2b747806b55006e",
+      "B07": "73839a11e23428b0eb5fded2758136b14c969e2f"
+    },
+    "prior_affected_regression": {
+      "attribution": "Retained prior run; not rerun by this checker",
+      "result": "OK",
+      "seconds": "13.362",
+      "sha256": "dc19e949286c2a6dfd43c909bcf12e1e63a45ec7665fa425d33dc82f05b33d17",
+      "skipped": 0,
+      "tests": 37
+    },
+    "prior_boundaries": {
+      "all_agreement_and_preservation_flags": true,
+      "reads": 110,
+      "rejected_no_write_controls": 8,
+      "sha256": "d63f211ebec8c8867b7451ce27c7494c9a324ab6c559d2fa2f43e2f4df63e889",
+      "updates": 10,
+      "valid_no_op_controls": 2
+    },
+    "prior_full_regression": {
+      "attribution": "Retained prior run; not rerun by this checker",
+      "result": "OK",
+      "seconds": "42.606",
+      "sha256": "e0c44b9ea2955e4b7bbe05f5186077afd83289074b7d65afa7d337756485d18b",
+      "skipped": 1,
+      "tests": 226
+    },
+    "repository_manifest": {
+      "files": 10,
+      "sha256": "97ade80af92a726f92fcdcee780db4b473984160017963600c6983ed871220bd"
+    },
+    "source_criteria": {
+      "baseline_bytes": 274269,
+      "candidate_bytes": 273031,
+      "entrypoint_bytes": 8976,
+      "paths": 38
+    }
+  },
+  "limits": "Local identity and synthetic baseline evidence only; no remote verification or future gate acceptance",
+  "round": "B08-planning-r01",
+  "snapshot": "7b83b3ebd7672c33a6fed2a2ffc3938ccddd6ca9"
+}

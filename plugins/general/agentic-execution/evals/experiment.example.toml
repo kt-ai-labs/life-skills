@@ -18,6 +18,7 @@ client = "codex"                     # executable name or path
 features = { wake_on_agent_messages = true }
 deadline_seconds = 7200
 # Optional: import ONLY a selected provider and catalog from a local Codex installation.
+# base_url requires HTTPS except strict loopback HTTP; see INFRASTRUCTURE.md's endpoint policy.
 # codex_home = "~/.codex"            # defaults to CODEX_HOME, then ~/.codex
 # provider = { id = "fictional" }    # explicit selection from model_providers; not the whole config
 # catalog_from_codex = true          # optional; freezes model_catalog_json from that home
@@ -51,6 +52,10 @@ note = "Alternate order across repetitions; one pair does not establish an effec
 snapshot = { type = "git", repo = "<path-to-skill-repository>", ref = "<commit-or-branch>" }
 [conditions.candidate]
 snapshot = { type = "worktree", repo = "<path-to-skill-repository>" }
+# Optional separate production adapter for Codex/app-server; absence means no Hook.
+# Git Skill/adapter sources must use the same repository and resolved revision.
+# recovery_adapter = { type = "worktree", repo = "<path-to-skill-repository>" }
+# A directory source uses { type = "directory", path = "<frozen-adapter>" }.
 strategy_note = "candidate under test"
 # Optional per-condition overrides:
 # [conditions.candidate.executor]

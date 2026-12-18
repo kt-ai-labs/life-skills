@@ -127,6 +127,36 @@ class PrepareTests(unittest.TestCase):
                 cfgmod.validate(raw, base=self.root)
             self.assertNotIn("synthetic-secret", str(error.exception))
 
+    def test_local_provider_survives_preparation_direct_and_imported(self):
+        home = self.root / "synthetic codex"
+        home.mkdir()
+        for mode in ("direct", "imported"):
+            for index, endpoint in enumerate(("http://localhost:8080/v1", "http://[::1]:8080/v1")):
+                settings = {"name": "Fictional", "base_url": endpoint, "wire_api": "responses",
+                            "requires_openai_auth": False, "request_max_retries": 0}
+                provider = {"id": "fictional"}
+                if mode == "direct":
+                    provider["settings"] = settings
+                else:
+                    text = "[unrelated]\nprivate = 'synthetic unrelated value'\n[model_providers.fictional]\n"
+                    text += "\n".join(key + " = " + json.dumps(value) for key, value in settings.items())
+                    (home / "config.toml").write_text(text)
+                name = f"local-{mode}-{index}"
+                raw = tomllib.loads(BASE.format(name=name, scenario="light-tool-library"))
+                raw["runtime"].update(codex_home=str(home), provider=provider)
+                config = cfgmod.validate(raw, base=self.root)
+                self.assertTrue(prepare.preflight(config)["ok"])
+                prepare.prepare_experiment(config)
+                exp = self.root / "out" / name
+                self.assertTrue(prepare.verify_prepared(exp)["ok"])
+                for condition in ("base", "cand"):
+                    rendered = tomllib.loads((exp / f"controller/{condition}.client-config.toml").read_text())
+                    self.assertEqual(rendered["model_providers"]["fictional"], settings)
+                    self.assertNotIn("unrelated", rendered)
+                    prepared = read_json(exp / f"trials/{condition}/prepared.json")
+                    self.assertEqual(prepared["runtime"]["credentials_mode"], "none")
+                    self.assertIn("provider_fingerprint", prepared["runtime"])
+
     def test_denial_baseline_and_controller_paths_cannot_be_replaced(self):
         c = self.write()
         c["runtime"]["isolation"]["writable_paths"] = codex_config.default_denied_paths()

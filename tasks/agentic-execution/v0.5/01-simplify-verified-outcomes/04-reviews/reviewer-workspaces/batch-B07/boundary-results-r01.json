@@ -1,0 +1,2665 @@
+{
+  "candidate_tree": "afdc6e2f8294cb8aed5a1b94d092320cee24bb0c",
+  "canonical_unchanged": true,
+  "discovery": {
+    "cue_sha256": "0df68810ef37c8bb889f2eec2685d43cbb0d7751d5b1f11df655d99277eea373",
+    "historical_exclusion_explicit": true,
+    "new_report_and_matching_queue_titles": true,
+    "owner": "references/discovery.md / Each Assignment"
+  },
+  "limits": "Synthetic production API/CLI and owning-source evidence only; not semantic no-work certification, actor adherence, installed-client behavior, full independent regression, complete B06 audit or empirical evaluation",
+  "read_cases": [
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "default_execution_absent",
+      "conditional_absent": [
+        "risk",
+        "execution"
+      ],
+      "findings": [],
+      "newlines": "LF",
+      "plan_api_error_type": "FileNotFoundError",
+      "plan_read_exit": 1,
+      "preflight_exit": 0,
+      "preflight_status": "checked",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "explicit_execution_absent",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "selected artifact is absent",
+          "state": "missing"
+        }
+      ],
+      "newlines": "LF",
+      "plan_api_error_type": "FileNotFoundError",
+      "plan_read_exit": 1,
+      "preflight_exit": 2,
+      "preflight_status": "partial",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [
+        "B01"
+      ],
+      "case": "explicit_valid_mapping",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [],
+      "missing_current_structure": [],
+      "newlines": "LF",
+      "plan_read_exit": 0,
+      "preflight_exit": 0,
+      "preflight_status": "checked",
+      "steps": [
+        "E01"
+      ],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [
+        "B01"
+      ],
+      "case": "valid_current",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [],
+      "missing_current_structure": [],
+      "newlines": "LF",
+      "plan_read_exit": 0,
+      "preflight_exit": 0,
+      "preflight_status": "checked",
+      "steps": [
+        "E01"
+      ],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [
+        "B01"
+      ],
+      "case": "current_without_step",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": [
+            "B01/Step identity"
+          ],
+          "state": "missing"
+        }
+      ],
+      "missing_current_structure": [
+        "B01/Step identity"
+      ],
+      "newlines": "LF",
+      "plan_read_exit": 0,
+      "preflight_exit": 2,
+      "preflight_status": "partial",
+      "steps": [],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [
+        "B01",
+        "B03"
+      ],
+      "case": "current_without_step_next_has_step",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": [
+            "B01/Step identity"
+          ],
+          "state": "missing"
+        }
+      ],
+      "missing_current_structure": [
+        "B01/Step identity"
+      ],
+      "newlines": "LF",
+      "plan_read_exit": 0,
+      "preflight_exit": 2,
+      "preflight_status": "partial",
+      "steps": [
+        "E03"
+      ],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [
+        "B01"
+      ],
+      "case": "current_without_step_fenced_step",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": [
+            "B01/Step identity"
+          ],
+          "state": "missing"
+        }
+      ],
+      "missing_current_structure": [
+        "B01/Step identity"
+      ],
+      "newlines": "LF",
+      "plan_read_exit": 0,
+      "preflight_exit": 2,
+      "preflight_status": "partial",
+      "steps": [],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [],
+      "case": "no_work_current",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": [
+            "Current Batch/identity"
+          ],
+          "state": "missing"
+        }
+      ],
+      "missing_current_structure": [
+        "Current Batch/identity"
+      ],
+      "newlines": "LF",
+      "plan_read_exit": 0,
+      "preflight_exit": 2,
+      "preflight_status": "partial",
+      "steps": [],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [],
+      "case": "no_work_without_horizons",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": [
+            "Current Batch/identity"
+          ],
+          "state": "missing"
+        }
+      ],
+      "missing_current_structure": [
+        "Current Batch/identity"
+      ],
+      "newlines": "LF",
+      "plan_read_exit": 0,
+      "preflight_exit": 2,
+      "preflight_status": "partial",
+      "steps": [],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [
+        "B02"
+      ],
+      "case": "provisional_next_only",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": [
+            "Current Batch/identity"
+          ],
+          "state": "missing"
+        }
+      ],
+      "missing_current_structure": [
+        "Current Batch/identity"
+      ],
+      "newlines": "LF",
+      "plan_read_exit": 0,
+      "preflight_exit": 2,
+      "preflight_status": "partial",
+      "steps": [],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [
+        "B03"
+      ],
+      "case": "historical_only",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": [
+            "Current Batch/identity"
+          ],
+          "state": "missing"
+        }
+      ],
+      "missing_current_structure": [
+        "Current Batch/identity"
+      ],
+      "newlines": "LF",
+      "plan_read_exit": 0,
+      "preflight_exit": 2,
+      "preflight_status": "partial",
+      "steps": [
+        "E03"
+      ],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [
+        "B01",
+        "B02"
+      ],
+      "case": "valid_current_provisional_next",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [],
+      "missing_current_structure": [],
+      "newlines": "LF",
+      "plan_read_exit": 0,
+      "preflight_exit": 0,
+      "preflight_status": "checked",
+      "steps": [
+        "E01"
+      ],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [
+        "B01",
+        "B03"
+      ],
+      "case": "valid_current_history",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [],
+      "missing_current_structure": [],
+      "newlines": "LF",
+      "plan_read_exit": 0,
+      "preflight_exit": 0,
+      "preflight_status": "checked",
+      "steps": [
+        "E01",
+        "E03"
+      ],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [
+        "B01"
+      ],
+      "case": "fenced_malformed_lookalikes",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [],
+      "missing_current_structure": [],
+      "newlines": "LF",
+      "plan_read_exit": 0,
+      "preflight_exit": 0,
+      "preflight_status": "checked",
+      "steps": [
+        "E01"
+      ],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [
+        "B01"
+      ],
+      "case": "tilde_fenced_malformed_lookalikes",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [],
+      "missing_current_structure": [],
+      "newlines": "LF",
+      "plan_read_exit": 0,
+      "preflight_exit": 0,
+      "preflight_status": "checked",
+      "steps": [
+        "E01"
+      ],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [
+        "B01"
+      ],
+      "case": "missing_batch_status",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": [
+            "B01/Status"
+          ],
+          "state": "missing"
+        }
+      ],
+      "missing_current_structure": [
+        "B01/Status"
+      ],
+      "newlines": "LF",
+      "plan_read_exit": 0,
+      "preflight_exit": 2,
+      "preflight_status": "partial",
+      "steps": [
+        "E01"
+      ],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [
+        "B01"
+      ],
+      "case": "missing_step_status",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": [
+            "E01/Status"
+          ],
+          "state": "missing"
+        }
+      ],
+      "missing_current_structure": [
+        "E01/Status"
+      ],
+      "newlines": "LF",
+      "plan_read_exit": 0,
+      "preflight_exit": 2,
+      "preflight_status": "partial",
+      "steps": [
+        "E01"
+      ],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "empty_batch_status",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "expected nonempty single-line metadata",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "LF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "empty_step_status",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "expected nonempty single-line metadata",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "LF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "duplicate_step_status",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "duplicate metadata field: Status",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "LF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "misplaced_step",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "duplicate or misplaced Step",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "LF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "step_without_batch",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "duplicate or misplaced Step",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "LF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "misplaced_batch",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "duplicate or misplaced batch",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "LF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "duplicate_step",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "duplicate or misplaced Step",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "LF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "duplicate_batch",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "duplicate or misplaced batch",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "LF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "multiple_current_batches",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "more than one Current Batch",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "LF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "batch_outside_region",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "batch/Step outside its region",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "LF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [
+        "B01"
+      ],
+      "case": "unknown_step_mapping",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": {
+            "E01/Mapping": [
+              "O99"
+            ]
+          },
+          "state": "invalid"
+        }
+      ],
+      "missing_current_structure": [],
+      "newlines": "LF",
+      "plan_read_exit": 0,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "steps": [
+        "E01"
+      ],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [
+        "B01"
+      ],
+      "case": "unknown_batch_objective",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": {
+            "B01/Objectives": [
+              "O99"
+            ]
+          },
+          "state": "invalid"
+        }
+      ],
+      "missing_current_structure": [],
+      "newlines": "LF",
+      "plan_read_exit": 0,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "steps": [
+        "E01"
+      ],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "empty_present_plan",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "unterminated Markdown; possible partial write",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "LF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "missing_final_newline",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "unterminated Markdown; possible partial write",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "LF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "unclosed_fence",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "unclosed fenced code",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "LF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "deeper_than_six",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "Execution Plan headings deeper than six are unsupported",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "LF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [
+        "B01"
+      ],
+      "case": "nonidentity_subheading",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [],
+      "missing_current_structure": [],
+      "newlines": "LF",
+      "plan_read_exit": 0,
+      "preflight_exit": 0,
+      "preflight_status": "checked",
+      "steps": [
+        "E01"
+      ],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [
+        "B01"
+      ],
+      "case": "missing_step_inputs",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "E01/Inputs",
+          "state": "missing"
+        }
+      ],
+      "missing_current_structure": [],
+      "newlines": "LF",
+      "plan_read_exit": 0,
+      "preflight_exit": 2,
+      "preflight_status": "partial",
+      "steps": [
+        "E01"
+      ],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [
+        "B01"
+      ],
+      "case": "missing_step_action",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "E01/Action",
+          "state": "missing"
+        }
+      ],
+      "missing_current_structure": [],
+      "newlines": "LF",
+      "plan_read_exit": 0,
+      "preflight_exit": 2,
+      "preflight_status": "partial",
+      "steps": [
+        "E01"
+      ],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [
+        "B01"
+      ],
+      "case": "missing_step_completion",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "E01/Completion",
+          "state": "missing"
+        }
+      ],
+      "missing_current_structure": [],
+      "newlines": "LF",
+      "plan_read_exit": 0,
+      "preflight_exit": 2,
+      "preflight_status": "partial",
+      "steps": [
+        "E01"
+      ],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [
+        "B01"
+      ],
+      "case": "missing_step_evidence",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "E01/Evidence",
+          "state": "missing"
+        }
+      ],
+      "missing_current_structure": [],
+      "newlines": "LF",
+      "plan_read_exit": 0,
+      "preflight_exit": 2,
+      "preflight_status": "partial",
+      "steps": [
+        "E01"
+      ],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [
+        "B01"
+      ],
+      "case": "missing_step_mapping",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "E01/Mapping",
+          "state": "missing"
+        }
+      ],
+      "missing_current_structure": [],
+      "newlines": "LF",
+      "plan_read_exit": 0,
+      "preflight_exit": 2,
+      "preflight_status": "partial",
+      "steps": [
+        "E01"
+      ],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "malformed_B_bare",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "invalid B identity",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "LF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "malformed_B_suffix",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "invalid B identity",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "LF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "malformed_B_tight_pipe",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "invalid B identity",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "LF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "malformed_B_empty_title",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "invalid B identity",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "LF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "malformed_B_short",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "invalid B identity",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "LF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "malformed_B_zero",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "invalid B identity",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "LF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "malformed_B_noncanonical_padding",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "invalid B identity",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "LF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "malformed_B_wrong_separator",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "invalid B identity",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "LF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "malformed_E_bare",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "invalid E identity",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "LF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "malformed_E_suffix",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "invalid E identity",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "LF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "malformed_E_tight_pipe",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "invalid E identity",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "LF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "malformed_E_empty_title",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "invalid E identity",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "LF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "malformed_E_short",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "invalid E identity",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "LF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "malformed_E_zero",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "invalid E identity",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "LF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "malformed_E_noncanonical_padding",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "invalid E identity",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "LF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "malformed_E_wrong_separator",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "invalid E identity",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "LF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "default_execution_absent",
+      "conditional_absent": [
+        "risk",
+        "execution"
+      ],
+      "findings": [],
+      "newlines": "CRLF",
+      "plan_api_error_type": "FileNotFoundError",
+      "plan_read_exit": 1,
+      "preflight_exit": 0,
+      "preflight_status": "checked",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "explicit_execution_absent",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "selected artifact is absent",
+          "state": "missing"
+        }
+      ],
+      "newlines": "CRLF",
+      "plan_api_error_type": "FileNotFoundError",
+      "plan_read_exit": 1,
+      "preflight_exit": 2,
+      "preflight_status": "partial",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [
+        "B01"
+      ],
+      "case": "explicit_valid_mapping",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [],
+      "missing_current_structure": [],
+      "newlines": "CRLF",
+      "plan_read_exit": 0,
+      "preflight_exit": 0,
+      "preflight_status": "checked",
+      "steps": [
+        "E01"
+      ],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [
+        "B01"
+      ],
+      "case": "valid_current",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [],
+      "missing_current_structure": [],
+      "newlines": "CRLF",
+      "plan_read_exit": 0,
+      "preflight_exit": 0,
+      "preflight_status": "checked",
+      "steps": [
+        "E01"
+      ],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [
+        "B01"
+      ],
+      "case": "current_without_step",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": [
+            "B01/Step identity"
+          ],
+          "state": "missing"
+        }
+      ],
+      "missing_current_structure": [
+        "B01/Step identity"
+      ],
+      "newlines": "CRLF",
+      "plan_read_exit": 0,
+      "preflight_exit": 2,
+      "preflight_status": "partial",
+      "steps": [],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [
+        "B01",
+        "B03"
+      ],
+      "case": "current_without_step_next_has_step",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": [
+            "B01/Step identity"
+          ],
+          "state": "missing"
+        }
+      ],
+      "missing_current_structure": [
+        "B01/Step identity"
+      ],
+      "newlines": "CRLF",
+      "plan_read_exit": 0,
+      "preflight_exit": 2,
+      "preflight_status": "partial",
+      "steps": [
+        "E03"
+      ],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [
+        "B01"
+      ],
+      "case": "current_without_step_fenced_step",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": [
+            "B01/Step identity"
+          ],
+          "state": "missing"
+        }
+      ],
+      "missing_current_structure": [
+        "B01/Step identity"
+      ],
+      "newlines": "CRLF",
+      "plan_read_exit": 0,
+      "preflight_exit": 2,
+      "preflight_status": "partial",
+      "steps": [],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [],
+      "case": "no_work_current",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": [
+            "Current Batch/identity"
+          ],
+          "state": "missing"
+        }
+      ],
+      "missing_current_structure": [
+        "Current Batch/identity"
+      ],
+      "newlines": "CRLF",
+      "plan_read_exit": 0,
+      "preflight_exit": 2,
+      "preflight_status": "partial",
+      "steps": [],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [],
+      "case": "no_work_without_horizons",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": [
+            "Current Batch/identity"
+          ],
+          "state": "missing"
+        }
+      ],
+      "missing_current_structure": [
+        "Current Batch/identity"
+      ],
+      "newlines": "CRLF",
+      "plan_read_exit": 0,
+      "preflight_exit": 2,
+      "preflight_status": "partial",
+      "steps": [],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [
+        "B02"
+      ],
+      "case": "provisional_next_only",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": [
+            "Current Batch/identity"
+          ],
+          "state": "missing"
+        }
+      ],
+      "missing_current_structure": [
+        "Current Batch/identity"
+      ],
+      "newlines": "CRLF",
+      "plan_read_exit": 0,
+      "preflight_exit": 2,
+      "preflight_status": "partial",
+      "steps": [],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [
+        "B03"
+      ],
+      "case": "historical_only",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": [
+            "Current Batch/identity"
+          ],
+          "state": "missing"
+        }
+      ],
+      "missing_current_structure": [
+        "Current Batch/identity"
+      ],
+      "newlines": "CRLF",
+      "plan_read_exit": 0,
+      "preflight_exit": 2,
+      "preflight_status": "partial",
+      "steps": [
+        "E03"
+      ],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [
+        "B01",
+        "B02"
+      ],
+      "case": "valid_current_provisional_next",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [],
+      "missing_current_structure": [],
+      "newlines": "CRLF",
+      "plan_read_exit": 0,
+      "preflight_exit": 0,
+      "preflight_status": "checked",
+      "steps": [
+        "E01"
+      ],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [
+        "B01",
+        "B03"
+      ],
+      "case": "valid_current_history",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [],
+      "missing_current_structure": [],
+      "newlines": "CRLF",
+      "plan_read_exit": 0,
+      "preflight_exit": 0,
+      "preflight_status": "checked",
+      "steps": [
+        "E01",
+        "E03"
+      ],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [
+        "B01"
+      ],
+      "case": "fenced_malformed_lookalikes",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [],
+      "missing_current_structure": [],
+      "newlines": "CRLF",
+      "plan_read_exit": 0,
+      "preflight_exit": 0,
+      "preflight_status": "checked",
+      "steps": [
+        "E01"
+      ],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [
+        "B01"
+      ],
+      "case": "tilde_fenced_malformed_lookalikes",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [],
+      "missing_current_structure": [],
+      "newlines": "CRLF",
+      "plan_read_exit": 0,
+      "preflight_exit": 0,
+      "preflight_status": "checked",
+      "steps": [
+        "E01"
+      ],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [
+        "B01"
+      ],
+      "case": "missing_batch_status",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": [
+            "B01/Status"
+          ],
+          "state": "missing"
+        }
+      ],
+      "missing_current_structure": [
+        "B01/Status"
+      ],
+      "newlines": "CRLF",
+      "plan_read_exit": 0,
+      "preflight_exit": 2,
+      "preflight_status": "partial",
+      "steps": [
+        "E01"
+      ],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [
+        "B01"
+      ],
+      "case": "missing_step_status",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": [
+            "E01/Status"
+          ],
+          "state": "missing"
+        }
+      ],
+      "missing_current_structure": [
+        "E01/Status"
+      ],
+      "newlines": "CRLF",
+      "plan_read_exit": 0,
+      "preflight_exit": 2,
+      "preflight_status": "partial",
+      "steps": [
+        "E01"
+      ],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "empty_batch_status",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "expected nonempty single-line metadata",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "CRLF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "empty_step_status",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "expected nonempty single-line metadata",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "CRLF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "duplicate_step_status",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "duplicate metadata field: Status",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "CRLF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "misplaced_step",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "duplicate or misplaced Step",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "CRLF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "step_without_batch",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "duplicate or misplaced Step",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "CRLF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "misplaced_batch",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "duplicate or misplaced batch",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "CRLF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "duplicate_step",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "duplicate or misplaced Step",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "CRLF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "duplicate_batch",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "duplicate or misplaced batch",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "CRLF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "multiple_current_batches",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "more than one Current Batch",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "CRLF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "batch_outside_region",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "batch/Step outside its region",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "CRLF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [
+        "B01"
+      ],
+      "case": "unknown_step_mapping",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": {
+            "E01/Mapping": [
+              "O99"
+            ]
+          },
+          "state": "invalid"
+        }
+      ],
+      "missing_current_structure": [],
+      "newlines": "CRLF",
+      "plan_read_exit": 0,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "steps": [
+        "E01"
+      ],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [
+        "B01"
+      ],
+      "case": "unknown_batch_objective",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": {
+            "B01/Objectives": [
+              "O99"
+            ]
+          },
+          "state": "invalid"
+        }
+      ],
+      "missing_current_structure": [],
+      "newlines": "CRLF",
+      "plan_read_exit": 0,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "steps": [
+        "E01"
+      ],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "empty_present_plan",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "unterminated Markdown; possible partial write",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "CRLF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "missing_final_newline",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "unterminated Markdown; possible partial write",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "CRLF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "unclosed_fence",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "unclosed fenced code",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "CRLF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "deeper_than_six",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "Execution Plan headings deeper than six are unsupported",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "CRLF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [
+        "B01"
+      ],
+      "case": "nonidentity_subheading",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [],
+      "missing_current_structure": [],
+      "newlines": "CRLF",
+      "plan_read_exit": 0,
+      "preflight_exit": 0,
+      "preflight_status": "checked",
+      "steps": [
+        "E01"
+      ],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [
+        "B01"
+      ],
+      "case": "missing_step_inputs",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "E01/Inputs",
+          "state": "missing"
+        }
+      ],
+      "missing_current_structure": [],
+      "newlines": "CRLF",
+      "plan_read_exit": 0,
+      "preflight_exit": 2,
+      "preflight_status": "partial",
+      "steps": [
+        "E01"
+      ],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [
+        "B01"
+      ],
+      "case": "missing_step_action",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "E01/Action",
+          "state": "missing"
+        }
+      ],
+      "missing_current_structure": [],
+      "newlines": "CRLF",
+      "plan_read_exit": 0,
+      "preflight_exit": 2,
+      "preflight_status": "partial",
+      "steps": [
+        "E01"
+      ],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [
+        "B01"
+      ],
+      "case": "missing_step_completion",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "E01/Completion",
+          "state": "missing"
+        }
+      ],
+      "missing_current_structure": [],
+      "newlines": "CRLF",
+      "plan_read_exit": 0,
+      "preflight_exit": 2,
+      "preflight_status": "partial",
+      "steps": [
+        "E01"
+      ],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [
+        "B01"
+      ],
+      "case": "missing_step_evidence",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "E01/Evidence",
+          "state": "missing"
+        }
+      ],
+      "missing_current_structure": [],
+      "newlines": "CRLF",
+      "plan_read_exit": 0,
+      "preflight_exit": 2,
+      "preflight_status": "partial",
+      "steps": [
+        "E01"
+      ],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "batches": [
+        "B01"
+      ],
+      "case": "missing_step_mapping",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "E01/Mapping",
+          "state": "missing"
+        }
+      ],
+      "missing_current_structure": [],
+      "newlines": "CRLF",
+      "plan_read_exit": 0,
+      "preflight_exit": 2,
+      "preflight_status": "partial",
+      "steps": [
+        "E01"
+      ],
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "malformed_B_bare",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "invalid B identity",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "CRLF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "malformed_B_suffix",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "invalid B identity",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "CRLF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "malformed_B_tight_pipe",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "invalid B identity",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "CRLF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "malformed_B_empty_title",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "invalid B identity",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "CRLF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "malformed_B_short",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "invalid B identity",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "CRLF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "malformed_B_zero",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "invalid B identity",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "CRLF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "malformed_B_noncanonical_padding",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "invalid B identity",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "CRLF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "malformed_B_wrong_separator",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "invalid B identity",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "CRLF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "malformed_E_bare",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "invalid E identity",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "CRLF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "malformed_E_suffix",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "invalid E identity",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "CRLF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "malformed_E_tight_pipe",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "invalid E identity",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "CRLF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "malformed_E_empty_title",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "invalid E identity",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "CRLF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "malformed_E_short",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "invalid E identity",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "CRLF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "malformed_E_zero",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "invalid E identity",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "CRLF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "malformed_E_noncanonical_padding",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "invalid E identity",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "CRLF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "malformed_E_wrong_separator",
+      "conditional_absent": [
+        "risk"
+      ],
+      "findings": [
+        {
+          "artifact": "execution",
+          "reason": "invalid E identity",
+          "state": "invalid"
+        }
+      ],
+      "newlines": "CRLF",
+      "plan_api_error_type": "RecordError",
+      "plan_read_exit": 1,
+      "preflight_exit": 1,
+      "preflight_status": "invalid",
+      "unsupported": []
+    }
+  ],
+  "round": "B07-execution-r01",
+  "set_cases": [
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_reject": true,
+      "case": "malformed_candidate",
+      "cli_exit": 1,
+      "newlines": "LF",
+      "write_state": "not_written"
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_reject": true,
+      "case": "duplicate_candidate",
+      "cli_exit": 1,
+      "newlines": "LF",
+      "write_state": "not_written"
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_reject": true,
+      "case": "peer_boundary_candidate",
+      "cli_exit": 1,
+      "newlines": "LF",
+      "write_state": "not_written"
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_reject": true,
+      "case": "stale_token",
+      "cli_exit": 1,
+      "newlines": "LF",
+      "write_state": "not_written"
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "valid_no_op",
+      "cli_exit": 0,
+      "newlines": "LF",
+      "status": "unchanged"
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_reject": true,
+      "case": "malformed_candidate",
+      "cli_exit": 1,
+      "newlines": "CRLF",
+      "write_state": "not_written"
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_reject": true,
+      "case": "duplicate_candidate",
+      "cli_exit": 1,
+      "newlines": "CRLF",
+      "write_state": "not_written"
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_reject": true,
+      "case": "peer_boundary_candidate",
+      "cli_exit": 1,
+      "newlines": "CRLF",
+      "write_state": "not_written"
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_reject": true,
+      "case": "stale_token",
+      "cli_exit": 1,
+      "newlines": "CRLF",
+      "write_state": "not_written"
+    },
+    {
+      "all_fixture_bytes_unchanged": true,
+      "api_cli_agree": true,
+      "case": "valid_no_op",
+      "cli_exit": 0,
+      "newlines": "CRLF",
+      "status": "unchanged"
+    }
+  ],
+  "snapshot": "2eecb0e24615305662a555074e47c4a2580f2d48",
+  "source_sha256": {
+    "common/documents.py": "10d4e858035c12021433b26356d45c4985dd56ad3efc57758c511bee8ebb2852",
+    "common/markdown.py": "e87afdd1617b3f6a973be049025e80136df9f3066b0b554a8ebbc11721d672d4",
+    "common/preflight.py": "3abeea060fec6ef39eeb71f13be522012229ca25eb003c5d1f1f39caa3b4e4d1",
+    "common/task_records.py": "3e9099246fe22e56bc4a4b84c3295717a31e88eb290203216e1668a1ea1afc54",
+    "execution-plan/section.py": "7e7b1d8f7a3c910a26e48d401ecbbcc74a101c6d02a156f8e5ebb9d581da0456",
+    "task/check.py": "9a012d8c1460c9f7b1952c9707b509336a6b7646e823f3393cab67435be3da0e"
+  }
+}

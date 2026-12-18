@@ -7,6 +7,7 @@ Relative paths resolve against the configuration file's directory.
 """
 from __future__ import annotations
 
+import ipaddress
 import json
 import math
 import os
@@ -27,6 +28,41 @@ CREDENTIAL_MODES = ("none", "copy-file")
 PROVIDER_FIELDS = {"name": str, "base_url": str, "wire_api": str, "requires_openai_auth": bool,
                    "supports_websockets": bool, "request_max_retries": int, "stream_max_retries": int,
                    "stream_idle_timeout_ms": int}
+
+
+def _provider_endpoint(endpoint: str) -> None:
+    error = "Provider endpoint must be HTTPS or strict loopback HTTP, without credentials, query or fragment; authority and port must be valid"
+    # urlsplit normalizes some whitespace and tolerates empty delimiters and bracket suffixes.
+    if any(c.isspace() or ord(c) < 32 or ord(c) == 127 for c in endpoint) or any(c in endpoint for c in "\\?#"):
+        raise EvalKitError(error)
+    try:
+        url = urlsplit(endpoint)
+        host = url.hostname
+        if url.scheme not in ("https", "http") or not host or any(c in url.netloc for c in "@%"):
+            raise ValueError
+        if url.netloc.startswith("["):
+            end = url.netloc.index("]")
+            ip = ipaddress.IPv6Address(host)
+            suffix = url.netloc[end + 1:]
+            if suffix and not re.fullmatch(r":[0-9]+", suffix):
+                raise ValueError
+        else:
+            if any(c in url.netloc for c in "[]") or url.netloc.count(":") > 1:
+                raise ValueError
+            if ":" in url.netloc and not re.fullmatch(r"[0-9]+", url.netloc.rsplit(":", 1)[1]):
+                raise ValueError
+            try:
+                ip = ipaddress.IPv4Address(host)
+            except ipaddress.AddressValueError:
+                ip = None
+        if url.port is not None and not 1 <= url.port <= 65535:
+            raise ValueError
+        local = host == "localhost" or ip is not None and (
+            ip.is_loopback if ip.version == 4 else ip == ipaddress.IPv6Address("::1"))
+        if url.scheme == "http" and not local:
+            raise ValueError
+    except ValueError:
+        raise EvalKitError(error) from None
 
 
 def _codex_import(raw: dict, base: Path) -> dict:
@@ -64,9 +100,7 @@ def _codex_import(raw: dict, base: Path) -> dict:
             if type(value) is int and value < 0:
                 raise EvalKitError(f"Selected provider setting must be nonnegative: {key}")
         if "base_url" in settings:
-            url = urlsplit(settings["base_url"])
-            if url.scheme not in ("http", "https") or not url.hostname or url.username or url.password or url.query or url.fragment:
-                raise EvalKitError("Provider endpoint must be HTTP(S), without credentials, query or fragment")
+            _provider_endpoint(settings["base_url"])
         if settings.get("wire_api", "responses") != "responses":
             raise EvalKitError("Only the Codex responses wire API is supported")
         out["provider"] = {"id": pid, "settings": dict(settings)}
@@ -134,10 +168,11 @@ def _isolation_paths(isolation: dict, key: str, base: Path) -> list[str]:
     return [_resolve(base, p) for p in paths]
 
 
-def _source(raw: Any, base: Path, where: str) -> dict[str, Any]:
+def _source(raw: Any, base: Path, where: str, *, adapter: bool = False) -> dict[str, Any]:
     if not isinstance(raw, dict):
         raise EvalKitError(f"Configuration {where} must be a table")
-    _only(raw, {"type", "repo", "ref", "path", "skill_path"}, where)
+    path_key = "adapter_path" if adapter else "skill_path"
+    _only(raw, {"type", "repo", "ref", "path", path_key}, where)
     kind = raw.get("type")
     out: dict[str, Any] = {"type": kind}
     if kind == "git":
@@ -149,8 +184,8 @@ def _source(raw: Any, base: Path, where: str) -> dict[str, Any]:
         out["path"] = _resolve(base, _require(raw, "path", str, where))
     else:
         raise EvalKitError(f"Configuration {where}.type must be git, worktree or directory")
-    if "skill_path" in raw:
-        out["skill_path"] = _require(raw, "skill_path", str, where)
+    if path_key in raw:
+        out["skill_path"] = _require(raw, path_key, str, where)
     return out
 
 
@@ -244,8 +279,13 @@ def validate(raw: dict[str, Any], *, base: Path) -> dict[str, Any]:
             raise EvalKitError(f"Condition name is not file-safe: {cname!r}")
         if not isinstance(c, dict):
             raise EvalKitError(f"conditions.{cname} must be a table")
-        _only(c, {"snapshot", "executor", "reviewer", "strategy_note", "client"}, f"conditions.{cname}")
+        _only(c, {"snapshot", "recovery_adapter", "executor", "reviewer", "strategy_note", "client"}, f"conditions.{cname}")
         cond = {"snapshot": _source(c.get("snapshot"), base, f"conditions.{cname}.snapshot")}
+        if "recovery_adapter" in c:
+            if harness != "codex" or route != "app-server":
+                raise EvalKitError("recovery_adapter requires the Codex app-server route")
+            cond["recovery_adapter"] = _source(c["recovery_adapter"], base,
+                                                f"conditions.{cname}.recovery_adapter", adapter=True)
         for role in ("executor", "reviewer"):
             cond[role] = _profile(c[role], f"conditions.{cname}.{role}") if role in c else dict(profiles[role])
         cond["strategy_note"] = str(c.get("strategy_note", ""))

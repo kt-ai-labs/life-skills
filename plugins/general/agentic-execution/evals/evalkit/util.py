@@ -7,11 +7,11 @@ import os
 import re
 import stat
 import tempfile
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any, BinaryIO, Iterator
 
 try:
     import fcntl
@@ -171,14 +171,14 @@ class Row:
     length: int = 0
 
 
-def read_jsonl(path: Path, *, byte_limit: int | None = None) -> Iterator[Row]:
+def read_jsonl(path: Path | BinaryIO, *, byte_limit: int | None = None) -> Iterator[Row]:
     """Yield every physical line. Malformed lines are *reported*, never skipped silently.
 
     A final line without a newline that fails to parse is a truncated tail (a live writer or crash),
     distinguished from a malformed complete line. `byte_limit` restricts to a frozen prefix.
     """
     offset = 0
-    with path.open("rb") as f:
+    with path.open("rb") if isinstance(path, Path) else nullcontext(path) as f:
         for number, raw in enumerate(f, 1):
             if byte_limit is not None and offset + len(raw) > byte_limit:
                 break

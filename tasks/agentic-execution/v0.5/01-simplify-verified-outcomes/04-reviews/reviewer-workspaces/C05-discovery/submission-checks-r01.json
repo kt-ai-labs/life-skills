@@ -1,0 +1,142 @@
+{
+  "effective_c04": "7679d62d5b365aeb729ab93d2e173720856bce49",
+  "governing": "99bc92ff02bd5da78ea4dcb134dd99d0cef0df83",
+  "histories": {
+    "agentic": {
+      "later_records": [],
+      "prefix_preserved": true,
+      "submitted_records": 15
+    },
+    "human": {
+      "later_records": [],
+      "prefix_preserved": true,
+      "submitted_records": 26
+    },
+    "ledger": {
+      "later_records": [
+        "LE104"
+      ],
+      "prefix_preserved": true,
+      "submitted_records": 103
+    },
+    "risk": {
+      "later_records": [],
+      "prefix_preserved": true,
+      "submitted_records": 3
+    }
+  },
+  "limits": [
+    "Structural checks do not establish semantic adequacy or authority.",
+    "Navigation covers only explicitly loaded ordinary targets.",
+    "No test suite, fixture, D17 execution, evaluation or Git mutation."
+  ],
+  "paired_documents": {
+    "brief": {
+      "coverage": {
+        "authority": "not_evaluated",
+        "counterpart": {
+          "artifact": "01-task/task-plan.md",
+          "gaps": [],
+          "status": "read"
+        },
+        "missing_local_dependencies": [],
+        "missing_required_content": [],
+        "semantic_completeness": "not_evaluated"
+      },
+      "dependencies": {
+        "O01": [],
+        "O02": [
+          "O01"
+        ],
+        "O03": [
+          "O01",
+          "O02"
+        ],
+        "O04": [
+          "O01",
+          "O02",
+          "O03"
+        ]
+      },
+      "objective_names": [
+        "O01 | Simplify the workflow and operational contract",
+        "O02 | Move justified mechanical responsibilities into bounded helpers",
+        "O03 | Maintain a coherent repository and package",
+        "O04 | Establish verified improvement and a recoverable handoff"
+      ],
+      "original_objective_bodies_preserved": true,
+      "status": "Draft"
+    },
+    "plan": {
+      "coverage": {
+        "authority": "not_evaluated",
+        "counterpart": {
+          "artifact": "01-task/task-brief.md",
+          "gaps": [],
+          "status": "read"
+        },
+        "missing_local_dependencies": [],
+        "missing_required_content": [],
+        "semantic_completeness": "not_evaluated"
+      },
+      "dependencies": {
+        "O01": [],
+        "O02": [
+          "O01"
+        ],
+        "O03": [
+          "O01",
+          "O02"
+        ],
+        "O04": [
+          "O01",
+          "O02",
+          "O03"
+        ]
+      },
+      "objective_names": [
+        "O01 | Simplify the workflow and operational contract",
+        "O02 | Move justified mechanical responsibilities into bounded helpers",
+        "O03 | Maintain a coherent repository and package",
+        "O04 | Establish verified improvement and a recoverable handoff"
+      ],
+      "original_objective_bodies_preserved": true,
+      "status": "Draft"
+    }
+  },
+  "retained_batches": [
+    {
+      "batch": "B01",
+      "checkpoint": "444b5f2153e9603f9696a787b7f50cdd478151e4",
+      "manifest_inputs": 12,
+      "records_preserved": true,
+      "reviewed": "5f50289a1072c894a9bd8da08effa759ae0f8bf6"
+    },
+    {
+      "batch": "B02",
+      "checkpoint": "6066ac705f0a87eaa741361beb83653b649fd267",
+      "manifest_inputs": 13,
+      "records_preserved": true,
+      "reviewed": "cc31e2111ea1f9257dbf5db708f07ff72be53db3"
+    },
+    {
+      "batch": "B03",
+      "checkpoint": "9a45346d2bb9028b8838031f2f74421d56ff5d5c",
+      "manifest_inputs": 13,
+      "records_preserved": true,
+      "reviewed": "143d4d159c397804899b12302594cc6967e9bade"
+    },
+    {
+      "batch": "B04",
+      "checkpoint": "8d120913b7a539007f508be557f88556765ca3ec",
+      "manifest_inputs": 17,
+      "records_preserved": true,
+      "reviewed": "562148cd5f79eaaec2d06f80d3c0657235528142"
+    }
+  ],
+  "risk_snapshot_unchanged": true,
+  "selected_ordinary_links_checked": 352,
+  "selected_ordinary_missing_links": [],
+  "snapshot": "4e898659faf9cd1cb1e66e906abc0413732472bf",
+  "status": "passed"
+}

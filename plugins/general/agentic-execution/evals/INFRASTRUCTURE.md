@@ -78,7 +78,81 @@ EVALS="../life-skills/plugins/general/agentic-execution/evals"
 
 For a config at that project's root, select `snapshot = { type = "git", repo = "../life-skills", ref = "<full-SHA>" }` or `{ type = "worktree", repo = "../life-skills" }`. Set `output_root = "plugins/general/agentic-execution/runs"` and the explicit Git-worktree opt-in. A deeper config needs correspondingly adjusted relative paths. A preserved complete Skill directory uses `{ type = "directory", path = "<frozen-Skill>" }`; its content fingerprint remains the identity, while Git provenance is unknown. Committed and uncommitted sources retain the existing snapshot/fingerprint contracts and never require checkout, stash or source writes. Keep retained historical manifests unchanged; use new replay configs to map relocated evidence and explicitly select preserved source revisions. Retain a self-contained Git bundle or versioned complete snapshots for revisions that may disappear from branch history.
 
-`verify-prepared` checks controller-owned preparation evidence (manifest, controller copies, frozen snapshots, rendered client configuration hash) for every condition, and agent-visible pre-launch state only for conditions that have not started (installed Skill, fixtures, fixture HEAD, prompt, no other files under `.agents/` or `.claude/`, no pre-existing `client-home/`); an executed condition is reported as `executed`, so the next condition stays launchable.
+Directory sources fail as a whole before selected file contents are read or snapshot
+storage is created when their complete inventory contains recognized confidential
+artifacts: `private-evidence/`, `.auth/`, `.env`, `.env.*`, `auth.json`,
+`credentials.json`, `cookies.json`, `auth-state.json`, `*.auth-state.json`, or
+`storage-state*.json`, `storage_state*.json`, `storageState*.json` (case-insensitive).
+Selected/empty recognized roots are also rejected; nominal examples receive no
+exception. Default non-Skill exclusions still apply, but recognized contamination
+cannot be silently filtered into a purported complete snapshot.
+
+For directories in a Git worktree, native Git must be available. Applicable nested,
+info and configured global ignore rules, including negation and tracked-file
+semantics, are checked against capture candidates; ignored candidates cause
+rejection. Unexpected Git discovery/query failures fail closed. This directory-only
+validation does not alter Git/worktree source selection or content identity. Clean
+inputs retain the same path/hash/executable-bit fingerprint and freeze/install
+semantics. Ignore configuration determines eligibility, not fingerprint identity.
+
+This is a name/ignore-based protection boundary for stable sources, not a secret-value
+scanner or confidentiality certificate. Unknown renamed secrets and adversarial
+changes after validation remain outside it. Observed inventory/content changes fail
+consistency checks, but capture is not a transactional filesystem snapshot. No
+permission migration or additional local-account access guarantee is introduced.
+
+`verify-prepared` checks controller-owned preparation evidence (manifest, controller copies, frozen snapshots, rendered client configuration hash) for every condition, and agent-visible pre-launch state only for conditions that have not started (installed Skill and explicitly selected adapter, fixtures, fixture HEAD, prompt, no undeclared files under `.agents/` or `.claude/`, no pre-existing `client-home/`); an executed condition is reported as `executed`, so the next condition stays launchable.
+
+### Optional Production Recovery Adapter
+
+For Codex App Server conditions, `recovery_adapter` selects the separate production
+component using the same Git/worktree/directory source forms. Its optional repository
+path key is `adapter_path`; the default is `plugins/general/agentic-execution/codex`.
+Absence means no installed adapter or active production Hook. Corresponding Git
+Skill/adapter selections must identify the same repository and resolved commit.
+Explicit non-Git pairs retain separate content/provenance, not asserted same-revision
+identity. Capture requires `adapter.py`, uses the existing content/mode machinery
+and separate store, and installs exact contents at `.agents/codex/` beside the Skill.
+No adapter-as-Skill wrapper, compatibility mode or source writes are introduced.
+
+Preparation requires a fixture Git worktree and Python 3.12+. It renders the selected
+production `hooks.example.json` into `.codex/hooks.json` with the exact available
+interpreter and final installed paths, fully ignores root `.agentic-execution/`,
+and adds bounded actual-Root registration guidance to the prompt. All are protected
+before fixture commit/fingerprints. Existing declarations and explicitly disabled
+native hooks are refused. Interpreter identity, adapter/Skill contents/modes,
+declaration/configuration, full ignore and source-denial checks remain required.
+No registration is controller-spoofed, and no global Hook is enabled.
+
+Eventual startup acquires native declaration key/hash through cwd `hooks/list`,
+matches exactly the selected project command/source/event/matcher and protected
+inputs, then supplies only `hooks.state` to `thread/start`. It requires the actual
+declaration/payload event `SessionStart` to correspond to native `sessionStart`.
+The single listing group must match the requested workspace, include well-typed
+required metadata and contain no discovery errors; the thread-scoped request must
+return that same workspace/declaration. It requires the actual
+Root's attested model, cwd, approval policy, named permission profile and inheritance,
+compares reported configuration permission semantics to the protected base and rejects explicit
+legacy sandbox/network/writable-root contradictions. These are consistency checks,
+not proof that native permissions are enforced. The comparison accepts the native
+`deny` spelling for rendered filesystem `none` and known optional null metadata;
+missing denials, extra profiles, unknown settings and non-null permission changes
+still refuse startup. It
+re-lists the same declaration as trusted for that thread before any model turn.
+Protected inputs, exact discoverable-file inventory and ordinary prompt/configuration
+paths (including their parents) are checked again; raw native metadata/overlay and configuration
+identity are retained in protected `recovery-trust.json` and run provenance. Missing,
+ambiguous, changed or untrusted declarations, native errors and input drift refuse
+model work and use existing capture/drain/credential cleanup. Fingerprinted prepared
+bytes are never patched to trust a Hook. Native metadata is not calculated offline.
+
+The actual Root registers only after its Task Directory exists, with its own native
+identifiers; child/cross-session restoration remains outside production support.
+Ordinary evaluation neither forces compaction nor injects semantic faults.
+`test_recovery_adapter.py` exercises component/preparation and fake startup/refusal
+mechanics; these checks do not establish installed native trust, isolation enforcement,
+Root registration, context delivery or semantic recovery. Those require separately
+authorized native evidence; full external evaluation remains separate.
 
 ## Live workflow (each live step needs separate explicit authorization)
 
@@ -92,6 +166,24 @@ an optional `settings` table supplies the definition directly. Supported fields:
 `stream_max_retries`, `stream_idle_timeout_ms`. Environment keys, headers, credential-bearing URLs,
 helpers and other authentication settings are rejected without fallback. Unrelated config is not inherited;
 the isolated client keeps strict loading and a minimal environment.
+
+Direct settings and selected imports share one endpoint policy: HTTPS is required
+except for HTTP to case-normalized exact `localhost`, strict IPv4 literals in
+`127.0.0.0/8`, or bracketed IPv6 `::1` (including equivalent full IPv6 notation).
+HTTP to other hosts, private/link-local/unspecified addresses, shorthand or encoded
+hosts, trailing-dot/suffixed localhost and mapped/scoped IPv6 is rejected. Both
+schemes require unambiguous authority and valid ports (1-65535); credentials,
+including empty userinfo, query/fragment delimiters, whitespace/control characters
+and backslashes are rejected without reporting configured values. Percent-encoded
+paths remain usable. No switch, DNS-based allowance or silent upgrade is provided.
+
+Localhost classification trusts its standard local-name semantics; it does not
+pin DNS, proxy or socket behavior, certify reachability or change the native
+client's transport. HTTPS parsing is not proof of TLS/certificate validation.
+Other setting, authentication and catalog checks, and the native default provider
+without a configured endpoint, retain existing behavior. The model-free
+`tests/test_provider_transport.py` matrix covers direct/imported transport and
+authority cases; preparation tests verify retained rendered settings and integrity.
 
 `runtime.catalog_from_codex = true` imports that home's `model_catalog_json`; alternatively supply the
 existing top-level `catalog` path, not both. Preparation freezes its bytes in `controller/model-catalog.json`,
@@ -111,7 +203,7 @@ tests establish file handling, not successful authentication or cross-computer a
 
 System-temp denials are mandatory; configured `denied_paths` extend them. Preparation denies experiment
 ancestors, trial bundles/captures, other conditions, controller evidence, selected Codex home and credential
-sources, then reopens only the fixture workspace, `.git` and `.tmp`. Configured grants cannot reopen protected
+sources (including all selected adapter sources), then reopens only the fixture workspace, `.git` and `.tmp`. Configured grants cannot reopen protected
 descendants. Canonical paths and aliases are denied together. The installed-client canary must verify this
 precedence, including output under temp, source/copy credential denials and agent network restrictions.
 The offline fake-client launcher uses `sys.executable`, not a `python3` selected by its shebang.

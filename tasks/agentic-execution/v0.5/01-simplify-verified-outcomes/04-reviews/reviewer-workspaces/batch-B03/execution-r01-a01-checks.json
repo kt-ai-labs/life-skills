@@ -1,0 +1,349 @@
+{
+  "elapsed_seconds": 5.202,
+  "errors": 0,
+  "facts": {
+    "actual_plan": {
+      "authority": "not_evaluated",
+      "batches": [
+        {
+          "id": "B03",
+          "metadata": {
+            "Deliverable": "Supported minimal Request append and addressed current Execution Plan operations, plus optional literal complete-record/compact retrieval through existing shared owners.",
+            "Dependencies": "E07/E08 have distinct bounded mechanical purposes on existing owners; E09 integrates and verifies both. Later decision projections/profile/preflight are not prerequisites.",
+            "Objectives": "O02 mechanical operations/retrieval; O01/O03 owning contracts and O04 regression evidence.",
+            "Prerequisites": "Effective accepted C03/HD019-HD020 and HD015 launch, unchanged RT001-RT003, preserved B02, D09/D13, actual shared Markdown/records/CLI/storage and repository-local tools. Fresh B03 Planning Acceptance precedes implementation.",
+            "Risks": "RT001 staged eligibility; RT002 full literal records, unrelated/history bytes, safe failure and no inferred authority; RT003 exact tested source and honest coverage/limits.",
+            "Scope": "Canonical shared parser/records/CLI/storage reuse, thin Request/Execution Plan entrypoints, focused tests and existing owning disclosure. No Task governing-copy change, historical migration, query engine, index, extra record/state/gate, compatibility or evaluation infrastructure.",
+            "Status": "[Planning accepted](../04-reviews/02-execution/batches/B03-planning-r01.md); E07-E09 performed, independent Execution Acceptance pending. B02 accepted and preserved at `6066ac705f0a87eaa741361beb83653b649fd267`."
+          },
+          "region": "Current Batch",
+          "title": "Bounded Canonical Record Operations and Retrieval"
+        },
+        {
+          "id": "B02",
+          "metadata": {
+            "Deliverable": "Optional one-level structural Groups containing complete globally identified Objectives, with explicit safe operations, paired coverage and coherent instructions/examples.",
+            "Dependencies": "E04 establishes actual supported mechanics; E05 documents those interfaces and examples; E06 verifies the combined implementation/contract. No later projection/profile/preflight helper is required.",
+            "Objectives": "O01 grouping/ownership, O02 shared mechanics, O03 owning formats/examples, O04 implementation evidence.",
+            "Prerequisites": "Effective accepted C03/HD019-HD020, original launch HD015, unchanged RT001-RT003, accepted/preserved B01, D14, current shared Markdown/document/storage/Context source, repository-local Python/Prettier. Fresh B02 Planning Acceptance precedes source changes.",
+            "Risks": "RT001 scoped eligibility; RT002 complete commitments/identities/counterparts/preservation and existing review/authority; RT003 exact source/input/test identity and static-versus-observed limits.",
+            "Scope": "Canonical document/parser/CLI wrappers and focused tests, artifact/Definition/consumer/helper owners and existing example family. Preserve published/historical Tasks, originals and installed governing copy. No Group execution hierarchy, second parser/membership store, compatibility layer, multi-document transaction or evaluation artifact.",
+            "Status": "[Execution accepted](../04-reviews/02-execution/batches/B02-execution-r01.md) on `cc31e2111ea1f9257dbf5db708f07ff72be53db3`, preserved at `6066ac705f0a87eaa741361beb83653b649fd267`. B01 accepted and preserved at `444b5f2153e9603f9696a787b7f50cdd478151e4`."
+          },
+          "region": "Historical Batches",
+          "title": "Full-Content Objective Groups in the Shared Document Family"
+        },
+        {
+          "id": "B01",
+          "metadata": {
+            "Deliverable": "Shorter coherent entrypoint and common operational guidance, one proportionate necessity-test owner with concise existing-gate cues, and independently verified preservation of essential guarantees.",
+            "Dependencies": "E02 uses E01's common ownership/routing. E03 verifies their complete combined result. No future helper is a prerequisite.",
+            "Objectives": "O01 primary; O03 current contract references; O04 implementation regression evidence. O02 mechanics remains future scope.",
+            "Prerequisites": "Accepted C03/unchanged risks, HD019/HD020 and original HD015 launch, complete pinned governing copy, B05 source basis and existing local tools. Renewed Planning Acceptance establishes restored scope and valid preserved-source/evidence applicability; no repeat implementation or regression solely for C03.",
+            "Risks": "RT001 scoped eligibility before all preservation/dispatch; RT002 guarantee trace plus preserved severity/authority/recovery/independence; RT003 static versus observed distinctions and actual test identity. Existing authorized responses apply; no additional risk gate.",
+            "Scope": "Canonical entrypoint; common start/recovery/wait/human/review/phase contracts and directly affected links/examples/tests. No helper API, artifact-schema, profile-override, layout or grouping implementation in this batch. Those belong the coherent later batches below, rather than claiming unsupported interfaces now.",
+            "Status": "[B01 Execution accepted](../04-reviews/02-execution/batches/B01-execution-r01.md) under C03 and preserved at private checkpoint `444b5f2153e9603f9696a787b7f50cdd478151e4`; live remote equality verified before B02 promotion. Renewed Planning and original r01 remain identifiable."
+          },
+          "region": "Historical Batches",
+          "title": "Simplify Instruction Ownership and Necessity Review"
+        },
+        {
+          "id": "B04",
+          "metadata": {},
+          "region": "Next Batch",
+          "title": "Explicit Decision Relationships, Profiles and Structural Preflight"
+        }
+      ],
+      "missing_current_structure": [],
+      "review_acceptance": "not_evaluated",
+      "semantic_completeness": "not_evaluated",
+      "steps": [
+        {
+          "batch": "B03",
+          "id": "E07",
+          "metadata": {
+            "Action": "Add thin Request append entrypoint using literal STDIN, explicit speaker/title and existing time policy, preserving existing history exactly; explicit create only for an absent canonical Request. Reuse the scanner to validate one canonical root and safe new peer boundaries. Add Execution Plan complete/region read and token-checked top-level region set with no implicit initialization or lifecycle advancement. Recognize current B/E identities and recorded Status fields from existing headings/metadata; disclose incomplete/unsupported structure rather than infer gate truth. Reject duplicate/misplaced identities and ambiguous roots/regions. Result validation precedes existing append/replacement. Current edits preserve other regions/history; no automatic cross-artifact synchronization or acceptance from a status label.",
+            "Completion": "Literal/fenced LF/CRLF input and title/time metadata survive, Request append preserves all prior bytes, addressed Plan tokens protect affected regions, unrelated sections remain exact, invalid/stale/unsafe/uncertain writes fail with truthful recovery states. Existing supported histories remain authoritative; unsupported Request formats can retain their established authorized route.",
+            "Evidence": "Actual production operations, create-versus-existing/partial/conflict failures, identity/status/draft coverage, bytes/tokens and safe-storage regression.",
+            "Inputs": "Actual Request/artifact/Execution Planning contracts, shared Markdown/storage/timing/CLI, actual Task record shapes and C03 O02.",
+            "Mapping": "O02/O01; TS001, RT001-RT003.",
+            "Status": "Performed; nine focused production tests passed. Combined regression and independent Execution Acceptance pending."
+          },
+          "region": "Current Batch",
+          "title": "Support Request Append and Addressed Execution Plan Maintenance"
+        },
+        {
+          "batch": "B03",
+          "id": "E08",
+          "metadata": {
+            "Action": "Extend existing readers with one case-sensitive literal containment selector over complete original record Markdown, including title/body/metadata/fences. Keep IDs/last/list/all/pointer behavior unchanged. Permit compact matching output and an explicit positive output limit after filtering; disclose total/matched/returned/omitted coverage and zero matches. Reject ambiguous combinations/empty filters/invalid limits before returning a misleading result. Parse the whole source first; never filter around malformed history or establish complete authority from matching records.",
+            "Completion": "Full matching records retain exact bytes and stored order; compact output names actual IDs/titles/metadata, truncation is explicit, literals are not regex, and old selectors preserve their contracts. No new scope metadata, cached index, applicability inference or mandatory retrieval mode.",
+            "Evidence": "Title/body/metadata/fenced/literal metacharacter/multiple/zero-match tests, compact/full/limit/order and malformed-source checks, actual Prettier LF/CRLF and existing CLI regressions.",
+            "Inputs": "D09, existing records.read and collection CLI/compact payload, scanner boundaries and shared record tests.",
+            "Mapping": "O02/O01; TS001, RT002/RT003.",
+            "Status": "Performed; six new filtering tests and all thirty-one existing record CLI tests passed. Combined regression and independent Execution Acceptance pending."
+          },
+          "region": "Current Batch",
+          "title": "Add Optional Literal Complete-Record Filtering"
+        },
+        {
+          "batch": "B03",
+          "id": "E09",
+          "metadata": {
+            "Action": "Update only owning guidance/routing for actual supported operations and limitations, retaining whole-history recovery and semantic/human/independent boundaries. Run focused positive/negative production checks and full regression, applicable mutable-only Prettier/links, source/input identity and size comparison. Preserve actual failures/limits and submit whole B03 to retained independent reviewer after outcomes; correct material findings and repeat affected checks/reviews.",
+            "Completion": "Coherent source/CLI/owning contracts and evidence, whole B03 independent Execution Acceptance and eligible private checkpoint before advancement. Later aggregate/candidate/audit/external obligations remain open.",
+            "Evidence": "Ordinary implementation verification and exact source manifest, immutable Planning/Execution originals and own Reviewer Ledger. No empirical comparative trial or evaluation-specific artifact.",
+            "Inputs": "Actual E07/E08 interfaces, existing helper/artifact/planning/recovery disclosure and full implementation suite.",
+            "Mapping": "O01-O04; TS001, RT001-RT003.",
+            "Status": "Performed; final full regression passed 194 tests with one platform skip. Owning disclosure/format/links/source identity and actual record-shape checks passed; [evidence](../05-results/evidence/B03/README.md). Independent Execution Acceptance and checkpoint advancement pending."
+          },
+          "region": "Current Batch",
+          "title": "Align and Verify the Combined Record Surface"
+        },
+        {
+          "batch": "B02",
+          "id": "E04",
+          "metadata": {
+            "Action": "Reuse the existing scanner and parser return contract; derive optional G map/membership and global O lookup from the same headings. Support wholly flat or one-level grouped documents, parent-relative O/subsection/TS levels, Brief-owned monotonic G allocation and Plan matching. Add thin Brief/Plan `groups.py` interfaces for addressed add/read/update/delete and an explicit whole-Objectives-region token-checked regroup operation. Regroup takes a structured JSON array of group identities/titles/ordered O-ID lists; Brief allocates omitted new G identities, Plan takes matching Brief identities. Empty array restores flat presentation in current global order. Preserve complete O text except actual visible heading-depth changes; require each existing O exactly once, validate result before one existing safe replacement, and disclose separate pair writes. Objective add selects a Group when grouped and Plan matches actual Brief membership. Preserve retired G/O/TS IDs, required blocks/tools, unrelated bytes and safe failure/recovery. Existing coverage checks mode, G titles/ordered membership, global dependencies/cycle witnesses and empty draft gaps. Reject mixed/nested/misplaced/deeper structure; no cascade or silent counterpart synchronization.",
+            "Completion": "Existing ungrouped operations remain first-class, complete grouped O/TS CRUD and addressed retrieval work at supported levels, monotonic identity and exact counterpart/dependency coverage established. Stale/invalid operations do not write; supported safe-write/lost-receipt behavior remains. Complete Context returns original bytes, not flattened summaries.",
+            "Evidence": "Focused positive/negative actual production-operation tests, global identity/counterpart/cycle checks and localized/regroup byte preservation, with existing safe-storage regressions.",
+            "Inputs": "D14, accepted O02, actual common Markdown/documents/document CLI/storage/Context and existing document tests.",
+            "Mapping": "O01/O02; TS001, RT002/RT003.",
+            "Status": "Accepted through whole B02 Execution review; fifteen focused Group and twenty-five existing document tests passed."
+          },
+          "region": "Historical Batches",
+          "title": "Extend Shared Document Operations for Groups"
+        },
+        {
+          "batch": "B02",
+          "id": "E05",
+          "metadata": {
+            "Action": "Specify optional structural Groups and globally preserved O obligations, paired mode/title/ordered membership and appropriate parent-relative levels at existing owners. Disclose grouped/flat operations and JSON regroup/token scope concisely; keep one authoritative concern owner. Update existing fictional Brief/Plan example to contain complete related Objectives in meaningful Groups, retain simple flat and composed examples, and verify level-six Objective tools. Describe semantic grouping usefulness and affected-review/approval implications without new gates, acceptance shortcuts or historical rewrites.",
+            "Completion": "Guidance matches actual supported operations, full commitments reside in Groups, flat/composed use remains coherent and links/identities/heading levels valid. No instructions claim mechanical agreement establishes semantic completeness, authority or observed benefit.",
+            "Evidence": "Actual grouped/ungrouped fixtures and production coverage/Context results, source links and before/after real local Prettier LF/CRLF.",
+            "Inputs": "E04 actual interfaces, D14, owning artifact/Definition/consumer/helper and existing fictional examples/integration methods.",
+            "Mapping": "O01/O03 with O02 interface disclosure; TS001, RT001/RT002.",
+            "Status": "Accepted through whole B02 Execution review; eleven integration tests passed."
+          },
+          "region": "Historical Batches",
+          "title": "Align Owning Formats and Full-Content Examples"
+        },
+        {
+          "batch": "B02",
+          "id": "E06",
+          "metadata": {
+            "Action": "Run focused grouping/CLI/coverage/preservation checks then full implementation regression; include mixed/nested/empty/deeper/fenced identities, retired allocation, Group deletion blockers, cross-Group dangling/cyclic dependencies, stale/no-op/uncertain/lost-receipt behavior, exact Context and permitted formatting. Preserve actual source/input hashes, commands/results/limits and source-size comparison. Format only mutable scoped Markdown; do not format originals/governing copy. Submit whole B02 technical substance/completeness through the same fresh Batch lineage after actual outcomes; correct material findings and repeat affected checks/reviews.",
+            "Completion": "Applicable tests/links/examples pass, exact source and limits preserved, whole B02 independently accepted and eligible private commit-push checkpoint verified before advancement. Full-candidate aggregate/audit/empirical obligations remain later, not waived by this batch.",
+            "Evidence": "Ordinary B02 implementation verification records and immutable Planning/Execution originals; no comparative evaluation scripts/datasets/reports/raw artifacts.",
+            "Inputs": "E04/E05 combined source, full existing Skill suite and focused new production-operation fixtures.",
+            "Mapping": "O01-O04; TS001, RT001-RT003.",
+            "Status": "Accepted and checkpointed through whole B02 Execution review; full regression passed 179 tests with one platform skip, and post-format integration passed eleven tests; [evidence](../05-results/evidence/B02/README.md)."
+          },
+          "region": "Historical Batches",
+          "title": "Verify and Independently Accept the Combined Group Contract"
+        },
+        {
+          "batch": "B01",
+          "id": "E01",
+          "metadata": {
+            "Action": "Shorten entrypoint to purpose, role, essential invariants and applicability routing. Consolidate repeated operational detail at its current authoritative owner, simplifying common guidance where the same obligation is repeated. Keep the all-role progress/tripwire test and conditional pending-work deferral, actual suspension/explicit human resume, timestamp/recording authority, supported deterministic-helper duties and complete effective-definition recovery. No additional mandatory read or replacement process.",
+            "Completion": "Entrypoint at or below 9,000 UTF-8 bytes with no guarantee loss; aggregate operational instruction bytes not increased against B05 for this batch. A target failure requires justified disposition, never weakened guarantees. Changed-owner links remain valid; removed wording has an identifiable retained guarantee or justified redundant/no-longer-needed responsibility.",
+            "Evidence": "Existing-source comparison and concise removal/guarantee trace in B01 ordinary evidence; no inference/token/cost/behavioral improvement claim.",
+            "Inputs": "Complete current entrypoint and relevant canonical common contracts; B05 source; accepted O01/D13 boundaries.",
+            "Mapping": "O01; TS001. RT002/RT003.",
+            "Status": "Accepted and checkpointed through combined B01 Execution review."
+          },
+          "region": "Historical Batches",
+          "title": "Reduce Repeated Operational Instructions"
+        },
+        {
+          "batch": "B01",
+          "id": "E02",
+          "metadata": {
+            "Action": "Place one common necessity test and materiality/evidence/authority boundaries in Review protocol. Add concise scope cues at existing Discovery initial/milestone/readiness, Final Definition, Current Batch Planning and substantive Execution reviews, including additions and applicable correction/re-entry. Retain final reviews' existing unresolved-consequence coverage. Use existing human-focus/plan/evidence owners for a concise purpose basis; no score, per-trivial-action form, extra gate/artifact or necessity software.",
+            "Completion": "Review independently asks what concrete requirement remains unsatisfied under omission and tests applicable existing results/material premises/narrower paths. Required verification, justified preventive controls and human obligations cannot be waived; pure inefficiency remains diagnostic/Low. Unsupported criteria are distinguished from genuine defects. Existing prerequisites and correction/authority semantics remain intact.",
+            "Evidence": "Changed-contract trace and applicable focused static regression, preserving meaningful assertions rather than obsolete wording.",
+            "Inputs": "D15/P37 and accepted O01/O04, complete relevant canonical Discovery/Definition/planning/execution/correction/final-review contracts.",
+            "Mapping": "O01/O03; O04 audit boundaries. TS001, RT002.",
+            "Status": "Accepted and checkpointed through combined B01 Execution review."
+          },
+          "region": "Historical Batches",
+          "title": "Integrate Proportionate Necessity at Existing Gates"
+        },
+        {
+          "batch": "B01",
+          "id": "E03",
+          "metadata": {
+            "Action": "Run full implementation tests under repository-local Python, focused source/links/examples checks and scoped formatting of mutable changed documents only. Record exact source/input identity, commands, outcomes, limitations and byte comparison. Inspect candidate/staging eligibility and submitted-prefix identity; prepare independent B01 Execution Acceptance through the retained reviewer.",
+            "Completion": "All applicable implementation regressions pass; material defects corrected and affected checks repeated. No frozen/original/governing-copy mutation or new empirical trial/artifact. Independent acceptance and verified private commit-push checkpoint are required before advancement, not claimed by test success.",
+            "Evidence": "`05-results/evidence/B01/` contains ordinary implementation verification evidence only; immutable review originals and own Reviewer Ledger remain at their assigned locations.",
+            "Inputs": "Actual combined candidate source, existing Skill test suite and applicable repository link/Markdown methods; no external evaluation infrastructure.",
+            "Mapping": "O01/O03/O04; TS001, RT001-RT003.",
+            "Status": "Accepted and checkpointed through combined B01 Execution review using applicable preserved checks."
+          },
+          "region": "Historical Batches",
+          "title": "Verify the Combined Contract and Preserve Evidence"
+        }
+      ]
+    },
+    "identity": {
+      "canonical_files": 108,
+      "changed_manifest_files": 13,
+      "installed_files": 99,
+      "source_sha256": {
+        "plugins/general/agentic-execution/skills/agentic-execution/LICENSE": "0ab3a576186b086ee758be7b8a0020cd5dc257fd6012332162d1e5610fbd8cec",
+        "plugins/general/agentic-execution/skills/agentic-execution/SKILL.md": "6c89cd73aefa0e1d46ccd253d709caf6e4ca356b5f4244115ccf9335b0657f5e",
+        "plugins/general/agentic-execution/skills/agentic-execution/agents/openai.yaml": "f9ce71702b57b25146ead330f9f3de23a464d557da3416563ef99d6885c9fe5d",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/agentic-decisions.md": "604391c5a55c7fda14aca7ed3f5890910e38f3536bb18f3388b9d2cfb1522357",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/changes-and-corrections.md": "404532f134b456c557bfd4ff16451b7805c402d79da44625f7ff983e6fd4a7dc",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/consumer-policies.md": "e16a451b65a17a4b2ce317823fa40572422659e3f1079d30835668da9002349b",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/discovery.md": "58d7e3583306cfb4bf9cd451d9973c80f4127d35ff0d3ac43a60c31833604e2d",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/evidence-and-checkpoints.md": "f1e387eb4c6a9cf23a826e916d54440fdc07ef238f3a32af9beb722090a2c4eb",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/examples/README.md": "e0c3b9ff2b25c895be8b200f0304f4e10aecd4c60624db1e587e835cbbe37db9",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/examples/composed-consumer.md": "e4bfdbc2494a11ad67c761095c60b0d1aeb0903adcdb45ff786206fafc98bb80",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/examples/de-stromwechsel.md": "c269c0e0a15b74391f2bc767750cfae15605604dbe77812798d8cca58b6c2532",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/examples/review-response.md": "e7a7699c9edc3d4a65ea9bc1978c2df002140417b401d110530ce0e5592028c3",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/examples/synthetic-forecasting/README.md": "aa746c19be209fc826ca8e43c65488c1148f9b86f7fa77156273242543695d63",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/examples/synthetic-forecasting/agentic-decisions.md": "80c35a69fa3337e72ff9f5e309ce2e83f4c847aa5f152186715444b1393617cb",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/examples/synthetic-forecasting/request.md": "88c27fdef7ba3f0b16b48eea6181f73a702e00e642dd09c2e9442426122f791b",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/examples/synthetic-forecasting/risk-tripwires.md": "e5cf0ca66002a4eac2e25fb44f1b6ebd8d26180d0e6ba1723d0923f9ec1d505a",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/examples/synthetic-forecasting/task-brief.md": "304d23bbb6d3d51a7212b62615ea42635c508a7ab5884dd67509febff838d2c9",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/examples/synthetic-forecasting/task-plan.md": "024444f8a5de7b9d29e72dcf4b71ecfb3fd7771a0b407a79c27553a2c2d40f55",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/execution-planning.md": "9c33e8b29784d73d957d98816bb9c956e96cefb2d42e236dcf0a67e8c90ea5d5",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/execution.md": "5f6c1f16b7e8bfabf8b1ced0ff95b35442caeb36a6a656308594f3744adb9906",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/final-acceptance.md": "fe394a271cf750d2ff2ca449902f39b04b5c2ec932bfe1cfacd6c9afef9c34da",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/harness/codex/README.md": "6a793c7cbb28685ac56432637a2cccd1192ab6d38dd53721b7fd0209825d1216",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/harness/codex/reviewers.md": "07309b8e312284dae07a344b18610089e1bc5fca7b3ca4135fc15c3760d98c89",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/harness/codex/setup.md": "488322e740b1b0b63016ffdd1043328349691cf26864cb13e1f0517c0630e380",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/harness/codex/waiting.md": "0c131a0cb61b90b56fe0703ed448dc9fc712184ca63350a581f0497647df7011",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/human-approvals.md": "71d0b74c070973600b566434ddd951c6646cad6b8e5cc7f680397f4aa916d206",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/observability.md": "aca81263b0cd1aec2731654930d0eaaf7aad107305a0539446e7a14f96e2f334",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/record-helpers.md": "a2f0c721a7e78f6cd5822bf58b043e41eb033d8582576d48585a76fe3bed63bd",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/record-helpers/collections.md": "a1efc8c43edda55d9b9dc798d1ae88b5ac90e18f2372873fbbfa6ba65a1e4fbe",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/record-helpers/context.md": "485ee65e86cfe95772b18dd5d98ea51d2e36aae97e8e6057b5a7e55a51bbcfc0",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/record-helpers/documents.md": "dfab4000ca86336ab7bf95d98fa9edb489be828bf194fa0ccc95ce5bd8c2c14f",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/record-helpers/recovery.md": "b1b4fe5d8a1c82052b650ceb218de0af23ad43f3d808f38c2d50d1f2577166e0",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/record-helpers/review-ledger.md": "bfa045a35a8da77d695738e4870c152431241070ec37d282d2ac74a8554e1711",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/record-helpers/review-response.md": "b66f6154476eaa93c7198be937c4b76bc9d6a803e0ed69ceb3c64726276992c8",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/recovery/adoption.md": "ed6e77cd8e6eaca5c1ca38608675379bc2be1cb6a5d688df3304df489e045d16",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/recovery/missing-history.md": "346182e47e4957b3a4113be49a71a337bee0bc8e0e2bdd23e0da4d475bac70b7",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/recovery/pending.md": "b97123f1ec1221f1d1c89de426695527dc3bac6ea0f7cdb3bb82842fadea48c8",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/recovery/termination.md": "507eb20fab3d48955a875469310c5ec2af486a96e4a8140382a44a5f59b26e64",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/review-protocol.md": "982de782822647e291e63c34fb0da13c5777a13d4ecf65196c8e475631e8e600",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/review-submission.md": "b8a6907ef6069050e7c7a74951f241cdb10c37ba7beb7b403c60fe1e8323b551",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/reviewer-workspaces.md": "52e7e7c765e950de3dbe48dcc40b103a3b53b217be25de483982eddf5ab2c947",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/reviewers.md": "5a69dd12a5386075be35f1ac5bde59d302a0047f4ddab0cc9b1cdb64512d08eb",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/risk-tripwires.md": "5c2d8b2b7add1925e6c48d8e73972b0c09d4a34a2ee5f20f66abf4610e324e1c",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/start-and-resume.md": "624399e22469d9acc2a2fc9e96a91e5f806b4559b4e4abecf18d74f6be5c377d",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/state-and-recovery.md": "7fe810e0bbe2848f2de3217c36ab3c6309d61ed08d2b0ce237673d1746ea420e",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/task-artifacts.md": "7db27379b67448574ed951f2185b650423377b2ef446eb569515dc96a37e828b",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/task-definition.md": "505b8e52bb54807bfdb33936b43cac5ea74a92f8f13fea9e777b8ca939e21c66",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/task-ledger.md": "343fabd4586085a55193574917dadc622e0cf8189f97612e611818d62d8efa1b",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/timestamp-policy.md": "2ddf8a81d755c7a0a35dc4b8607bc7094cd588a5a09adbb1c470ef28bf2fe0f4",
+        "plugins/general/agentic-execution/skills/agentic-execution/references/waiting-and-continuation.md": "7b2aabcadd5c17e375278f2b0f2dabc0298428a6ac23fe82cf42d28f6a62c391",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/agentic-decisions/append.py": "73cc52a4fd5f574a64f0a9273bfadfcfc0d874566c55a5acfc504bbc235d9107",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/agentic-decisions/init.py": "147e08e7701cfaa929fb6d8966f7a7e42cced8278c7fe1593065d5f0df3245fe",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/agentic-decisions/read.py": "9ca3f90cb8d7a8a2cbf849dabc22d52f7bdba56b1bec8fdf6a55b64c12c2655d",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/brief/groups.py": "62f4057e6082de9c0edab79529e05cbce444eb89d6271bb8046e0c89afd0ffbf",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/brief/init.py": "ab516268ec3d649d3ef7478ca6e97e2f4f17cfb44edb811f768694c28b13cc7a",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/brief/objectives.py": "9ce83674f6d3ca8110b1b4715d47d0971a917f545507950c6eca0aeaa06ee165",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/brief/section.py": "8f84339ff88f5ca344ed3d179bc81fc650e2aeb28819149f50ba02088d455936",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/common/__init__.py": "69aeb79374931025cd24e8f8bdd575b6a12ec6512d4d18925a9b5abf8d658846",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/common/cli.py": "fbcda7c680e289cb8bd7f551f76341e40f3b71c915b8c2a81602d4c7848db296",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/common/context.py": "2e58933f9dffd3c18653fea11c6296928503bfb47585da883c87e025ce49b244",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/common/document_cli.py": "0aed70798ba7af2aef83888a7d2d764a43c424c1f7354866496f72064641a1af",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/common/documents.py": "10d4e858035c12021433b26356d45c4985dd56ad3efc57758c511bee8ebb2852",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/common/markdown.py": "e87afdd1617b3f6a973be049025e80136df9f3066b0b554a8ebbc11721d672d4",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/common/records.py": "c14bf501df6dabf33060e71ec732b39e952bb1ae9fe02d8a88b2de143a78806b",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/common/review.py": "50e85b77ad84e737e5a6842547417a923d0c0ec2ce475fe715b554629d5581d7",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/common/storage.py": "3b363b51f76f48e3d123a933b8f3f3a383c5dd1a08a040fb3b5c898554bcfd66",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/common/task_cli.py": "d5d0cde320bd1febed56583c0810914e2b4f4c96f7fa0971b82e4bfbee18ab6c",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/common/task_records.py": "e2b25b2d0c3ba9ed3e44fe92317ed7397c8fe5f78daf091bc4e53f04482363f3",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/common/timing.py": "f285a8a4d76af4387091a40bf05e05b76520d362a2c04ec36e9766565bf1d1be",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/execution-plan/section.py": "7e7b1d8f7a3c910a26e48d401ecbbcc74a101c6d02a156f8e5ebb9d581da0456",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/human-decisions/append.py": "0e8193bedddffe6a6f2883c93fe29a74b9c57aa2f4544fb10eda40c4f37774c8",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/human-decisions/init.py": "504e5a979d8d5f90641b03384951d2891237d09800058de144613eed46e2d76b",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/human-decisions/read.py": "abba2dbc81c3d5b06dd011cda8aacca4099500b24d5973702f4a5a746beb9079",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/ledger/append.py": "e4ce55f3fd06f27dba2d5a7fcd8abd2e2443216cb26ca7bade292a30ab50b88e",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/ledger/init.py": "a3078b73ca224e012ebfdd2cc94a7e79efc73c4f2ba01f4f0f9c0186104461bc",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/ledger/pointer-set.py": "8b52e32788a78a4c554582eba89cd62cd8289e0ace9505ff3114e2e7c1ba07d9",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/ledger/read.py": "dc3398614e27f6cbff40e00ef1a09cb3fbe68277e37f08e17f0acd01e854394c",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/observations/append.py": "b7e0bc64d1c24ed92940a7cbab57a280582fc32f58adfa8f2669e3743f6e28f8",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/observations/read.py": "3651476ccf7cb13011a42676a2db3a709d369037d1eed30a9c3dacaaf76a4123",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/plan/groups.py": "460c9b9600a654715e532f73919591849273a17bf0348e92f30c11e453b37b1f",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/plan/init.py": "a99976f58e7b8685e1aedb3a7b86457d8b70891403ba38d8d1ad2bfc1b50b8da",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/plan/objectives.py": "70ab3800796053fdfb7a89f7c94f547059467af2ddb794372f2b6f3cd04d150c",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/plan/section.py": "ef77520a187756674118c12b03656f71b0de61327b3770e0b3911ed0feed195e",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/plan/tools.py": "3e40e972cf19b89c6e34527a5221c30ccd5221daa65db3ff11a24a2912aeac0b",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/request/append.py": "9c8bff69e38134ab958a160c5b85039a04556940c83845012e01552f9c587eb0",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/review-ledger/append.py": "e0ee80f1495d0ff04c156f97a7a3b3555e7dcd75bf776a9e0a949f48a5b7fee7",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/review-ledger/init.py": "01d45f2bde4c6b58ca1a767af53a45b0f43a2ed376f4ec0ae75e040cdb99f9a3",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/review-ledger/pointer-set.py": "3998167c518e5ad9c2edfa53bcb05a7f4386b60ef5e2ccb2dbb4b7d84639cded",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/review-ledger/read.py": "f60959a2b32701456ef67759f8ff1e0626db2f86a2a53515019b5cda2c8ae0e8",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/review/workspace.py": "56b28cad97a802be45e67d3c5f1ded233f488af27b242cfae80efee1e1a4c842",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/review/write.py": "762b26d3380b41cda936420b88776b16dd73d3a7ae0956e0ad2b92acbe91d0f9",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/risk-tripwires/add.py": "11a1bbc4097f4278909b133fd07a9ad3cf124ace701dbbf36826e334122abd83",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/risk-tripwires/init.py": "6f027614e640596ec76ce7330be64394a2d5964572b8d561dcbf2f1cc5c569ca",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/risk-tripwires/read.py": "318dc5d5c7c1e75a42ac933fc547d71994b93a598715503f7647c464ecfa001a",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/risk-tripwires/update.py": "934480f88232aa89f7a1ef8bbbc779a51c02812b000608555ee68099cd4ee548",
+        "plugins/general/agentic-execution/skills/agentic-execution/scripts/task/context.py": "2885e9243561b0ea47b49ab286a4b7bfa907b938ab56a7c6048677c83f227aa9",
+        "plugins/general/agentic-execution/skills/agentic-execution/tests/test_checkpointing.py": "90527265a1c39e98b5fd84cf4b9f5fa794a44cee20e76dc600d5444e679e714c",
+        "plugins/general/agentic-execution/skills/agentic-execution/tests/test_document_cli.py": "6568a1ac48d8ce73b6954f17cc05fc593a264ce2b5aadafd3f2ed705752ea536",
+        "plugins/general/agentic-execution/skills/agentic-execution/tests/test_document_groups.py": "f424caebd59b525a85ad83ad9bb24a0e8d18a284da0f07e1d200b46e5aedb1e4",
+        "plugins/general/agentic-execution/skills/agentic-execution/tests/test_record_cli.py": "712f8f1df03ec8945e6a9ce37a76d7610fb7e8384c9aededf455ec4c418b3945",
+        "plugins/general/agentic-execution/skills/agentic-execution/tests/test_record_filter.py": "13a60fc5ac3cb467d85f65d693b88654e24675b775fc54c54eb915b56fd68725",
+        "plugins/general/agentic-execution/skills/agentic-execution/tests/test_record_surface.py": "fc7df29c619b29675d69cd6d6665758b7ecd329a7e05714a415d1a2692414f03",
+        "plugins/general/agentic-execution/skills/agentic-execution/tests/test_review_ledger.py": "f4170358cf78795d6a0ed6317b488709c64bbb84674ec49fb5cabaef19ec5d5d",
+        "plugins/general/agentic-execution/skills/agentic-execution/tests/test_review_write.py": "2ebf30fc2cb2931cf192027dc03e59be6647e8b7750541ce94b47261b43386b8",
+        "plugins/general/agentic-execution/skills/agentic-execution/tests/test_skill_integration.py": "e9421ac66700de7498e949b4642b807868f772f9c8c985227f7d5c3cd93e0779",
+        "plugins/general/agentic-execution/skills/agentic-execution/tests/test_storage.py": "5459dd8f7a5984a88e110572683cbcb3b336effd16bde99bbe3125cce9d32feb",
+        "plugins/general/agentic-execution/skills/agentic-execution/tests/test_storage_xattrs.py": "5352f0ac11d53f03f290921be796005723e65ff91850bc6afe86ae131adcd549",
+        "plugins/general/agentic-execution/skills/agentic-execution/tests/test_task_records.py": "f8ccd30161deace64849ebe4ade06b4fd594f7cbf08d53ba760812100e3c0629"
+      }
+    },
+    "prefixes": {
+      "agentic": {
+        "live": 13,
+        "submitted": 13
+      },
+      "human": {
+        "live": 20,
+        "submitted": 20
+      },
+      "ledger": {
+        "live": 85,
+        "submitted": 84
+      },
+      "risk": {
+        "live": 3,
+        "submitted": 3
+      }
+    },
+    "size": {
+      "B05_operational_bytes": 274269,
+      "all_markdown_bytes": 321848,
+      "all_markdown_files": 48,
+      "entrypoint": 8976,
+      "open_excess": 4721,
+      "operational_bytes": 278990,
+      "operational_files": 38
+    }
+  },
+  "failures": 0,
+  "governing_revision": "99bc92ff02bd5da78ea4dcb134dd99d0cef0df83",
+  "limits": [
+    "Ordinary source/regression and synthetic fixtures only; no comparative evaluation",
+    "No independent full-194-test, native-backend, remote or other-platform certification",
+    "No Task/source/governing/earlier-original mutation or later-scope acceptance"
+  ],
+  "script_sha256": "ba4ca621d6e7b6b241efb4a17afdf075d3ff4a41bef9ac0bafd949edef7af14e",
+  "skipped": [],
+  "status": "passed",
+  "submission": "143d4d159c397804899b12302594cc6967e9bade",
+  "test_counts": {
+    "affected_regressions": 47,
+    "independent_edges": 9
+  },
+  "test_log_sha256": "b54d6598d7282428b68817975c628bfe169e1a4a00a54a7e121abaf46484872f",
+  "tests_run": 56
+}
